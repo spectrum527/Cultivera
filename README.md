@@ -1,6 +1,60 @@
 # 农厨纪元 · Cultivera
 
+[English](README.en.md)
+
 农厨纪元（`cvera`）把田间作物、自动厨房和酒窖接到机电纪元的电网与管道。当前工程版本为 **3.2.5**。基础玩法包含五种作物、九台机器和配套容器。安装农夫乐事后可使用全部十四台机器。
+
+## 游戏画廊
+
+中文界面和百科截图启用了 Modern UI；设备墙包含安装农夫乐事后可用的全部机器。点击图片可查看原图。
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/gallery/01-machine-wall.png"><img src="docs/gallery/01-machine-wall.png" alt="14 台机器设备墙" width="260"></a><br>
+      14 台机器设备墙
+    </td>
+    <td align="center">
+      <a href="docs/gallery/zh-cn/01-organic-chamber.png"><img src="docs/gallery/zh-cn/01-organic-chamber.png" alt="有机培育仓" width="260"></a><br>
+      有机培育仓
+    </td>
+    <td align="center">
+      <a href="docs/gallery/zh-cn/02-electric-pot.png"><img src="docs/gallery/zh-cn/02-electric-pot.png" alt="全自动电厨锅" width="260"></a><br>
+      全自动电厨锅
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>更多截图</summary>
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/gallery/zh-cn/03-juicer.png"><img src="docs/gallery/zh-cn/03-juicer.png" alt="榨汁机" width="260"></a><br>
+      榨汁机
+    </td>
+    <td align="center">
+      <a href="docs/gallery/zh-cn/04-iron-barrel.png"><img src="docs/gallery/zh-cn/04-iron-barrel.png" alt="铁皮酒桶" width="260"></a><br>
+      铁皮酒桶
+    </td>
+    <td align="center">
+      <a href="docs/gallery/zh-cn/05-wiki-getting-started.png"><img src="docs/gallery/zh-cn/05-wiki-getting-started.png" alt="百科：从第一株葡萄开始" width="260"></a><br>
+      百科：从第一株葡萄开始
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/gallery/zh-cn/06-wiki-organic-chamber.png"><img src="docs/gallery/zh-cn/06-wiki-organic-chamber.png" alt="百科：有机培育仓" width="260"></a><br>
+      百科：有机培育仓
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ## 安装与兼容
 
