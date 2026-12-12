@@ -1,10 +1,13 @@
 {
   "id": "electric_board",
-  "category": "production",
-  "order": 14,
+  "category": "machines",
+  "order": 105,
   "title": "Electric Board",
-  "summary": "Load a matching tool and one ingredient. The tool loses durability only when the cut finishes. Cutting rice panicles also yields straw.",
+  "summary": "Run Farmer’s Delight cutting recipes with their tools, enchantments and chance drops.",
   "icon": "cvera:electric_board",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:electric_board"
   ],
@@ -15,12 +18,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Load a matching tool and one ingredient. The tool loses durability only when the cut finishes. Cutting rice panicles also yields straw. The base below supplies power and upgrades. Voltage limit 32 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;cvera:kitchen_base#overview;Kitchen Base>"
+          "text": "Mount it on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Supply the ingredient and matching tool. Durability is spent when the cut finishes. A knife yields two §<link;cvera:flax_fiber#overview;Flax Fiber> from one §<link;cvera:flax#overview;Flax>. Leave space for straw when cutting rice panicles."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Base voltage tier 1, max voltage 32 EU/p. Base draw is 4 EU/t."
         },
+        {
+          "type": "paragraph",
+          "text": "Install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> below. Connect the cable to that base."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:electric_board",
-          "title": "Crafting"
+          "title": "Electric Board"
         }
       ]
     }

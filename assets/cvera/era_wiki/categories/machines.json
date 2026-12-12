@@ -1,0 +1,10 @@
+{
+  "id": "machines",
+  "parent": "",
+  "order": 20,
+  "icon": "cvera:organic_chamber",
+  "title": {
+    "zh_cn": "机器与厨具",
+    "en_us": "Machines and appliances"
+  }
+}

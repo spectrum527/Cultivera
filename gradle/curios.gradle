@@ -4,7 +4,9 @@ import java.security.MessageDigest
 def pins = [
     '1.19.2': ['uUAY30IE', '8f0d645f03f5472a823597a1fe8369aedca89b67058f1cfa9786a0a04767afc6'],
     '1.20.1': ['IPQlZkz1', '1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f'],
-    '1.21.1': ['KJsZIQrT', '5ae6703ac25a5cfb138ce34924799b642021c8109aacef578e899e8591d67a3e']
+    '1.21.1': ['KJsZIQrT', '5ae6703ac25a5cfb138ce34924799b642021c8109aacef578e899e8591d67a3e'],
+    '26.1.2': ['dRnRThvD', 'ea1e92cd9dbfb93d2d363e2aced406a1749a4ed3e47bf06cce463903a99fd267'],
+    '26.2': ['BI7D0sbK', '5cb4a8b45301c5c32279ad80c24d4da8ebcd9879b140ffdb3057fc7c331b8500']
 ][project.name]
 
 repositories {

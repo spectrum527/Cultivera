@@ -39,12 +39,13 @@ public final class FarmChecks {
         var root = pos.above(4);
         server.setBlockAndUpdate(root.below(), Blocks.FARMLAND.defaultBlockState());
         server.setBlockAndUpdate(root, crop.defaultBlockState().setValue(CropBlock.AGE, 2));
-        ((CropBlock) crop).performBonemeal(server, server.random, root, server.getBlockState(root));
+        ((CropBlock) crop)
+                .performBonemeal(server, server.getRandom(), root, server.getBlockState(root));
         test(server.getBlockState(root).getValue(CropBlock.AGE) <= 3, "Bone meal bypassed trellis");
         server.setBlockAndUpdate(root.east(), Blocks.OAK_FENCE.defaultBlockState());
         for (int i = 0; i < 4; i++)
             ((CropBlock) crop)
-                    .performBonemeal(server, server.random, root, server.getBlockState(root));
+                    .performBonemeal(server, server.getRandom(), root, server.getBlockState(root));
         test(
                 server.getBlockState(root).getValue(CropBlock.AGE) == 7,
                 "Vine did not mature on trellis");

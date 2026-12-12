@@ -1,10 +1,13 @@
 {
   "id": "electric_pot",
-  "category": "production",
-  "order": 13,
+  "category": "machines",
+  "order": 104,
   "title": "Electric Pot",
-  "summary": "Place two tomatoes in separate slots. One bowl serves one portion of tomato sauce. Without a bowl, the sauce stays in the pot.",
+  "summary": "Cook Farmer’s Delight recipes and portion the result into the required serving containers.",
   "icon": "cvera:electric_pot",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:electric_pot"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place two tomatoes in separate slots. One bowl serves one portion of tomato sauce. Without a bowl, the sauce stays in the pot. The base below supplies power and upgrades. Voltage limit 32 EU per packet. Base draw 6 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;cvera:kitchen_base#overview;Kitchen Base>"
+          "text": "Place on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Distribute ingredients among six slots. The pot uses the original recipe time. For tomato sauce, place a tomato in each of two slots and supply a bowl."
         },
+        {
+          "type": "paragraph",
+          "text": "Cooked food waits inside until the right container arrives. Stock bowls when turning §<link;cvera:tomato_noodle_mix#overview;Tomato Noodle Mix> into §<link;cvera:tomato_noodles#overview;Tomato Noodles>."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Base voltage tier 1, max voltage 32 EU/p. Base draw is 6 EU/t."
+        },
+        {
+          "type": "paragraph",
+          "text": "Install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> below. Connect the cable to that base."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:electric_pot",
-          "title": "Crafting"
+          "title": "Electric Pot"
         }
       ]
     }

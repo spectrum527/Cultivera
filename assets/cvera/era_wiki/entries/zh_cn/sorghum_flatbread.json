@@ -1,0 +1,26 @@
+{
+  "id": "sorghum_flatbread",
+  "category": "kitchen",
+  "order": 308,
+  "title": "高粱饼",
+  "summary": "一份高粱面团烤成一块饼，恢复 5 点饱食度和 5 点饱和度。",
+  "icon": "cvera:sorghum_flatbread",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:sorghum_flatbread"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把§<link;cvera:sorghum_dough#overview;高粱面团>放上营火，600 刻后即可取走。还可制成§<link;cvera:can_cvera_sorghum_flatbread#overview;高粱饼罐头>，或在§<link;cvera:food_processor#overview;料理机>中打成§<link;cvera:bottle_sauce_cvera_sorghum_flatbread#overview;瓶装高粱饼酱>所用的酱。"
+        }
+      ]
+    }
+  ]
+}

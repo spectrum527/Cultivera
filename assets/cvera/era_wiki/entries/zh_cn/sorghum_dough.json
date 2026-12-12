@@ -1,0 +1,26 @@
+{
+  "id": "sorghum_dough",
+  "category": "kitchen",
+  "order": 303,
+  "title": "高粱面团",
+  "summary": "两份高粱粉和 250 mB 水可调出两份面团。",
+  "icon": "cvera:sorghum_dough",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:sorghum_dough"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;mhera:chemical_reaction_pool#overview;化学反应池>里给§<link;cvera:sorghum_flour#overview;高粱粉>加水。将一份面团放在营火上烘烤，得到一块§<link;cvera:sorghum_flatbread#overview;高粱饼>。"
+        }
+      ]
+    }
+  ]
+}

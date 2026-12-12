@@ -1,0 +1,30 @@
+{
+  "id": "grape",
+  "category": "production",
+  "order": 3,
+  "title": "葡萄",
+  "summary": "一株成熟葡萄可反复采摘，每次收获 2 至 3 串。",
+  "icon": "cvera:grape",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:grape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;cvera:grape_seeds#overview;葡萄籽>种植。右击成熟藤蔓后，植株回到第 4 期。每串可直接食用，恢复 2 点饱食度和 1.2 点饱和度。"
+        },
+        {
+          "type": "paragraph",
+          "text": "两串可榨成§<link;cvera:bottle_juice_cvera_grape#overview;瓶装葡萄汁>或打成§<link;cvera:bottle_sauce_cvera_grape#overview;瓶装葡萄酱>。果酱用于制作§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。四串加 1,000 mB 水可酿§<link;cvera:bottle_wine_red_wine_young#overview;红葡萄酒（标准）>。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_cooked_mutton",
+  "category": "cans",
+  "order": 419,
+  "title": "Canned Cooked Mutton",
+  "summary": "Restores 6 hunger and 9.6 saturation.",
+  "icon": "cvera:can/minecraft/cooked_mutton",
+  "tags": [
+    "Canned food",
+    "Cooked Mutton"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/cooked_mutton"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cooked Mutton and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_minecraft_cooked_mutton#overview;Cooked Mutton Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

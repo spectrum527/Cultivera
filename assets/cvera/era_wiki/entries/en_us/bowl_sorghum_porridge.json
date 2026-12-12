@@ -1,0 +1,46 @@
+{
+  "id": "bowl_sorghum_porridge",
+  "category": "porridge",
+  "order": 703,
+  "title": "Sorghum Porridge",
+  "summary": "A 250 mB bowl. Restores 4 hunger and 6 saturation.",
+  "icon": "cvera:bowl/sorghum_porridge",
+  "tags": [
+    "Porridge",
+    "Sorghum",
+    "Porridge Cooker"
+  ],
+  "item_bindings": [
+    "cvera:bowl/sorghum_porridge"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 2 × §<link;cvera:sorghum#overview;Sorghum> with 500 mB of water in the §<link;cvera:porridge_cooker#overview;Porridge Cooker> for 500 mB of porridge. Use an empty bowl on the outlet to draw 250 mB."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 200 ticks and uses 1,600 EU."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Eating returns an empty bowl. You can also fill a §<link;cvera:meal_flask#overview;Meal Flask> directly with porridge."
+        },
+        {
+          "type": "paragraph",
+          "text": "With Farmer’s Delight, this also grants Comfort for 30 seconds."
+        }
+      ]
+    }
+  ]
+}

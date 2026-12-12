@@ -21,11 +21,11 @@ public final class FlaskProbe {
 
     /** Returns the amount persisted on this version's real stack. */
     public static int amount(ItemStack stack) {
-        return MealFlask.read(stack).getInt("amount");
+        return com.cultivera.cvera.SaveTags.getInt(MealFlask.read(stack), "amount");
     }
 
     /** Reads only the persisted source ID, even with its module removed. */
     public static String fluid(ItemStack stack) {
-        return MealFlask.read(stack).getString("fluid");
+        return com.cultivera.cvera.SaveTags.getString(MealFlask.read(stack), "fluid");
     }
 }

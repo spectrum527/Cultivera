@@ -1,0 +1,42 @@
+{
+  "id": "can_farmersdelight_cabbage_leaf",
+  "category": "cans",
+  "order": 431,
+  "title": "Canned Cabbage Leaf (Farmer's Delight)",
+  "summary": "Restores 1 hunger and 0.8 saturation.",
+  "icon": "cvera:can/farmersdelight/cabbage_leaf",
+  "tags": [
+    "Canned food",
+    "Cabbage Leaf",
+    "Farmer’s Delight"
+  ],
+  "item_bindings": [
+    "cvera:can/farmersdelight/cabbage_leaf"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cabbage Leaf and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_farmersdelight_cabbage_leaf#overview;Cabbage Leaf Juice (Farmer's Delight)>, §<link;cvera:bottle_sauce_farmersdelight_cabbage_leaf#overview;Cabbage Leaf Purée (Farmer's Delight)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

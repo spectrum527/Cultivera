@@ -8,7 +8,7 @@ import com.cultivera.cvera.flask.MealFlask;
 import com.cultivera.cvera.food.Processing;
 import com.cultivera.cvera.food.Serving;
 import com.cultivera.cvera.integration.machinera.CanningBridge;
-import com.cultivera.cvera.kitchen.KitchenRecipes;
+import com.cultivera.cvera.machine.MachineLayout;
 import com.cultivera.cvera.machine.Machines;
 import com.machinera.mhera.content.FluidFuelRegistry;
 import com.machinera.mhera.logistics.CellFamily;
@@ -34,11 +34,34 @@ public final class Content {
     }
 
     static void display(Consumer<Item> out) {
-        Machines.items().forEach(out);
+        MachineLayout.all().keySet().stream()
+                .filter(Content::visibleItem)
+                .map(path -> Machines.block(path).asItem())
+                .forEach(out);
         ITEMS.forEach(
                 (path, item) -> {
-                    if (Catalogs.visible("cvera:" + path)) out.accept(item.get());
+                    if (visibleItem(path) && Catalogs.visible("cvera:" + path))
+                        out.accept(item.get());
                 });
+    }
+
+    // Keep local registry entries for placed machines and stored pre-made ingredients.
+    private static boolean visibleItem(String path) {
+        return switch (path) {
+            case "kitchen_base",
+                    "electric_pot",
+                    "electric_board",
+                    "electric_skillet",
+                    "soil_enricher",
+                    "tomato_noodle_mix",
+                    "tomato_noodles",
+                    "corn_beef_patty_mix",
+                    "corn_beef_patty",
+                    "grape_roll_dough",
+                    "grape_roll" ->
+                    Catalogs.modules().enabled("farmersdelight");
+            default -> true;
+        };
     }
 
     static void define(
@@ -63,11 +86,11 @@ public final class Content {
                         "tomato_noodle_mix",
                         "corn_beef_patty_mix",
                         "grape_roll_dough"))
-            add.accept(part, () -> new Item(new Item.Properties()));
-        add.accept("roasted_corn", () -> edible(5, 6));
-        add.accept("sorghum_flatbread", () -> edible(5, 5));
-        add.accept("corn_beef_patty", () -> edible(6, 7));
-        add.accept("grape_roll", () -> edible(5, 4));
+            add.accept(part, () -> new Item(GameBindings.item(part)));
+        add.accept("roasted_corn", () -> edible("roasted_corn", 5, 6));
+        add.accept("sorghum_flatbread", () -> edible("sorghum_flatbread", 5, 5));
+        add.accept("corn_beef_patty", () -> edible("corn_beef_patty", 6, 7));
+        add.accept("grape_roll", () -> edible("grape_roll", 5, 4));
         add.accept(
                 "tomato_noodles", () -> new Serving("cvera:tomato_noodles", Serving.Kind.NOODLES));
         add.accept("meal_flask", MealFlask::new);
@@ -97,7 +120,6 @@ public final class Content {
         FarmRecipes.register();
         Processing.register();
         Cellar.register();
-        KitchenRecipes.register();
         Catalogs.watch((side, snapshot) -> CanningBridge.install(Catalogs.active()));
     }
 
@@ -123,7 +145,7 @@ public final class Content {
     }
 
     /** Plain edible item. Packaged food uses custom consumption to prevent re-canning. */
-    public static Item edible(int hunger, float saturation) {
-        return new Item(new Item.Properties().food(Ingredients.food(hunger, saturation)));
+    public static Item edible(String path, int hunger, float saturation) {
+        return new Item(GameBindings.item(path).food(Ingredients.food(hunger, saturation)));
     }
 }

@@ -1,0 +1,52 @@
+{
+  "id": "bottle_wine_tea_rice_wine_young",
+  "category": "wine",
+  "order": 825,
+  "title": "Standard Tea Rice Wine",
+  "summary": "Grants +8% attack speed and +0.05 knockback resistance for 30 seconds.",
+  "icon": "cvera:bottle/wine/tea_rice_wine/young",
+  "tags": [
+    "Wines and spirits",
+    "Standard",
+    "Kaleidoscope Cookery",
+    "Rice",
+    "Dried Tea Leaves"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/tea_rice_wine/young"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "One batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 3 × Rice, 1 × Dried Tea Leaves and 1,000 mB of water per batch. Select Standard and ferment for 1 round. A §<link;cvera:barrel#overview;Barrel> takes 6,000 ticks and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 4,500 ticks."
+        },
+        {
+          "type": "paragraph",
+          "text": "One batch yields 1,000 mB, enough for four bottles. Use a single kind of rice per batch, from Farmer’s Delight or Kaleidoscope Cookery."
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and refining",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<link;mhera:fluid_bottler#overview;Fluid Bottler> fills 250 mB per bottle. Drinking returns the bottle. Alcoholic drinks share a 5-second cooldown. A new drink replaces the previous effect."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<link;cvera:rectifier#overview;Rectifier> yields 35 mB of ethanol per 250 mB of this drink. Aging extends its effect without increasing ethanol yield."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other grades include §<link;cvera:bottle_wine_tea_rice_wine_aged#overview;Premium Tea Rice Wine>, §<link;cvera:bottle_wine_tea_rice_wine_reserve#overview;Reserve Tea Rice Wine>."
+        }
+      ]
+    }
+  ]
+}

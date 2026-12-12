@@ -21,12 +21,24 @@ for file in (SOURCE / "chemical_reaction").glob("*.json"):
 def put(key, value, namespace="cvera"):
     file = out / "data" / namespace / (key + ".json")
     file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(
-        json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    file.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-neo = mc == "1.21.1"
+modern = mc.startswith("26.")
+neo = mc == "1.21.1" or modern
+
+
+def optional(key):
+    return {"id": key, "required": False}
+
+
+def farmers(body, enabled=True):
+    prefix = "neoforge" if neo else "forge"
+    loaded = dict(type=prefix + ":mod_loaded", modid="farmersdelight")
+    body["neoforge:conditions" if neo else "conditions"] = [
+        loaded if enabled else dict(type=prefix + ":not", value=loaded)
+    ]
+    return body
 
 
 def tag(kind, key, values, ns="cvera"):
@@ -37,11 +49,13 @@ def tag(kind, key, values, ns="cvera"):
 tag("item", "soil_nutrients", ["minecraft:bone_meal", "minecraft:rotten_flesh"])
 tag("item", "milling/wheat", ["minecraft:wheat"])
 tag("item", "milling/sorghum", ["cvera:sorghum"])
-tag("block", "rich_farmland", ["farmersdelight:rich_soil_farmland"])
-tag("block", "trellises", ["farmersdelight:rope"])
+tag("block", "rich_farmland", [optional("farmersdelight:rich_soil_farmland")])
+tag("block", "trellises", [optional("farmersdelight:rope")])
 
 
 def item(key):
+    if modern:
+        return key
     return {"tag": key[1:]} if key.startswith("#") else {"item": key}
 
 
@@ -50,6 +64,10 @@ def result(key, count=1):
 
 
 def recipe(name, body):
+    if name in ("tomato_noodles", "cut_flax", "corn_beef_patty", "grape_roll"):
+        if modern:
+            return
+        farmers(body)
     put(("recipe/" if neo else "recipes/") + name, body)
 
 
@@ -67,10 +85,6 @@ def shapeless(name, ingredients, target, n=1):
 machines = read("machines")
 symbols = json.loads((SOURCE / "ingredients.json").read_text())
 conventions = "c" if neo else "forge"
-
-
-def optional(key):
-    return {"id": key, "required": False}
 
 
 # Only interchangeable supplies use generic tags. Tools, preloaded machines and samples keep their identity.
@@ -93,26 +107,42 @@ for letter, (key, alias) in materials.items():
     tag(
         "item",
         "assembly/" + key,
-        [symbols[letter]]
-        + ([optional("#" + conventions + ":" + alias)] if alias else []),
+        [symbols[letter]] + ([optional("#" + conventions + ":" + alias)] if alias else []),
     )
     symbols[letter] = "#cvera:assembly/" + key
-tag(
-    "item", "can_casings", ["#cvera:assembly/tin_casing", "#cvera:assembly/iron_casing"]
-)
+tag("item", "can_casings", ["#cvera:assembly/tin_casing", "#cvera:assembly/iron_casing"])
 
 
 def assemble(path, grid):
     pattern = grid.replace(".", " ").split("/")
-    recipe(
-        path,
-        dict(
+    letters = sorted(set("".join(pattern)) - {" "})
+
+    def body(materials):
+        return dict(
             type="cvera:assembly",
             pattern=pattern,
-            key={k: item(symbols[k]) for k in sorted(set("".join(pattern)) - {" "})},
+            key={k: item(materials[k]) for k in letters},
             result=result("cvera:" + path),
-        ),
-    )
+        )
+
+    if path in {
+        "soil_enricher",
+        "kitchen_base",
+        "electric_pot",
+        "electric_board",
+        "electric_skillet",
+    }:
+        if not modern:
+            recipe(path, farmers(body(symbols)))
+    elif path in {"food_processor", "porridge_cooker"}:
+        fallback = body(dict(symbols, O="minecraft:cauldron", K="minecraft:shears"))
+        if modern:
+            recipe(path, fallback)
+        else:
+            recipe(path, farmers(body(symbols)))
+            recipe(path + "_standalone", farmers(fallback, False))
+    else:
+        recipe(path, body(symbols))
 
 
 for machine in machines:
@@ -186,11 +216,7 @@ def drops(block, pools):
 def pool(name, low=1, high=1, conditions=()):
     entry = {"type": "minecraft:item", "name": name}
     if low != 1 or high != 1:
-        amount = (
-            low
-            if low == high
-            else {"type": "minecraft:uniform", "min": low, "max": high}
-        )
+        amount = low if low == high else {"type": "minecraft:uniform", "min": low, "max": high}
         entry["functions"] = [dict(function="minecraft:set_count", count=amount)]
     return dict(rolls=1, entries=[entry], conditions=list(conditions))
 
@@ -218,9 +244,7 @@ biomes = {
     "corn": ["minecraft:plains", "minecraft:sunflower_plains"],
     "sorghum": ["#minecraft:is_savanna"],
 }
-profiles = json.loads(
-    (ROOT / "src/datagen/parts/04/fields.json").read_text(encoding="utf8")
-)
+profiles = json.loads((ROOT / "src/datagen/parts/04/fields.json").read_text(encoding="utf8"))
 platform = "neoforge" if neo else "forge"
 for profile in profiles:
     species = profile["produce"].split(":")[1]
@@ -241,9 +265,7 @@ for profile in profiles:
     produce = pool(profile["produce"], harvest["min"], harvest["max"], [mature])
     if seed == profile["produce"]:
         pools = [
-            pool(
-                seed, 1, 1, [lower, dict(condition="minecraft:inverted", term=mature)]
-            ),
+            pool(seed, 1, 1, [lower, dict(condition="minecraft:inverted", term=mature)]),
             produce,
         ]
         drops(wild, [pool(seed, 2, 3)])
@@ -263,62 +285,59 @@ for profile in profiles:
     drops(block, pools)
     tag("item", "crops/" + species, [profile["produce"]], conventions)
     put("tags/worldgen/biome/has_" + wild, dict(replace=False, values=biomes[species]))
-    put(
-        "worldgen/configured_feature/" + wild,
-        {
-            "type": "minecraft:random_patch",
-            "config": {
-                "tries": 3,
-                "xz_spread": 3,
-                "y_spread": 1,
-                "feature": {
-                    "feature": {
-                        "type": "minecraft:simple_block",
-                        "config": {
-                            "to_place": {
-                                "type": "minecraft:simple_state_provider",
-                                "state": {"Name": "cvera:" + wild},
-                            }
-                        },
-                    },
-                    "placement": [
-                        {
-                            "type": "minecraft:block_predicate_filter",
-                            "predicate": {
-                                "type": "minecraft:all_of",
-                                "predicates": [
-                                    {
-                                        "type": "minecraft:matching_blocks",
-                                        "blocks": ["minecraft:air"],
-                                    },
-                                    {
-                                        "type": "minecraft:matching_blocks",
-                                        "offset": [0, -1, 0],
-                                        "blocks": [
-                                            "minecraft:grass_block",
-                                            "minecraft:dirt",
-                                        ],
-                                    },
-                                ],
-                            },
-                        }
-                    ],
-                },
-            },
+    plant = dict(
+        type="minecraft:simple_block",
+        config={
+            "to_place": {
+                "type": "minecraft:simple_state_provider",
+                "state": {"Name": "cvera:" + wild},
+            }
         },
     )
-    put(
-        "worldgen/placed_feature/" + wild,
-        {
-            "feature": "cvera:" + wild,
-            "placement": [
-                {"type": "minecraft:rarity_filter", "chance": 24},
-                {"type": "minecraft:in_square"},
-                {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
-                {"type": "minecraft:biome"},
+    ground = dict(
+        type="minecraft:block_predicate_filter",
+        predicate={
+            "type": "minecraft:all_of",
+            "predicates": [
+                {"type": "minecraft:matching_blocks", "blocks": ["minecraft:air"]},
+                {
+                    "type": "minecraft:matching_blocks",
+                    "blocks": ["minecraft:grass_block", "minecraft:dirt"],
+                    "offset": [0, -1, 0],
+                },
             ],
         },
     )
+    placement = [
+        {"type": "minecraft:rarity_filter", "chance": 24},
+        {"type": "minecraft:in_square"},
+        {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
+        {"type": "minecraft:biome"},
+    ]
+    if modern:
+        # 26.x moved random patch repetition and spread into the placement pipeline.
+        def spread(n):
+            return dict(type="minecraft:trapezoid", min=-n, max=n, plateau=0)
+
+        placement.extend(
+            [
+                dict(type="minecraft:count", count=3),
+                dict(type="minecraft:random_offset", xz_spread=spread(3), y_spread=spread(1)),
+                ground,
+            ]
+        )
+    else:
+        plant = dict(
+            type="minecraft:random_patch",
+            config=dict(
+                tries=3,
+                xz_spread=3,
+                y_spread=1,
+                feature=dict(feature=plant, placement=[ground]),
+            ),
+        )
+    put("worldgen/configured_feature/" + wild, plant)
+    put("worldgen/placed_feature/" + wild, dict(feature="cvera:" + wild, placement=placement))
     put(
         platform + "/biome_modifier/" + wild,
         dict(
@@ -345,7 +364,27 @@ def owned(key):
     return key if ":" in key else "cvera:" + key
 
 
+if modern:
+    for model in (ROOT / "assets/cvera/models/item").rglob("*.json"):
+        path = model.relative_to(ROOT / "assets/cvera/models/item")
+        target = out / "assets/cvera/items" / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(
+            json.dumps(
+                {
+                    "model": {
+                        "type": "minecraft:model",
+                        "model": "cvera:item/" + path.with_suffix("").as_posix(),
+                    }
+                }
+            )
+        )
+
+
 for i, (key, icon, *_) in enumerate(MILESTONES):
+    kitchen = key in {"soil", "kitchen", "first_meal"}
+    if kitchen and modern:
+        continue
     icon = owned(icon)
     display = {
         "title": {"translate": "advancements.cvera." + key},
@@ -368,7 +407,11 @@ for i, (key, icon, *_) in enumerate(MILESTONES):
     criteria = {"held": inventory(icon)}
     if key == "root":
         criteria = {"seed": inventory(*(p["seed"] for p in profiles))}
-        display["background"] = "minecraft:textures/block/oak_planks.png"
+        display["background"] = (
+            "minecraft:gui/advancements/backgrounds/stone"
+            if modern
+            else "minecraft:textures/block/oak_planks.png"
+        )
     if key == "first_meal":
         criteria = {"meal": dict(trigger="minecraft:impossible")}
     if key == "kitchen":
@@ -376,4 +419,8 @@ for i, (key, icon, *_) in enumerate(MILESTONES):
     data = {"display": display, "criteria": criteria}
     if i > 0:
         data["parent"] = "cvera:" + MILESTONES[i - 1][0]
+    if key == "can":
+        data["parent"] = "cvera:root"
+    if kitchen:
+        farmers(data)
     put(("advancement/" if neo else "advancements/") + key, data)

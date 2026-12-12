@@ -78,7 +78,7 @@ def defaults():
         if row["type"] == "porridge":
             add(
                 dict(
-                    meta("porridge", row["id"]),
+                    meta("porridge", row["id"], source.split(":")[0]),
                     grain=dict(item=source, count=row["count"]),
                     water_mb=row["water"],
                     amount_mb=row["output_mb"],
@@ -148,6 +148,10 @@ def defaults():
             dict(item=s.split("@")[0], count=int(s.split("@")[1]))
             for s in row["ingredients"].split()
         ]
+        for ingredient in items:
+            mod = ingredient["item"].split(":")[0]
+            if mod not in {"cvera", "minecraft"} and mod not in recipe["requires"]:
+                recipe["requires"].append(mod)
         if distilled:
             still = machines["distiller"]
             recipe.update(

@@ -1,0 +1,42 @@
+{
+  "id": "can_kaleidoscope_cookery_cooked_lamb_chops",
+  "category": "cans",
+  "order": 462,
+  "title": "Canned Cooked Lamb Chops (Kaleidoscope Cookery)",
+  "summary": "Restores 3 hunger and 4.8 saturation.",
+  "icon": "cvera:can/kaleidoscope_cookery/cooked_lamb_chops",
+  "tags": [
+    "Canned food",
+    "Cooked Lamb Chops",
+    "Kaleidoscope Cookery"
+  ],
+  "item_bindings": [
+    "cvera:can/kaleidoscope_cookery/cooked_lamb_chops"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cooked Lamb Chops and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_kaleidoscope_cookery_cooked_lamb_chops#overview;Cooked Lamb Chops Purée (Kaleidoscope Cookery)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "can_cvera_roasted_corn",
+  "category": "cans",
+  "order": 444,
+  "title": "烤玉米罐头",
+  "summary": "恢复 5 点饱食度和 6 点饱和度。",
+  "icon": "cvera:can/cvera/roasted_corn",
+  "tags": [
+    "罐头",
+    "烤玉米"
+  ],
+  "item_bindings": [
+    "cvera:can/cvera/roasted_corn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "装罐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把 1 份§<link;cvera:roasted_corn#overview;烤玉米>和 1 个§<link;cvera:empty_can#overview;空罐头>放入§<link;mhera:solid_canner#overview;固体装罐机>，也可用§<link;mhera:canner#overview;流体/固体装罐机>的固体装罐模式。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同一种原料还可制成§<link;cvera:bottle_juice_cvera_roasted_corn#overview;瓶装烤玉米汁>、§<link;cvera:bottle_sauce_cvera_roasted_corn#overview;瓶装烤玉米酱>。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "饱食度已满时仍能吃。吃完返还§<link;cvera:empty_can#overview;空罐头>。"
+        }
+      ]
+    }
+  ]
+}

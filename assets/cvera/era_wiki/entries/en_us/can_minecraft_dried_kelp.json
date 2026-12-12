@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_dried_kelp",
+  "category": "cans",
+  "order": 407,
+  "title": "Canned Dried Kelp",
+  "summary": "Restores 1 hunger and 0.6 saturation.",
+  "icon": "cvera:can/minecraft/dried_kelp",
+  "tags": [
+    "Canned food",
+    "Dried Kelp"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/dried_kelp"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Dried Kelp and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_dried_kelp#overview;Dried Kelp Juice>, §<link;cvera:bottle_sauce_minecraft_dried_kelp#overview;Dried Kelp Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

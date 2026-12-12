@@ -1,0 +1,41 @@
+{
+  "id": "can_cvera_corn",
+  "category": "cans",
+  "order": 443,
+  "title": "Canned Corn",
+  "summary": "Restores 2 hunger and 1.2 saturation.",
+  "icon": "cvera:can/cvera/corn",
+  "tags": [
+    "Canned food",
+    "Corn"
+  ],
+  "item_bindings": [
+    "cvera:can/cvera/corn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × §<link;cvera:corn#overview;Corn> and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_cvera_corn#overview;Corn Juice>, §<link;cvera:bottle_sauce_cvera_corn#overview;Corn Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

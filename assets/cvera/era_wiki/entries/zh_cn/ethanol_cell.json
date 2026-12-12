@@ -1,0 +1,30 @@
+{
+  "id": "ethanol_cell",
+  "category": "materials",
+  "order": 205,
+  "title": "乙醇单元",
+  "summary": "一个单元装 1,000 mB 乙醇，完全消耗可发出 24,000 EU。",
+  "icon": "cvera:ethanol_cell",
+  "tags": [
+    "材料与容器"
+  ],
+  "item_bindings": [
+    "cvera:ethanol_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "获取与使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "让§<link;cvera:rectifier#overview;精馏机>处理成酒，将乙醇装入§<link;mhera:fluid_cell#overview;通用流体单元>。例如，每 250 mB 标准红葡萄酒可提取 40 mB 乙醇，装满一单元需要 25 份。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把单元放入§<link;mhera:semifluid_generator#overview;半流质发电机>，烧完返还空单元。24,000 EU 为毛发电量，计算净收益时还要扣除种植、蒸馏和精馏的耗电。"
+        }
+      ]
+    }
+  ]
+}

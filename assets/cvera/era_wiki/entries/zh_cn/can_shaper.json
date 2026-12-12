@@ -1,10 +1,13 @@
 {
   "id": "can_shaper",
-  "category": "production",
-  "order": 16,
+  "category": "machines",
+  "order": 107,
   "title": "罐头塑形机",
-  "summary": "1 个锡质外壳或铁质外壳压成 1 个可回收空罐头。",
+  "summary": "把锡质或铁质外壳压成可回收的空罐头。",
   "icon": "cvera:can_shaper",
+  "tags": [
+    "机器与厨具"
+  ],
   "item_bindings": [
     "cvera:can_shaper"
   ],
@@ -15,12 +18,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "1 个锡质外壳或铁质外壳压成 1 个可回收空罐头。 耐压 32 EU/包。基础功耗 4 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;mhera:solid_canner#overview;固体装罐机>"
+          "text": "每次消耗 1 个外壳，80 刻后产出 1 个§<link;cvera:empty_can#overview;空罐头>。将空罐与一件食材送入§<link;mhera:solid_canner#overview;固体装罐机>封装。若使用金胡萝卜，可制成§<link;cvera:can_minecraft_golden_carrot#overview;金胡萝卜罐头>。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "电压等级1，最大电压32 EU/p。基础功耗 4 EU/t。"
         },
+        {
+          "type": "paragraph",
+          "text": "四个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;高压升级>、§<link;mhera:energy_storage_upgrade#overview;储能升级>、§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>、§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>、§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:can_shaper",
-          "title": "合成"
+          "title": "罐头塑形机"
         }
       ]
     }

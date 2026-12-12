@@ -1,11 +1,12 @@
 package com.cultivera.cvera.compat.optional;
 
+import com.cultivera.cvera.GameBindings;
+import com.cultivera.cvera.SaveTags;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.machine.MachineLayout;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import org.slf4j.LoggerFactory;
 
 /**
@@ -32,44 +33,46 @@ public final class Quarantine {
 
     private static String check(CompoundTag data) {
         for (String key : Set.of("holding", "serving")) {
-            if (data.contains(key) && !stack(data.getCompound(key)))
-                return key + " " + data.getCompound(key).getString("id");
+            if (data.contains(key) && !stack(SaveTags.getCompound(data, key)))
+                return key + " " + SaveTags.getString(SaveTags.getCompound(data, key), "id");
         }
         if (!data.contains("machine")) return data.contains("holding") ? null : "missing machine";
-        var layout = MachineLayout.all().get(data.getString("machine"));
-        if (layout == null || data.getInt("version") != 1) return "machine or schema version";
-        var items = data.getCompound("inventory");
-        for (String key : items.getAllKeys()) {
-            var tag = items.getCompound(key);
-            if (!stack(tag)) return "inventory " + tag.getString("id");
+        var layout = MachineLayout.all().get(SaveTags.getString(data, "machine"));
+        if (layout == null || SaveTags.getInt(data, "version") != 1)
+            return "machine or schema version";
+        var items = SaveTags.getCompound(data, "inventory");
+        for (String key : SaveTags.keys(items)) {
+            var tag = SaveTags.getCompound(items, key);
+            if (!stack(tag)) return "inventory " + SaveTags.getString(tag, "id");
             if (!key.matches("0|[1-9][0-9]?")
                     || Integer.parseInt(key)
                             >= (layout.kitchen() ? layout.materials() : layout.size()))
                 return "unknown slot";
         }
         for (int i = 0; i < layout.tanks().size(); i++) {
-            String key = data.getString("fluid" + i);
-            int amount = data.getInt("amount" + i);
+            String key = SaveTags.getString(data, "fluid" + i);
+            int amount = SaveTags.getInt(data, "amount" + i);
             if (amount < 0
                     || amount > layout.tanks().get(i).capacity()
                     || amount > 0 && !fluid(key)) return "tank " + key;
         }
-        var signature = data.getCompound("signature");
-        for (String key : signature.getAllKeys()) {
+        var signature = SaveTags.getCompound(data, "signature");
+        for (String key : SaveTags.keys(signature)) {
             if (key.equals("dish") || key.startsWith("slot") || key.startsWith("yield")) {
-                if (!stack(signature.getCompound(key)))
-                    return "batch " + signature.getCompound(key).getString("id");
+                if (!stack(SaveTags.getCompound(signature, key)))
+                    return "batch "
+                            + SaveTags.getString(SaveTags.getCompound(signature, key), "id");
             } else if (key.startsWith("liquid")
                     || key.startsWith("output")
                     || key.startsWith("grade")) {
-                if (!fluid(signature.getString(key)))
-                    return "batch fluid " + signature.getString(key);
+                if (!fluid(SaveTags.getString(signature, key)))
+                    return "batch fluid " + SaveTags.getString(signature, key);
             }
         }
         if (data.contains("grade")) {
-            String id = signature.getString("recipe");
+            String id = SaveTags.getString(signature, "recipe");
             var brew = Catalogs.active().brews().get(id);
-            int grade = data.getInt("grade"), batches = data.getInt("batches");
+            int grade = SaveTags.getInt(data, "grade"), batches = SaveTags.getInt(data, "batches");
             if (!layout.passive()
                     || brew == null
                     || grade < 0
@@ -78,28 +81,29 @@ public final class Quarantine {
                     || batches > (layout.path().equals("iron_barrel") ? 4 : 1))
                 return "sealed recipe " + id;
             for (int i = 0; i < 3; i++)
-                if (!brew.grades().get(i).equals(signature.getString("grade" + i)))
+                if (!brew.grades().get(i).equals(SaveTags.getString(signature, "grade" + i)))
                     return "grade " + id;
-            int volume = data.getInt("amount1");
+            int volume = SaveTags.getInt(data, "amount1");
             if (volume > batches * brew.outputMb()
                     || (grade == 0
                             ? volume != 0
                             : volume <= 0
                                     || !brew.grades()
                                             .get(grade - 1)
-                                            .equals(data.getString("fluid1"))))
+                                            .equals(SaveTags.getString(data, "fluid1"))))
                 return "sealed volume " + id;
-            if (grade > 0 && !data.getBoolean("opened") && volume != batches * brew.outputMb())
-                return "partial unopened batch " + id;
+            if (grade > 0
+                    && !SaveTags.getBoolean(data, "opened")
+                    && volume != batches * brew.outputMb()) return "partial unopened batch " + id;
         }
         return null;
     }
 
     private static boolean valid(String id) {
-        if (id.length() > 256 || ResourceLocation.tryParse(id) == null || !id.contains(":"))
-            return false;
+        if (id.length() > 256 || GameBindings.parse(id) == null || !id.contains(":")) return false;
         String mod = id.substring(0, id.indexOf(':'));
-        return !mod.startsWith("kaleidoscope_") || Catalogs.modules().enabled(mod);
+        return (!mod.startsWith("kaleidoscope_") && !mod.equals("farmersdelight"))
+                || Catalogs.modules().enabled(mod);
     }
 
     private static boolean fluid(String id) {
@@ -113,15 +117,18 @@ public final class Quarantine {
     }
 
     private static boolean stack(CompoundTag tag) {
-        String id = tag.getString("id");
-        int count = tag.contains("Count") ? tag.getInt("Count") : tag.getInt("count");
+        String id = SaveTags.getString(tag, "id");
+        int count =
+                tag.contains("Count")
+                        ? SaveTags.getInt(tag, "Count")
+                        : SaveTags.getInt(tag, "count");
         if (!valid(id)
                 || id.equals("minecraft:air")
                 || count < 1
                 || count > 127
                 || !Catalogs.registry().item(id)
                 || !Catalogs.visible(id)) return false;
-        for (String field : tag.getCompound("components").getAllKeys()) {
+        for (String field : SaveTags.keys(SaveTags.getCompound(tag, "components"))) {
             String key = field.startsWith("!") ? field.substring(1) : field;
             if (!valid(key) || !Catalogs.registry().component(key)) return false;
         }

@@ -16,6 +16,16 @@ def pins = [
         wthit: ['wthit', 'xmRpwbgr', '62bffce151601da635409ef048642c2acda7a912a28a935df68239e8c1c35cb7'],
         top: ['the-one-probe', 'kxB9y8zd', '4c9eb3c207108659c2ca512641e650eabe316a7c5c9b898ef891d8b6eaa814e5'],
     ],
+    '26.1.2': [
+        jade: ['jade', 'Pr1h4azo', '3cd0629abfbacfb90a32d10f8c613549cf2580926a0e267dc9ad6fadd301b502'],
+        wthit: ['wthit', '86roxNra', 'a6bb933692af6d672ebf532c5b3af6b98364e3bd8e7dc188b280f6d2b9b3a095'],
+        top: ['the-one-probe', 'xD8Yvxod', '299fa94c6c8d8d90faad8923a12dc745ca67bce976795d2698dc99ed6b89de01']
+    ],
+    '26.2': [
+        jade: ['jade', 'GBES6etT', '4827911473610ff1529abb5cfe1a74ece2d838f297c57591a82d211222623417'],
+        wthit: ['wthit', '6TB1L4QG', '6e341d25b264685803df6a312b494d19da5707050676488cce43468df4349d2b'],
+        top: ['the-one-probe', 'igbuHaA1', '295392f34051a0ba3e497708e7517ec2a19204d6d95de507c71cf19f09a71c2a']
+    ]
 ][project.name]
 
 repositories {

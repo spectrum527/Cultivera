@@ -1,0 +1,50 @@
+{
+  "id": "bottle_wine_dry_cider_aged",
+  "category": "wine",
+  "order": 808,
+  "title": "Premium Dry Cider",
+  "summary": "Grants +6% attack speed and movement speed for 45 seconds.",
+  "icon": "cvera:bottle/wine/dry_cider/aged",
+  "tags": [
+    "Wines and spirits",
+    "Premium",
+    "Apple"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/dry_cider/aged"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "One batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 4 × Apple and 1,000 mB of water per batch. Select Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks."
+        },
+        {
+          "type": "paragraph",
+          "text": "One batch yields 1,000 mB, enough for four bottles."
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and refining",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<link;mhera:fluid_bottler#overview;Fluid Bottler> fills 250 mB per bottle. Drinking returns the bottle. Alcoholic drinks share a 5-second cooldown. A new drink replaces the previous effect."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<link;cvera:rectifier#overview;Rectifier> yields 25 mB of ethanol per 250 mB of this drink. Aging extends its effect without increasing ethanol yield."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other grades include §<link;cvera:bottle_wine_dry_cider_young#overview;Standard Dry Cider>, §<link;cvera:bottle_wine_dry_cider_reserve#overview;Reserve Dry Cider>."
+        }
+      ]
+    }
+  ]
+}

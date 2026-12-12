@@ -1,0 +1,37 @@
+{
+  "id": "linen_strap",
+  "category": "materials",
+  "order": 202,
+  "title": "亚麻带",
+  "summary": "将三份亚麻纤维横排，编成一条餐瓶用的背带。",
+  "icon": "cvera:linen_strap",
+  "tags": [
+    "材料与容器"
+  ],
+  "item_bindings": [
+    "cvera:linen_strap"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "获取与使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用三份§<link;cvera:flax_fiber#overview;亚麻纤维>合成。制作§<link;cvera:meal_flask#overview;餐瓶>时把背带放在顶行中央，正下方是排空的§<link;mhera:fluid_cell#overview;通用流体单元>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:linen_strap",
+          "title": "亚麻带"
+        }
+      ]
+    }
+  ]
+}

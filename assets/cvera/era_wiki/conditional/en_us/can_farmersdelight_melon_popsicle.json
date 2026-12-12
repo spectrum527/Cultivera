@@ -1,0 +1,46 @@
+{
+  "id": "can_farmersdelight_melon_popsicle",
+  "category": "cans",
+  "order": 433,
+  "title": "Canned Melon Popsicle (Farmer's Delight)",
+  "summary": "Restores 3 hunger and 1.2 saturation.",
+  "icon": "cvera:can/farmersdelight/melon_popsicle",
+  "tags": [
+    "Canned food",
+    "Melon Popsicle",
+    "Farmer’s Delight"
+  ],
+  "item_bindings": [
+    "cvera:can/farmersdelight/melon_popsicle"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Melon Popsicle and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_farmersdelight_melon_popsicle#overview;Melon Popsicle Juice (Farmer's Delight)>, §<link;cvera:bottle_sauce_farmersdelight_melon_popsicle#overview;Melon Popsicle Purée (Farmer's Delight)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Extinguishes you if you are on fire."
+        },
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

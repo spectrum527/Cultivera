@@ -1,7 +1,6 @@
 {
   "required_mods": [
-    "cvera",
-    "farmersdelight"
+    "cvera"
   ],
   "fluid_inputs": [
     {

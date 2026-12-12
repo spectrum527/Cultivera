@@ -1,0 +1,46 @@
+{
+  "id": "bowl_corn_porridge",
+  "category": "porridge",
+  "order": 701,
+  "title": "碗装玉米粥",
+  "summary": "每碗 250 mB，恢复 4 点饱食度和 4 点饱和度。",
+  "icon": "cvera:bowl/corn_porridge",
+  "tags": [
+    "粥",
+    "玉米",
+    "电粥锅"
+  ],
+  "item_bindings": [
+    "cvera:bowl/corn_porridge"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:porridge_cooker#overview;电粥锅>中加入 2 份§<link;cvera:corn#overview;玉米>和 500 mB 水，得到 500 mB 粥。用空碗右击出液面，每次盛出 250 mB。"
+        },
+        {
+          "type": "paragraph",
+          "text": "未安装升级时，每批加工 200 刻，耗电 1,600 EU。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "吃完返还空碗。也可以直接用粥液灌装§<link;cvera:meal_flask#overview;餐瓶>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "装有农夫乐事时，获得舒适，持续 30 秒。"
+        }
+      ]
+    }
+  ]
+}

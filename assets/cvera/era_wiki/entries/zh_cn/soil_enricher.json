@@ -1,10 +1,13 @@
 {
   "id": "soil_enricher",
-  "category": "production",
-  "order": 11,
+  "category": "machines",
+  "order": 102,
   "title": "育肥机",
-  "summary": "消耗 1 泥土和 1 腐肉或骨粉，得到 1 块沃土。另投 100 mB 增效液得到 2 块。",
+  "summary": "用泥土和有机料生产农夫乐事的沃土。",
   "icon": "cvera:soil_enricher",
+  "tags": [
+    "机器与厨具"
+  ],
   "item_bindings": [
     "cvera:soil_enricher"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "消耗 1 泥土和 1 腐肉或骨粉，得到 1 块沃土。另投 100 mB 增效液得到 2 块。 耐压 32 EU/包。基础功耗 4 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。另支持与液槽方向相符的流体抽入或弹出升级。关联设备 §<link;cvera:organic_chamber#overview;有机培育仓>"
+          "text": "放入 1 块泥土和 1 份腐肉或骨粉，每 1,800 刻产出 1 块沃土。开工时另有 100 mB §<link;mhera:fertilizer_slurry#overview;肥浆>或环保纪元的培养液，可产出 2 块。"
         },
+        {
+          "type": "paragraph",
+          "text": "这里会消耗泥土，无需供水。想保留泥土复制样本时，请使用§<link;cvera:organic_chamber#overview;有机培育仓>。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "电压等级1，最大电压32 EU/p。基础功耗 4 EU/t。"
+        },
+        {
+          "type": "paragraph",
+          "text": "四个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;高压升级>、§<link;mhera:energy_storage_upgrade#overview;储能升级>、§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>、§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>、§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>、§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:soil_enricher",
-          "title": "合成"
+          "title": "育肥机"
         }
       ]
     }

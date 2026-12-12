@@ -113,13 +113,4 @@ public final class MachineBlock extends MachineLoot
             MachineAccess.refresh(node);
         }
     }
-
-    @Override
-    public void onRemove(
-            BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
-        if (!state.is(next.getBlock())
-                && level instanceof ServerLevel
-                && level.getBlockEntity(pos) instanceof MachineNode node) node.dropInventory();
-        super.onRemove(state, level, pos, next, moving);
-    }
 }

@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_cooked_rabbit",
+  "category": "cans",
+  "order": 421,
+  "title": "Canned Cooked Rabbit",
+  "summary": "Restores 5 hunger and 6 saturation.",
+  "icon": "cvera:can/minecraft/cooked_rabbit",
+  "tags": [
+    "Canned food",
+    "Cooked Rabbit"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/cooked_rabbit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cooked Rabbit and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_minecraft_cooked_rabbit#overview;Cooked Rabbit Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

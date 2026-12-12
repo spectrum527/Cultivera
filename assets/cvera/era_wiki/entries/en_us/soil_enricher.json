@@ -1,10 +1,13 @@
 {
   "id": "soil_enricher",
-  "category": "production",
-  "order": 11,
+  "category": "machines",
+  "order": 102,
   "title": "Soil Enricher",
-  "summary": "Use dirt with bone meal or rotten flesh. A 100 mB dose of fertilizer slurry doubles the yield to two blocks of rich soil.",
+  "summary": "Convert dirt and organic matter into Farmer’s Delight rich soil.",
   "icon": "cvera:soil_enricher",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:soil_enricher"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use dirt with bone meal or rotten flesh. A 100 mB dose of fertilizer slurry doubles the yield to two blocks of rich soil. Voltage limit 32 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;cvera:organic_chamber#overview;Organic Chamber>"
+          "text": "One dirt and one rotten flesh or bone meal yield one rich soil every 1,800 ticks. A 100 mB dose of §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> or Ecolera culture medium doubles the yield."
         },
+        {
+          "type": "paragraph",
+          "text": "The machine consumes the dirt and needs no water. Use the §<link;cvera:organic_chamber#overview;Organic Chamber> to grow copies while keeping the dirt."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voltage tier 1, max voltage 32 EU/p. Base draw is 4 EU/t."
+        },
+        {
+          "type": "paragraph",
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>, §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>, §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling>."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:soil_enricher",
-          "title": "Crafting"
+          "title": "Soil Enricher"
         }
       ]
     }

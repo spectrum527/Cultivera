@@ -1,10 +1,13 @@
 {
   "id": "barrel",
-  "category": "production",
-  "order": 20,
+  "category": "machines",
+  "order": 111,
   "title": "酒桶",
-  "summary": "不耗电。按所选品质等待 1 至 3 轮，未到目标前封闭出液口。",
+  "summary": "一批酒用水 1,000 mB，按目标品质自动开阀。",
   "icon": "cvera:barrel",
+  "tags": [
+    "机器与厨具"
+  ],
   "item_bindings": [
     "cvera:barrel"
   ],
@@ -15,12 +18,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "不耗电。按所选品质等待 1 至 3 轮，未到目标前封闭出液口。 无需供电，不安装升级。关联设备 §<link;cvera:distiller#overview;蒸馏机>"
+          "text": "按配方放入精确数量的原料。例如 4 串§<link;cvera:grape#overview;葡萄>加水可酿 1,000 mB 红葡萄酒。每轮 6,000 刻，第一轮为标准，第二轮为佳品，第三轮为典藏。"
         },
+        {
+          "type": "paragraph",
+          "text": "从同一批酒中取出一部分后，余酒品质固定。需要同时酿多批时改用§<link;cvera:iron_barrel#overview;铁皮酒桶>。酒醪要送进§<link;cvera:distiller#overview;蒸馏机>。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "发酵无需供电。酒桶没有电池槽或升级槽。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:barrel",
-          "title": "合成"
+          "title": "酒桶"
         }
       ]
     }

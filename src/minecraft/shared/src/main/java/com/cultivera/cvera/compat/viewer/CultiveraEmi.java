@@ -1,5 +1,6 @@
 package com.cultivera.cvera.compat.viewer;
 
+import com.cultivera.cvera.GameBindings;
 import com.cultivera.cvera.catalog.CatalogSnapshot;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.catalog.Profiles.Fluid;
@@ -25,7 +26,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.Slot;
 
 /** Loaded by EMI only. Registration rebuilds all categories from the current catalog generation. */
@@ -46,8 +46,6 @@ public final class CultiveraEmi implements EmiPlugin {
             registry.addWorkstation(category, icon(path));
             for (var page : entries) registry.addRecipe(new Display(category, page));
         }
-        kitchen(registry, VanillaEmiRecipeCategories.CAMPFIRE_COOKING, "electric_skillet");
-        EmiKitchen.register(registry);
         registry.addRecipeHandler(Machines.menu(), new Transfer());
         watch();
     }
@@ -77,7 +75,7 @@ public final class CultiveraEmi implements EmiPlugin {
     }
 
     static EmiRecipeCategory category(String path) {
-        return new EmiRecipeCategory(ResourceLocation.tryParse("cvera:" + path), icon(path)) {
+        return new EmiRecipeCategory(GameBindings.parse("cvera:" + path), icon(path)) {
             @Override
             public Component getName() {
                 return WorkshopPlatform.itemStack("cvera:" + path, 1).getHoverName();
@@ -107,7 +105,7 @@ public final class CultiveraEmi implements EmiPlugin {
         Display(EmiRecipeCategory category, Page page) {
             super(
                     category,
-                    ResourceLocation.tryParse(
+                    GameBindings.parse(
                             "cvera:/" + page.machine() + "/" + page.key().replace(':', '/')),
                     166,
                     54);

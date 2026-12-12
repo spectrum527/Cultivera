@@ -1,5 +1,6 @@
 package com.cultivera.cvera.machine;
 
+import com.cultivera.cvera.SaveTags;
 import com.cultivera.cvera.api.MachineProcess;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.machinera.mhera.content.ProcessingUpgrades;
@@ -56,7 +57,7 @@ final class MachineBatch {
     }
 
     String recipe() {
-        return signature.getString("recipe");
+        return SaveTags.getString(signature, "recipe");
     }
 
     int progress() {
@@ -519,28 +520,28 @@ final class MachineBatch {
         cancel();
         dish =
                 data.contains("serving")
-                        ? decode.apply(data.getCompound("serving"))
+                        ? decode.apply(SaveTags.getCompound(data, "serving"))
                         : ItemStack.EMPTY;
-        if (!data.contains("signature") || data.getInt("ticks") <= 0) return;
-        signature = data.getCompound("signature").copy();
-        duration = data.getInt("ticks");
-        draw = Math.max(0, data.getInt("draw"));
-        progress = Math.min(duration - 1, Math.max(0, data.getInt("paid")));
-        operations = Math.max(1, Math.min(64, data.getInt("operations")));
-        extraCapacity = data.getInt("reserve");
-        slots = data.getInt("slots");
-        tanks = data.getInt("liquids");
-        yield = data.getInt("yield");
-        int[] saved = data.getIntArray("doses");
+        if (!data.contains("signature") || SaveTags.getInt(data, "ticks") <= 0) return;
+        signature = SaveTags.getCompound(data, "signature").copy();
+        duration = SaveTags.getInt(data, "ticks");
+        draw = Math.max(0, SaveTags.getInt(data, "draw"));
+        progress = Math.min(duration - 1, Math.max(0, SaveTags.getInt(data, "paid")));
+        operations = Math.max(1, Math.min(64, SaveTags.getInt(data, "operations")));
+        extraCapacity = SaveTags.getInt(data, "reserve");
+        slots = SaveTags.getInt(data, "slots");
+        tanks = SaveTags.getInt(data, "liquids");
+        yield = SaveTags.getInt(data, "yield");
+        int[] saved = SaveTags.getIntArray(data, "doses");
         if (saved.length == 2) amounts = saved;
         if (node.layout.passive() && data.contains("grade")) {
-            grade = Math.max(0, Math.min(3, data.getInt("grade")));
-            opened = data.getBoolean("opened");
+            grade = Math.max(0, Math.min(3, SaveTags.getInt(data, "grade")));
+            opened = SaveTags.getBoolean(data, "opened");
             vintages =
                     new String[] {
-                        signature.getString("grade0"),
-                        signature.getString("grade1"),
-                        signature.getString("grade2")
+                        SaveTags.getString(signature, "grade0"),
+                        SaveTags.getString(signature, "grade1"),
+                        SaveTags.getString(signature, "grade2")
                     };
         }
     }

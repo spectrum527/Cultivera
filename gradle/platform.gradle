@@ -4,14 +4,22 @@ def platform = parent.name
 def forge = platform == 'forge'
 def suffix = mc.replace('.','')
 def loader = rootProject.property("${platform}_${suffix}")
-def fd = rootProject.property("fd_${suffix}")
+def modern = mc.startsWith('26.')
+def fd = rootProject.findProperty("fd_${suffix}")
 def mh = rootProject.property('mhera_version')
 def target = "${platform}-${mc}"
-java.toolchain.languageVersion = JavaLanguageVersion.of(forge ? 17 : 21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(forge ? 17 : modern ? 25 : 21)
 base.archivesName = "cvera-$target"
 ['minecraft/shared', "${platform}/shared"].each { dir ->
     sourceSets.main.java.srcDir(rootProject.file("src/$dir/src/main/java"))
     sourceSets.main.resources.srcDir(rootProject.file("src/$dir/src/main/resources"))
+}
+if (!modern) sourceSets.main.java.srcDir rootProject.file('src/minecraft/pre-26/src/main/java')
+if (modern) {
+    sourceSets.main.java.srcDir rootProject.file('src/neoforge/26.x/src/main/java')
+    sourceSets.main.resources.srcDir rootProject.file('src/neoforge/26.x/src/main/resources')
+    sourceSets.main.resources.exclude('pack.mcmeta')
+    sourceSets.main.java.exclude('**/kitchen/KitchenRecipes.java')
 }
 def dev = forge ? legacyForge : neoForge
 dev.enable {
@@ -31,7 +39,9 @@ dev.mods {
 }
 dev.runs {
     configureEach {
-        gameDirectory = layout.buildDirectory.dir("run/$name")
+        gameDirectory = providers.gradleProperty("cvera.runDir").isPresent()
+                ? rootProject.file(providers.gradleProperty("cvera.runDir").get())
+                : layout.buildDirectory.dir("run/$name")
         systemProperty 'forge.logging.console.level','info'
         loadedMods = [dev.mods.cvera]
     }
@@ -53,11 +63,11 @@ dependencies { implementation project(':common') }
 def cache = rootProject.file('.deps')
 def libs = rootProject.file(providers.gradleProperty('mhera_libs_dir').getOrElse('.deps'))
 def required = [
-    mhera: new File(libs, "mhera-${target}-${mh}.jar"),
-    farmersdelight: new File(cache, "FarmersDelight-${mc}-${fd}.jar")
+    mhera: new File(libs, "mhera-${target}-${mh}.jar")
 ]
 def optional = ['cookery','tavern','ecolera','curios','jei','emi','jade','wthit','badpackets','top','wikiera']
 def mods = [:] + required
+if (fd) mods.farmersdelight = new File(cache, "FarmersDelight-${mc}-${fd}.jar")
 optional.each { key ->
     def path = providers.gradleProperty("cvera.$key").orNull
     if (path) mods[key] = rootProject.file(path)
@@ -73,7 +83,7 @@ def verify = tasks.register('verifyMods') {
         mods.each { id, jar ->
             if (!jar.isFile()) throw new GradleException("Missing $jar. See README.md for setup.")
             def sha = digest(jar)
-            if (required.containsKey(id) && lock[jar.name] != sha)
+            if ((required.containsKey(id) || id == "farmersdelight") && lock[jar.name] != sha)
                 throw new GradleException("Dependency hash mismatch: $jar ($sha)")
             logger.lifecycle("${target} ${id == omitted ? 'omit' : 'load'} ${id} ${jar} ${sha}")
         }
@@ -110,6 +120,8 @@ def dataTask = tasks.register('generateResources', Exec) {
     inputs.files(rootProject.fileTree('src/datagen'), rootProject.file('tools/catalog_data.py'),
                  rootProject.file('tools/guide.py'), rootProject.file('tools/generate_data.py'))
     inputs.property('target',target)
+    if (modern) inputs.dir(rootProject.file('assets/cvera/models/item'))
+    doFirst { project.delete(generated.get()) }
     outputs.dir generated
     commandLine providers.gradleProperty('cvera.python').getOrElse('python3'), rootProject.file('tools/generate_data.py'),
             mc, generated.get().asFile
@@ -119,7 +131,7 @@ tasks.named('processResources') {
     duplicatesStrategy = DuplicatesStrategy.FAIL
     filteringCharset = 'UTF-8'
     includeEmptyDirs = false
-    def fields = [version:project.version,mc:mc,loader:loader,fd:fd,mh:mh,major:loader.tokenize('.')[0],pack:forge ? (mc == '1.19.2' ? 9 : 15) : 34]
+    def fields = [version:project.version,mc:mc,loader:loader,fd:fd ?: "",mh:mh,major:loader.tokenize('.')[0],pack:forge ? (mc == '1.19.2' ? 9 : 15) : 34]
     inputs.properties(fields)
     filesMatching(['META-INF/*mods.toml','pack.mcmeta']) { expand fields }
     from(rootProject.file('assets/cvera')) { into 'assets/cvera'; exclude '**/.DS_Store' }
@@ -132,9 +144,32 @@ tasks.named('jar') {
 
 // Test hooks are present only in explicitly requested development launches.
 if (providers.gradleProperty('cvera.qa').map { it.toBoolean() }.getOrElse(false)) {
-    ["shared", "${platform}/shared", "${platform}/${mc}"].each { path ->
-        sourceSets.main.java.srcDir rootProject.file("src/qa/$path/src/main/java")
-        sourceSets.main.resources.srcDir rootProject.file("src/qa/$path/src/main/resources")
+    if (modern || omitted == 'farmersdelight') {
+        // These fixtures contain no kitchen bytecode and run on all five platforms.
+        def support = modern ? '26.x' : forge ? 'forge' : '1.21.1'
+        for (def dir : ['shared',support,modern ? mc : 'legacy'])
+            sourceSets.main.java.srcDir rootProject.file("src/qa/standalone/$dir")
+        def structures = forge ? "forge/shared" : "neoforge/1.21.1"
+        sourceSets.main.resources.srcDir rootProject.file("src/qa/$structures/src/main/resources")
+        tasks.named("compileJava") {
+            source(rootProject.fileTree("src/qa/shared/src/main/java") {
+                include '**/FarmChecks.java', '**/WorkshopExtension.java'
+            })
+            source(rootProject.fileTree('src/qa/optional/shared/src/main/java') {
+                include '**/HeadProbe.java', '**/FlaskProbe.java'
+            })
+            source(rootProject.fileTree("src/qa/optional/$platform/src/main/java") {
+                include '**/HeadExpansion.java'
+            })
+            if (!modern) source(rootProject.fileTree("src/qa/$platform/$mc/src/main/java") {
+                include '**/PanelCapture.java'
+            })
+        }
+    } else {
+        ["shared", "${platform}/shared", "${platform}/${mc}"].each { path ->
+            sourceSets.main.java.srcDir rootProject.file("src/qa/$path/src/main/java")
+            sourceSets.main.resources.srcDir rootProject.file("src/qa/$path/src/main/resources")
+        }
     }
     sourceSets.main.resources.exclude('META-INF/services/com.cultivera.cvera.api.CultiveraExtensionProvider')
     tasks.named('jar') {

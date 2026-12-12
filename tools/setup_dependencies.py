@@ -1,4 +1,4 @@
-"""Stage only verified release jars. Machinera is built separately from the matching source tree."""
+"""Stage only verified release jars. Check every download against the SHA-256 lock."""
 
 import argparse
 import hashlib
@@ -23,7 +23,7 @@ def main():
     args.add_argument(
         "--machinera",
         type=Path,
-        help="Patched Machinera checkout with completed build and Forge reobfJar tasks",
+        help="Machinera checkout with completed build and Forge reobfJar tasks",
     )
     args.add_argument(
         "--farmer-dir",
@@ -38,27 +38,31 @@ def main():
         for line in (ROOT / "gradle/dependencies.properties").read_text().splitlines()
         if "=" in line
     )
-    for mc, (version, code) in FD.items():
-        loader = "neoforge" if mc == "1.21.1" else "forge"
-        jar = f"mhera-{loader}-{mc}-3.1.0.jar"
+    for mc in (*FD, "26.1.2", "26.2"):
+        version, code = FD.get(mc, (None, None))
+        loader = "forge" if mc in ("1.19.2", "1.20.1") else "neoforge"
+        jar = f"mhera-{loader}-{mc}-3.2.5.jar"
         fd = f"FarmersDelight-{mc}-{version}.jar"
-        for name in [jar, fd]:
+        for name in ([jar, fd] if version else [jar]):
             dest = cache / name
             if dest.is_file() and digest(dest) == checks[name]:
                 print("Verified", name)
                 continue
             tmp = cache / (name + ".part")
-            if name == jar:
-                if not args.machinera:
-                    raise SystemExit("Missing patched Machinera. Specify --machinera.")
-                shutil.copyfile(args.machinera / "src" / loader / mc / "build/libs" / name, tmp)
-            elif args.farmer_dir:
+            if name == jar and args.machinera:
+                shutil.copyfile(
+                    args.machinera / "src" / loader / mc / "build/libs" / name, tmp
+                )
+            elif name != jar and args.farmer_dir:
                 shutil.copyfile(args.farmer_dir / name, tmp)
             else:
+                url = (
+                    f"https://github.com/spectrum527/Machinera/releases/download/v3.2.5/{name}"
+                    if name == jar
+                    else "https://edge.forgecdn.net/files/" + code + "/" + name
+                )
                 with (
-                    urllib.request.urlopen(
-                        "https://edge.forgecdn.net/files/" + code + "/" + name, timeout=90
-                    ) as src,
+                    urllib.request.urlopen(url, timeout=90) as src,
                     tmp.open("wb") as target,
                 ):
                     shutil.copyfileobj(src, target)

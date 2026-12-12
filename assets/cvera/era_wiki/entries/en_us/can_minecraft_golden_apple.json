@@ -1,0 +1,45 @@
+{
+  "id": "can_minecraft_golden_apple",
+  "category": "cans",
+  "order": 403,
+  "title": "Canned Golden Apple",
+  "summary": "Restores 4 hunger and 9.6 saturation.",
+  "icon": "cvera:can/minecraft/golden_apple",
+  "tags": [
+    "Canned food",
+    "Golden Apple"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/golden_apple"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Golden Apple and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_golden_apple#overview;Golden Apple Juice>, §<link;cvera:bottle_sauce_minecraft_golden_apple#overview;Golden Apple Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grants Regeneration II for 5 seconds. Grants Absorption for 120 seconds."
+        },
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

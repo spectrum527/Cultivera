@@ -1,10 +1,13 @@
 {
   "id": "food_processor",
-  "category": "production",
-  "order": 18,
+  "category": "machines",
+  "order": 109,
   "title": "料理机",
-  "summary": "熟肉、熟鱼、熟蛋和植物制品打酱。选择干磨可将小麦磨成面粉。",
+  "summary": "在打酱与干磨之间切换，分别输出酱液和粉料。",
   "icon": "cvera:food_processor",
+  "tags": [
+    "机器与厨具"
+  ],
   "item_bindings": [
     "cvera:food_processor"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "熟肉、熟鱼、熟蛋和植物制品打酱。选择干磨可将小麦磨成面粉。 耐压 32 EU/包。基础功耗 6 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。另支持与液槽方向相符的流体抽入或弹出升级。关联设备 §<link;mhera:chemical_reaction_pool#overview;化学反应池>"
+          "text": "打酱时放入植物食材、熟肉或熟鱼。例如用两串§<link;cvera:grape#overview;葡萄>打出 250 mB 葡萄酱，再送入§<link;mhera:chemical_reaction_pool#overview;化学反应池>制作§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。"
         },
+        {
+          "type": "paragraph",
+          "text": "干磨无需加水。每份小麦或§<link;cvera:sorghum#overview;高粱>产出 1 份§<link;cvera:wheat_flour#overview;小麦面粉>或§<link;cvera:sorghum_flour#overview;高粱粉>。粉料从物品槽取出，酱料从出液面抽取。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "电压等级1，最大电压32 EU/p。基础功耗 6 EU/t。"
+        },
+        {
+          "type": "paragraph",
+          "text": "四个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;高压升级>、§<link;mhera:energy_storage_upgrade#overview;储能升级>、§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>、§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>、§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>、§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:food_processor",
-          "title": "合成"
+          "title": "料理机"
         }
       ]
     }

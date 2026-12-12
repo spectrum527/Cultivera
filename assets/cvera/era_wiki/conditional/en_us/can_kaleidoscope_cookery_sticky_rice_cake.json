@@ -1,0 +1,42 @@
+{
+  "id": "can_kaleidoscope_cookery_sticky_rice_cake",
+  "category": "cans",
+  "order": 459,
+  "title": "Canned Sticky Rice Cake (Kaleidoscope Cookery)",
+  "summary": "Restores 8 hunger and 14 saturation.",
+  "icon": "cvera:can/kaleidoscope_cookery/sticky_rice_cake",
+  "tags": [
+    "Canned food",
+    "Sticky Rice Cake",
+    "Kaleidoscope Cookery"
+  ],
+  "item_bindings": [
+    "cvera:can/kaleidoscope_cookery/sticky_rice_cake"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Sticky Rice Cake and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_kaleidoscope_cookery_sticky_rice_cake#overview;Sticky Rice Cake Juice (Kaleidoscope Cookery)>, §<link;cvera:bottle_sauce_kaleidoscope_cookery_sticky_rice_cake#overview;Sticky Rice Cake Purée (Kaleidoscope Cookery)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

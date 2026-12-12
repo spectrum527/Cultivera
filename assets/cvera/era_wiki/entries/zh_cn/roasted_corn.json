@@ -1,0 +1,26 @@
+{
+  "id": "roasted_corn",
+  "category": "kitchen",
+  "order": 307,
+  "title": "烤玉米",
+  "summary": "用营火烤熟玉米，恢复 5 点饱食度和 6 点饱和度。",
+  "icon": "cvera:roasted_corn",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:roasted_corn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "每根§<link;cvera:corn#overview;玉米>烤 600 刻。装有农夫乐事时，也可在§<link;cvera:electric_skillet#overview;全自动电煎锅>上煎熟。烤好的玉米可做成§<link;cvera:can_cvera_roasted_corn#overview;烤玉米罐头>。若要榨汁，每份还需 125 mB 水。"
+        }
+      ]
+    }
+  ]
+}

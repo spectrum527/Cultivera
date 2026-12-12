@@ -1,0 +1,57 @@
+{
+  "id": "bottle_juice_farmersdelight_melon_popsicle",
+  "category": "juice",
+  "order": 526,
+  "title": "瓶装冰镇西瓜汁（农夫乐事）",
+  "summary": "每瓶 250 mB，恢复 3 点饱食度和 1.2 点饱和度。",
+  "icon": "cvera:bottle/juice/farmersdelight/melon_popsicle",
+  "tags": [
+    "果蔬汁",
+    "农夫乐事",
+    "西瓜冰棍",
+    "榨汁机"
+  ],
+  "item_bindings": [
+    "cvera:bottle/juice/farmersdelight/melon_popsicle"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:juicer#overview;榨汁机>中用 1 份西瓜冰棍榨汁，产出 250 mB，正好装一瓶。"
+        },
+        {
+          "type": "paragraph",
+          "text": "未安装升级时，每批加工 80 刻，耗电 320 EU。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "食用时会扑灭身上的火。"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "相关加工",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同一种原料还可制成§<link;cvera:can_farmersdelight_melon_popsicle#overview;西瓜冰棍罐头（农夫乐事）>、§<link;cvera:bottle_sauce_farmersdelight_melon_popsicle#overview;瓶装冰镇西瓜酱（农夫乐事）>。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "can_farmersdelight_cooked_salmon_slice",
+  "category": "cans",
+  "order": 439,
+  "title": "Canned Cooked Salmon Slice (Farmer's Delight)",
+  "summary": "Restores 3 hunger and 4.8 saturation.",
+  "icon": "cvera:can/farmersdelight/cooked_salmon_slice",
+  "tags": [
+    "Canned food",
+    "Cooked Salmon Slice",
+    "Farmer’s Delight"
+  ],
+  "item_bindings": [
+    "cvera:can/farmersdelight/cooked_salmon_slice"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cooked Salmon Slice and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_farmersdelight_cooked_salmon_slice#overview;Cooked Salmon Slice Purée (Farmer's Delight)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

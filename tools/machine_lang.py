@@ -42,7 +42,7 @@ _TEXT = {
     "need_boost": ("等待增效", "Waiting for booster"),
     "ready": ("可出液", "Ready to drain"),
     "mode.0": ("自动", "Auto"),
-    "mode.1": ("不用增效液", "Unboosted"),
+    "mode.1": ("不增效", "No boost"),
     "mode.2": ("等待增效", "Boosted"),
     "grind.0": ("制酱", "Purée"),
     "grind.1": ("干磨", "Mill"),
@@ -71,9 +71,10 @@ _TEXT = {
     ),
     "lock": ("锁定当前配方", "Lock current recipe"),
     "unlock": ("取消锁定配方", "Unlock recipe"),
-    "grade": ("目标 %s 级", "Grade %s"),
-    "batch": ("%s 批", "%s batches"),
+    "grade": ("目标品质 %s", "Target grade %s"),
+    "batch": ("%s 批", "Batch ×%s"),
     "open": ("开阀", "Open"),
+    "confirm": ("确认开阀", "Confirm"),
     "warn": (
         "确认开阀，放弃本轮进度并锁定品质",
         "Confirm opening to discard partial progress and lock the grade",
@@ -81,9 +82,9 @@ _TEXT = {
     "valve": ("立即出液并放弃未完成轮次", "Release now and forfeit the unfinished round"),
     "locked": ("当前批次已锁定", "Reserved for this operation"),
     "manual": ("仅手动放取", "Manual only"),
-    "dock": ("在上方放置电动厨具", "Place an electric cooking tool above"),
+    "dock": ("在上方放置电动厨具", "Fit cookware above"),
     "front": ("正面", "Front"),
-    "net": ("净产 ×%s", "Yield ×%s"),
+    "net": ("净产 ×%s", "(+%s)"),
     "alternate": ("左键向后切换，右键向前切换", "Left-click for next, right-click for previous"),
 }
 

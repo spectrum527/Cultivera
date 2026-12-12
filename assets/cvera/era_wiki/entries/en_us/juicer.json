@@ -1,10 +1,13 @@
 {
   "id": "juicer",
-  "category": "production",
-  "order": 17,
+  "category": "machines",
+  "order": 108,
   "title": "Juicer",
-  "summary": "Press two grapes into 250 mB of juice. Some dry ingredients require water. Keep room for returned bowls and sticks.",
+  "summary": "Press plant ingredients into 250 mB portions of juice.",
   "icon": "cvera:juicer",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:juicer"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Press two grapes into 250 mB of juice. Some dry ingredients require water. Keep room for returned bowls and sticks. Voltage limit 32 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;mhera:canner#overview;Canner>"
+          "text": "Press two grapes to fill one bottle of §<link;cvera:bottle_juice_cvera_grape#overview;Grape Juice>. Dry ingredients such as roasted corn and bread also need 125 mB of water. Leave space for any returned bowl or stick."
         },
+        {
+          "type": "paragraph",
+          "text": "Route the juice to a §<link;mhera:fluid_bottler#overview;Fluid Bottler> for glass bottles or fill a §<link;cvera:meal_flask#overview;Meal Flask>."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voltage tier 1, max voltage 32 EU/p. Base draw is 4 EU/t."
+        },
+        {
+          "type": "paragraph",
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>, §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>, §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling>, §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector>."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:juicer",
-          "title": "Crafting"
+          "title": "Juicer"
         }
       ]
     }

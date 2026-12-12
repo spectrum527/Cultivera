@@ -1,0 +1,50 @@
+{
+  "id": "bottle_wine_corn_whiskey_young",
+  "category": "wine",
+  "order": 819,
+  "title": "Standard Corn Whiskey",
+  "summary": "Grants +15% attack speed for 30 seconds.",
+  "icon": "cvera:bottle/wine/corn_whiskey/young",
+  "tags": [
+    "Wines and spirits",
+    "Standard",
+    "Corn"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/corn_whiskey/young"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "One batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 4 × §<link;cvera:corn#overview;Corn> and 1,000 mB of water per batch. Select Standard and ferment for 1 round. A §<link;cvera:barrel#overview;Barrel> takes 6,000 ticks and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 4,500 ticks."
+        },
+        {
+          "type": "paragraph",
+          "text": "Feed all 1,000 mB of mash into the §<link;cvera:distiller#overview;Distiller> to produce 500 mB of spirits of the same grade, enough for two bottles."
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and refining",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<link;mhera:fluid_bottler#overview;Fluid Bottler> fills 250 mB per bottle. Drinking returns the bottle. Alcoholic drinks share a 5-second cooldown. A new drink replaces the previous effect."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<link;cvera:rectifier#overview;Rectifier> yields 90 mB of ethanol per 250 mB of this drink. Aging extends its effect without increasing ethanol yield."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other grades include §<link;cvera:bottle_wine_corn_whiskey_aged#overview;Premium Corn Whiskey>, §<link;cvera:bottle_wine_corn_whiskey_reserve#overview;Reserve Corn Whiskey>."
+        }
+      ]
+    }
+  ]
+}

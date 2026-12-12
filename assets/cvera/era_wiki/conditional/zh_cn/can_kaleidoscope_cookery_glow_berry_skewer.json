@@ -1,0 +1,42 @@
+{
+  "id": "can_kaleidoscope_cookery_glow_berry_skewer",
+  "category": "cans",
+  "order": 450,
+  "title": "发光浆果串罐头（森罗厨房）",
+  "summary": "恢复 4 点饱食度和 0.8 点饱和度。",
+  "icon": "cvera:can/kaleidoscope_cookery/glow_berry_skewer",
+  "tags": [
+    "罐头",
+    "发光浆果串",
+    "森罗厨房"
+  ],
+  "item_bindings": [
+    "cvera:can/kaleidoscope_cookery/glow_berry_skewer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "装罐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把 1 份发光浆果串和 1 个§<link;cvera:empty_can#overview;空罐头>放入§<link;mhera:solid_canner#overview;固体装罐机>，也可用§<link;mhera:canner#overview;流体/固体装罐机>的固体装罐模式。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同一种原料还可制成§<link;cvera:bottle_juice_kaleidoscope_cookery_glow_berry_skewer#overview;瓶装果串发光浆果汁（森罗厨房）>、§<link;cvera:bottle_sauce_kaleidoscope_cookery_glow_berry_skewer#overview;瓶装发光浆果串酱（森罗厨房）>。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "饱食度已满时仍能吃。吃完返还§<link;cvera:empty_can#overview;空罐头>和原来的木棍。"
+        }
+      ]
+    }
+  ]
+}

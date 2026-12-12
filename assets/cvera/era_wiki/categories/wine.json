@@ -1,0 +1,10 @@
+{
+  "id": "wine",
+  "parent": "",
+  "order": 90,
+  "icon": "cvera:bottle/wine/red_wine/young",
+  "title": {
+    "zh_cn": "酿造酒与烈酒",
+    "en_us": "Wines and spirits"
+  }
+}

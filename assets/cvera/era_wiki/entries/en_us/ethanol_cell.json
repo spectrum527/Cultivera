@@ -1,0 +1,30 @@
+{
+  "id": "ethanol_cell",
+  "category": "materials",
+  "order": 205,
+  "title": "Ethanol Cell",
+  "summary": "One full cell holds 1,000 mB of ethanol and generates 24,000 EU before processing costs.",
+  "icon": "cvera:ethanol_cell",
+  "tags": [
+    "Materials and containers"
+  ],
+  "item_bindings": [
+    "cvera:ethanol_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Obtaining and using",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Feed finished wine into a §<link;cvera:rectifier#overview;Rectifier>, then fill a §<link;mhera:fluid_cell#overview;Universal Fluid Cell>. Each 250 mB of Standard Red Wine yields 40 mB of ethanol, so a full cell takes 25 portions."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<link;mhera:semifluid_generator#overview;Semifluid Generator> returns the empty cell after burning the fuel. Subtract any cultivation, distillation and rectification costs to find the net energy yield."
+        }
+      ]
+    }
+  ]
+}

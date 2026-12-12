@@ -1,0 +1,30 @@
+{
+  "id": "sorghum",
+  "category": "production",
+  "order": 10,
+  "title": "Sorghum",
+  "summary": "Sow the grain itself. Each mature stalk yields three to five grains.",
+  "icon": "cvera:sorghum",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:sorghum"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Gather wild sorghum in a savanna or trade with an apprentice farmer. Plant on farmland with one clear block above. Save one grain for replanting."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mill the grain into §<link;cvera:sorghum_flour#overview;Sorghum Flour> in the §<link;cvera:food_processor#overview;Food Processor>. Two grains make two servings of §<link;cvera:bowl_sorghum_porridge#overview;Sorghum Porridge>. Four can be fermented into mash for §<link;cvera:bottle_wine_sorghum_spirit_young#overview;Standard Sorghum Spirit>."
+        }
+      ]
+    }
+  ]
+}

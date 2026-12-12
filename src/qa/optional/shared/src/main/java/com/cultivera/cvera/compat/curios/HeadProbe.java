@@ -10,6 +10,26 @@ import net.minecraft.world.entity.EquipmentSlot;
 public final class HeadProbe {
     private HeadProbe() {}
 
+    /** Equip the head slot supplied by the live server and let normal player ticks feed it. */
+    public static void equip(ServerPlayer player) {
+        var head = CuriosSlots.inventory(player).getStacksHandler("head").orElseThrow().getStacks();
+        player.getFoodData().setFoodLevel(14);
+        player.getFoodData().setSaturation(5);
+        var flask = FlaskProbe.apple(2000);
+        check(head.isItemValid(0, flask), "live slot rejected meal flask");
+        head.setStackInSlot(0, flask);
+    }
+
+    /** Check natural feeding after the live server has had time to tick. */
+    public static void verify(ServerPlayer player) {
+        var head = CuriosSlots.inventory(player).getStacksHandler("head").orElseThrow().getStacks();
+        check(
+                FlaskProbe.amount(head.getStackInSlot(0)) == 437
+                        && player.getFoodData().getFoodLevel() == 20,
+                "automatic feeding on real server tick");
+        LogUtils.getLogger().info("CVERA CURIOS PASS live player, 2000 -> 437 mB, hunger 14 -> 20");
+    }
+
     /** Exercises the same handler installed at the end of the player tick. */
     public static void run(ServerPlayer player) {
         var inventory = CuriosSlots.inventory(player);
@@ -17,7 +37,11 @@ public final class HeadProbe {
         var heads =
                 inventory
                         .getStacksHandler("head")
-                        .orElseThrow(() -> new IllegalStateException("Missing head slots"));
+                        .orElseThrow(
+                                () ->
+                                        new IllegalStateException(
+                                                "Missing head slots "
+                                                        + inventory.getCurios().keySet()));
         var functional = heads.getStacks();
         check(functional.getSlots() >= 1, "No functional head slot");
         var food = player.getFoodData();

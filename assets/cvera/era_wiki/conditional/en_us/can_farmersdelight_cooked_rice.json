@@ -1,0 +1,46 @@
+{
+  "id": "can_farmersdelight_cooked_rice",
+  "category": "cans",
+  "order": 434,
+  "title": "Canned Cooked Rice (Farmer's Delight)",
+  "summary": "Restores 6 hunger and 4.8 saturation.",
+  "icon": "cvera:can/farmersdelight/cooked_rice",
+  "tags": [
+    "Canned food",
+    "Cooked Rice",
+    "Farmer’s Delight"
+  ],
+  "item_bindings": [
+    "cvera:can/farmersdelight/cooked_rice"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cooked Rice and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_farmersdelight_cooked_rice#overview;Cooked Rice Juice (Farmer's Delight)>, §<link;cvera:bottle_sauce_farmersdelight_cooked_rice#overview;Cooked Rice Purée (Farmer's Delight)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1.19.2 · Grants Comfort for 30 seconds. 1.20.1 / 1.21.1 · Grants Nourishment for 30 seconds."
+        },
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can> and the original bowl."
+        }
+      ]
+    }
+  ]
+}

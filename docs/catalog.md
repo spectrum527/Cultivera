@@ -1,5 +1,7 @@
 # 附属与数据包
 
+依赖农夫乐事的档案在 `requires` 中声明 `farmersdelight`。同时使用不同模组的原料时应逐一列出。化学反应池配方在 `required_mods` 中声明依赖。仅为玉米粥和高粱粥附加的舒适效果在农夫乐事缺席时跳过，两种粥仍可制作。
+
 ## 调整一条配方
 
 服务器从 `data/<命名空间>/cvera_profiles/<类别>/*.json` 加载档案。按档案里的 `id` 覆盖同名内置条目。下面的例子保留原版苹果物品和苹果样本，单独关闭苹果的罐头、果汁和果酱。在数据包中保存为 `data/example/cvera_profiles/food/apple.json`，随后执行 `/reload`。
@@ -19,7 +21,7 @@
 ## 标签与数量
 
 - 机器通用加工的 `inputs`、粥的 `grain` 和酿造的 `ingredients` 支持 `{"tag":"example:grains/millet","count":2}`。物品输入也可使用 `item`，同一输入不能同时指定两种匹配方式。一次用料必须从同一来源取足。
-- 需要扩展基础机器的等价材料时，向 `cvera:can_casings`、`cvera:soil_nutrients`、`cvera:milling/wheat` 和 `cvera:milling/sorghum` 添加已核算过的原料。Forge 的物品标签文件在 `tags/items`，NeoForge 1.21.1 在 `tags/item`。选装物品引用应允许缺失。
+- 需要扩展基础机器的等价材料时，向 `cvera:can_casings`、`cvera:soil_nutrients`、`cvera:milling/wheat` 和 `cvera:milling/sorghum` 添加已核算过的原料。Forge 的物品标签文件在 `tags/items`，NeoForge 1.21.1 和 26.x 在 `tags/item`。选装物品引用应允许缺失。
 - 模板复制的功耗、原料的罐头身份、食用效果、成品流体和酒品品质使用精确 ID。原料有附加成分、品质或储液时须供专用适配器校验。不要把所有种子、蔬菜或葡萄都加到同一复制名单。
 - 饱和度使用十分之一点。食用流体每份为 250 mB。机器配方记录整批数量。瓶、流体和空容器的映射必须能唯一确定结果。两种酒馆浆果汁只作为外来流体接收，不生成空输入配方。
 

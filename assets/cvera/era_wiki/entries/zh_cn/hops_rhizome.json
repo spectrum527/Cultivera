@@ -1,0 +1,30 @@
+{
+  "id": "hops_rhizome",
+  "category": "production",
+  "order": 4,
+  "title": "啤酒花根茎",
+  "summary": "在河流和沼泽附近采集野生啤酒花，取得根茎。",
+  "icon": "cvera:hops_rhizome",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:hops_rhizome"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "也可以向学徒农民购买根茎。种在耕地上，旁边放木栅栏或上方架绳。第 3 期起必须有支撑，骨粉也不能跳过这一步。"
+        },
+        {
+          "type": "paragraph",
+          "text": "右击成熟藤蔓可以反复采收§<link;cvera:hops#overview;啤酒花>。挖掉根部才能收回根茎。"
+        }
+      ]
+    }
+  ]
+}

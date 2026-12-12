@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_potato",
+  "category": "cans",
+  "order": 409,
+  "title": "Canned Potato",
+  "summary": "Restores 1 hunger and 0.6 saturation.",
+  "icon": "cvera:can/minecraft/potato",
+  "tags": [
+    "Canned food",
+    "Potato"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/potato"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Potato and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_potato#overview;Potato Juice>, §<link;cvera:bottle_sauce_minecraft_potato#overview;Potato Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

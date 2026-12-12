@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_golden_carrot",
+  "category": "cans",
+  "order": 412,
+  "title": "Canned Golden Carrot",
+  "summary": "Restores 6 hunger and 14.4 saturation.",
+  "icon": "cvera:can/minecraft/golden_carrot",
+  "tags": [
+    "Canned food",
+    "Golden Carrot"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/golden_carrot"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Golden Carrot and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_golden_carrot#overview;Golden Carrot Juice>, §<link;cvera:bottle_sauce_minecraft_golden_carrot#overview;Golden Carrot Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

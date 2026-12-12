@@ -1,0 +1,45 @@
+{
+  "id": "can_minecraft_enchanted_golden_apple",
+  "category": "cans",
+  "order": 404,
+  "title": "Canned Enchanted Golden Apple",
+  "summary": "Restores 4 hunger and 9.6 saturation.",
+  "icon": "cvera:can/minecraft/enchanted_golden_apple",
+  "tags": [
+    "Canned food",
+    "Enchanted Golden Apple"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/enchanted_golden_apple"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Enchanted Golden Apple and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_enchanted_golden_apple#overview;Enchanted Golden Apple Juice>, §<link;cvera:bottle_sauce_minecraft_enchanted_golden_apple#overview;Enchanted Golden Apple Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grants Regeneration II for 20 seconds. Grants Absorption IV for 120 seconds. Grants Resistance for 300 seconds. Grants Fire Resistance for 300 seconds."
+        },
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

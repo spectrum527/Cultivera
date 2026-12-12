@@ -1,12 +1,14 @@
 """Exercise the production JARs using only a new world's dedicated server console."""
 
 
-def fixtures(mc):
+def fixtures(mc, kitchen):
     """Initial and expected block data, validated by the game's own NBT matcher."""
 
+    modern = mc.startswith("26.")
+
     def stack(item, count=1, slot=None):
-        key = f"count:{count}" if mc == "1.21.1" else f"Count:{count}b"
-        position = "" if slot is None else f"Slot:{slot}b,"
+        key = f"count:{count}" if mc not in ("1.19.2", "1.20.1") else f"Count:{count}b"
+        position = "" if slot is None or modern else f"Slot:{slot}b,"
         return "{" + position + f'id:"{item}",' + key + "}"
 
     def states(machine, energy, items, extra):
@@ -32,7 +34,25 @@ def fixtures(mc):
         )
 
     def canner(x, items, product, mode=0, fluid=""):
-        suffix = ",mhera_input_fluid:" + fluid if fluid else ""
+        # 26.x indexes a dense list, with the tank key and mB saved separately.
+        if modern:
+            suffix = f',mhera_input_fluid:"{fluid}",mhera_input_amount:250' if fluid else ""
+            initial = (
+                "{mhera_energy:100d,mhera_mode:"
+                + str(mode)
+                + ",items:["
+                + ",".join(items)
+                + "]"
+                + suffix
+                + "}"
+            )
+            return (
+                f"{x} 295 3",
+                "mhera:canner",
+                initial,
+                "{mhera_energy:0d,mhera_input_amount:0,items:[" + product + "]}",
+            )
+        suffix = ',mhera_input_fluid:{FluidName:"' + fluid + '",Amount:250}' if fluid else ""
         initial = (
             "{mhera_energy:100d,mhera_mode:"
             + str(mode)
@@ -49,7 +69,7 @@ def fixtures(mc):
     tomato = stack("farmersdelight:tomato")
     carrot = stack("minecraft:golden_carrot", slot=1)
     water = 'fluid0:"minecraft:water",amount0:250'
-    return [
+    lines = [
         machine(
             1,
             "organic_chamber",
@@ -114,7 +134,7 @@ def fixtures(mc):
             [stack("minecraft:glass_bottle", slot=0)],
             stack("cvera:bottle/juice/cvera/grape", slot=9),
             1,
-            '{FluidName:"cvera:juice/cvera/grape",Amount:250}',
+            "cvera:juice/cvera/grape",
         ),
         canner(
             9,
@@ -128,19 +148,29 @@ def fixtures(mc):
         ),
     ]
 
+    return [
+        row
+        for row in lines
+        if kitchen or row[1] not in {"cvera:kitchen_base", "cvera:electric_pot"}
+    ]
 
-def install(mc, send):
-    for pos, block, initial, _ in fixtures(mc):
+
+def install(mc, send, kitchen):
+    for pos, block, initial, _ in fixtures(mc, kitchen):
         send(f"setblock {pos} {block}{initial}")
     send("say CVERA_PRODUCTION_READY")
 
 
-def check(mc, send):
-    for i, (pos, block, _, expected) in enumerate(fixtures(mc)):
+def check(mc, send, kitchen):
+    for i, (pos, block, _, expected) in enumerate(fixtures(mc, kitchen)):
         send(f"data get block {pos}")
         conditions = f"if block {pos} {block}{expected}"
-        if block == "mhera:canner":
-            conditions += f" unless data block {pos} mhera_input_fluid unless data block {pos} Items[1]"
+        if block == "mhera:canner" and mc.startswith("26."):
+            conditions += f" if data block {pos} items[9].id unless data block {pos} items[0].id unless data block {pos} items[1].id"
+        elif block == "mhera:canner":
+            conditions += (
+                f" unless data block {pos} mhera_input_fluid unless data block {pos} Items[1]"
+            )
         elif block not in ("cvera:organic_chamber", "cvera:kitchen_base"):
             conditions += f' unless data block {pos} cvera.inventory."0"'
             if block == "cvera:electric_pot":
@@ -150,13 +180,11 @@ def check(mc, send):
     send("say CVERA_PRODUCTION_FINISHED")
 
 
-def verify(mc, body):
+def verify(mc, body, kitchen):
     missing = [
         f"{pos} {block}"
-        for i, (pos, block, _, _) in enumerate(fixtures(mc))
+        for i, (pos, block, _, _) in enumerate(fixtures(mc, kitchen))
         if f"[Server] CVERA_PRODUCTION_OK_{i:02}" not in body
     ]
     if missing:
-        raise RuntimeError(
-            "Missing in-game production outputs for " + ", ".join(missing)
-        )
+        raise RuntimeError("Missing in-game production outputs for " + ", ".join(missing))

@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import queue
 import shutil
@@ -16,12 +17,14 @@ TARGETS = {
     "1.19.2": ("forge", "1.19.2-43.5.0", "1.2.4"),
     "1.20.1": ("forge", "1.20.1-47.4.28", "1.3.4"),
     "1.21.1": ("neoforge", "21.1.265", "1.3.4"),
+    "26.1.2": ("neoforge", "26.1.2.128", None),
+    "26.2": ("neoforge", "26.2.0.95", None),
 }
 
 
 def inspect(mc):
     loader, version, fd = TARGETS[mc]
-    jar = ROOT / "src" / loader / mc / "build/libs" / f"cvera-{loader}-{mc}-3.1.0.jar"
+    jar = ROOT / "src" / loader / mc / "build/libs" / f"cvera-{loader}-{mc}-3.2.5.jar"
     metadata = "META-INF/" + ("neoforge." if loader == "neoforge" else "") + "mods.toml"
     with zipfile.ZipFile(jar) as archive:
         names = archive.namelist()
@@ -36,6 +39,19 @@ def inspect(mc):
             "assets/cvera/era_wiki/book.json",
             "assets/cvera/sounds.json",
             "META-INF/services/com.wikiera.core.api.EraRecipeProvider",
+            "META-INF/services/com.wikiera.core.api.EraWikiProvider",
+            "com/cultivera/cvera/compat/viewer/CultiveraJei.class",
+            "com/cultivera/cvera/compat/viewer/CultiveraEmi.class",
+            "com/cultivera/cvera/compat/viewer/RecipeTransfer.class",
+            "com/cultivera/cvera/compat/curios/HeadFeeding.class",
+            "com/cultivera/cvera/compat/curios/CuriosSlots.class",
+            "com/cultivera/cvera/compat/probe/TopProcess.class",
+            "com/cultivera/cvera/compat/probe/JadeProcess.class",
+            "com/cultivera/cvera/compat/probe/JadeDisplay$Client.class",
+            "com/cultivera/cvera/compat/probe/WthitProcess.class",
+            "com/cultivera/cvera/compat/probe/WthitDisplay.class",
+            "waila_plugins.json",
+            "cvera_curios/pack.mcmeta",
             "com/cultivera/cvera/machine/MachineNode.class",
             "LICENSE",
             "COPYING",
@@ -43,11 +59,34 @@ def inspect(mc):
         ):
             if key not in names:
                 raise ValueError("Missing " + key)
+        if mc == "1.19.2":
+            # This Curios API binds the slot using an IMC registration, before entity JSON existed.
+            assert b"SlotTypeMessage" in archive.read(
+                "com/cultivera/cvera/compat/curios/CuriosSlots.class"
+            )
+        else:
+            entity = json.loads(
+                archive.read("cvera_curios/data/cvera/curios/entities/meal_flask.json")
+            )
+            assert "minecraft:player" in entity["entities"] and "head" in entity["slots"]
+        tags = "items" if loader == "forge" else "item"
+        head = json.loads(archive.read(f"cvera_curios/data/curios/tags/{tags}/head.json"))
+        assert "cvera:meal_flask" in head["values"]
+        probe = json.loads(archive.read("waila_plugins.json"))["cvera:process"]["entrypoints"]
+        assert all(
+            probe[key].replace(".", "/") + ".class" in names for key in ("common", "client")
+        )
+        for locale in ("zh_cn", "en_us"):
+            labels = json.loads(archive.read(f"assets/cvera/lang/{locale}.json"))
+            assert labels["config.jade.plugin_cvera.process"]
+            assert labels["config.waila.plugin_cvera"]
         forbidden = {p.stem for p in (ROOT / "src/qa").rglob("*.java")}
         for name in names:
             if name.endswith(".class"):
                 if Path(name).stem.split("$", 1)[0] in forbidden:
                     raise ValueError("QA class in packaged JAR: " + name)
+                if not fd and b"vectorwing/" in archive.read(name):
+                    raise ValueError("Unexpected Farmer's Delight linkage in " + name)
                 if not name.startswith("com/cultivera/cvera/"):
                     raise ValueError("Bundled external class " + name)
             if (
@@ -82,30 +121,90 @@ def inspect(mc):
             ):
                 raise ValueError("Unexpected archive entry " + name)
         contents = archive.read("com/cultivera/cvera/Cultivera.class")
-        if int.from_bytes(contents[6:8], "big") != (65 if loader == "neoforge" else 61):
+        if int.from_bytes(contents[6:8], "big") != (
+            69 if not fd else 65 if loader == "neoforge" else 61
+        ):
             raise ValueError("Incorrect class file level")
         prefix = "data/cvera/recipe/" if loader == "neoforge" else "data/cvera/recipes/"
-        import json
 
         machines = json.loads(archive.read("cvera_layouts.json"))
         if len(machines) != 14:
             raise ValueError("Machine layout count")
+        kitchen = {
+            "soil_enricher",
+            "kitchen_base",
+            "electric_board",
+            "electric_pot",
+            "electric_skillet",
+        }
+        fallback = {
+            "food_processor": "minecraft:shears",
+            "porridge_cooker": "minecraft:cauldron",
+        }
         for machine in machines:
-            recipe = json.loads(archive.read(prefix + machine + ".json"))
+            path = prefix + machine + ".json"
+            if not fd and machine in kitchen:
+                assert path not in names
+                continue
+            recipe = json.loads(archive.read(path))
+            if fd and (machine in kitchen or machine in fallback):
+                conditions = "conditions" if loader == "forge" else "neoforge:conditions"
+                assert recipe[conditions] == [
+                    {"type": loader + ":mod_loaded", "modid": "farmersdelight"}
+                ]
+            if machine in fallback:
+                other = (
+                    json.loads(archive.read(prefix + machine + "_standalone.json"))
+                    if fd
+                    else recipe
+                )
+                if fd:
+                    assert other[conditions] == [
+                        {"type": loader + ":not", "value": recipe[conditions][0]}
+                    ]
+                assert fallback[machine] in json.dumps(other["key"])
+            if not fd:
+                assert "assets/cvera/items/" + machine + ".json" in names
             if recipe["type"] != "cvera:assembly":
                 raise ValueError("Missing assembly checks for " + machine)
         text = archive.read(metadata).decode()
-        for item in ["cvera", "mhera", "farmersdelight", mc, "3.1.0", fd]:
-            if item not in text:
-                raise ValueError("Missing metadata for " + item)
+        # These metadata files use one simple key=value pair per line (Python 3.9+).
+        header, *parts = text.split("[[dependencies.cvera]]")
+        assert 'modId="cvera"' in header and 'version="3.2.5"' in header
+        deps = {}
+        for section in parts:
+            fields = dict(line.split("=", 1) for line in section.splitlines() if "=" in line)
+            deps[fields["modId"].strip('"')] = fields
+
+        def required(name):
+            return (
+                deps[name]["mandatory"] == "true"
+                if loader == "forge"
+                else deps[name]["type"] == '"required"'
+            )
+
+        assert all(required(name) for name in ("mhera", "minecraft", loader))
+        assert not any(
+            required(name)
+            for name in ("curios", "theoneprobe", "jade", "wthit", "jei", "emi", "wikiera")
+            if name in deps
+        )
+        assert deps["minecraft"]["versionRange"] == f'"[{mc}]"'
+        if fd:
+            flag = "mandatory" if loader == "forge" else "type"
+            assert deps["farmersdelight"][flag] == (
+                "false" if loader == "forge" else '"optional"'
+            )
+            assert fd in deps["farmersdelight"]["versionRange"]
+        else:
+            assert "farmersdelight" not in deps
         assert b"orchard:" not in archive.read("cvera/catalog.json")
         assert (
             len(
                 [
                     s
                     for s in names
-                    if s.startswith("data/cvera/chemical_reaction/")
-                    and s.endswith(".json")
+                    if s.startswith("data/cvera/chemical_reaction/") and s.endswith(".json")
                 ]
             )
             == 6
@@ -113,15 +212,15 @@ def inspect(mc):
     print(mc, jar.name, hashlib.sha256(jar.read_bytes()).hexdigest(), flush=True)
     return [
         jar,
-        ROOT / ".deps" / f"mhera-{loader}-{mc}-3.1.0.jar",
-        ROOT / ".deps" / f"FarmersDelight-{mc}-{fd}.jar",
-    ]
+        ROOT / ".deps" / f"mhera-{loader}-{mc}-3.2.5.jar",
+    ] + ([ROOT / ".deps" / f"FarmersDelight-{mc}-{fd}.jar"] if fd else [])
 
 
 def launch(opts):
     mc = opts.mc
-    if opts.processes and opts.omit:
-        raise ValueError("Production fixtures need both dependencies")
+    kitchen = TARGETS[mc][2] is not None and opts.omit != "farmersdelight"
+    if opts.processes and opts.omit == "mhera":
+        raise ValueError("Production fixtures need Machinera")
     if opts.processes:
         import packaged_lines
     mods = inspect(mc)
@@ -176,7 +275,12 @@ def launch(opts):
 
     threading.Thread(target=stream, daemon=True).start()
     text = []
-    expected = 40 if mc == "1.19.2" else 42
+    expected = (40 if kitchen else 33) if mc == "1.19.2" else (42 if kitchen else 35)
+    counts = (
+        "45 cans, 80 meal fluids and 24 wine grades"
+        if kitchen
+        else "27 cans, 49 meal fluids and 21 wine grades"
+    )
     action = 0
     end = time.monotonic() + 220
 
@@ -196,7 +300,7 @@ def launch(opts):
                 log.write(line)
                 log.flush()
                 if "Done (" in line and action == 0:
-                    if opts.omit:
+                    if opts.omit == "mhera":
                         send("stop")
                     else:
                         if opts.processes:
@@ -207,7 +311,7 @@ def launch(opts):
                     action += 1
                     if action == 3 and opts.processes:
                         time.sleep(2)
-                        packaged_lines.install(mc, send)
+                        packaged_lines.install(mc, send, kitchen)
                     else:
                         send("reload" if action == 2 else "stop")
                 elif (
@@ -217,7 +321,7 @@ def launch(opts):
                 ):
                     # The longest batch takes 300 actual game ticks. Do not accelerate it.
                     time.sleep(19)
-                    packaged_lines.check(mc, send)
+                    packaged_lines.check(mc, send, kitchen)
                 elif opts.processes and "[Server] CVERA_PRODUCTION_FINISHED" in line:
                     send("stop")
                 if time.monotonic() > end:
@@ -228,7 +332,7 @@ def launch(opts):
             proc.terminate()
             proc.wait(timeout=20)
     body = "".join(text)
-    if opts.omit:
+    if opts.omit == "mhera":
         # Both launchers can report a dependency failure and exit with status zero.
         diagnostic = f"Mod ID: '{opts.omit}', Requested by: 'cvera'"
         assert any(diagnostic in line and "[MISSING]" in line for line in text)
@@ -241,12 +345,7 @@ def launch(opts):
         and "Stopping server" in body
         and "Machinera first server tick" in body
     )
-    assert (
-        body.count(
-            f"has {expected} samples, 45 cans, 80 meal fluids and 24 wine grades"
-        )
-        >= 3
-    )
+    assert body.count(f"has {expected} samples, {counts}") >= 3
     failures = [
         s
         for s in text
@@ -265,10 +364,10 @@ def launch(opts):
     if failures:
         raise ValueError("".join(failures[:8]))
     if opts.processes:
-        packaged_lines.verify(mc, body)
+        packaged_lines.verify(mc, body, kitchen)
         print(
             "Verified",
-            len(packaged_lines.fixtures(mc)),
+            len(packaged_lines.fixtures(mc, kitchen)),
             "in-world block results for",
             mc,
         )

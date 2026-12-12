@@ -1,0 +1,42 @@
+{
+  "id": "can_kaleidoscope_cookery_lettuce",
+  "category": "cans",
+  "order": 447,
+  "title": "Canned Lettuce (Kaleidoscope Cookery)",
+  "summary": "Restores 2 hunger and 0.6 saturation.",
+  "icon": "cvera:can/kaleidoscope_cookery/lettuce",
+  "tags": [
+    "Canned food",
+    "Lettuce",
+    "Kaleidoscope Cookery"
+  ],
+  "item_bindings": [
+    "cvera:can/kaleidoscope_cookery/lettuce"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Lettuce and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_kaleidoscope_cookery_lettuce#overview;Lettuce Juice (Kaleidoscope Cookery)>, §<link;cvera:bottle_sauce_kaleidoscope_cookery_lettuce#overview;Lettuce Purée (Kaleidoscope Cookery)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

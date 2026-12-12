@@ -1,0 +1,10 @@
+{
+  "id": "sauce",
+  "parent": "",
+  "order": 70,
+  "icon": "cvera:bottle/sauce/minecraft/apple",
+  "title": {
+    "zh_cn": "酱料",
+    "en_us": "Purées"
+  }
+}

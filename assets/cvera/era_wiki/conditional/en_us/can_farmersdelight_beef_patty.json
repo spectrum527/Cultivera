@@ -1,0 +1,42 @@
+{
+  "id": "can_farmersdelight_beef_patty",
+  "category": "cans",
+  "order": 435,
+  "title": "Canned Beef Patty (Farmer's Delight)",
+  "summary": "Restores 4 hunger and 6.4 saturation.",
+  "icon": "cvera:can/farmersdelight/beef_patty",
+  "tags": [
+    "Canned food",
+    "Beef Patty",
+    "Farmer’s Delight"
+  ],
+  "item_bindings": [
+    "cvera:can/farmersdelight/beef_patty"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Beef Patty and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_farmersdelight_beef_patty#overview;Beef Patty Purée (Farmer's Delight)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

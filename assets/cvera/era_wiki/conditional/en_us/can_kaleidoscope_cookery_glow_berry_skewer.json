@@ -1,0 +1,42 @@
+{
+  "id": "can_kaleidoscope_cookery_glow_berry_skewer",
+  "category": "cans",
+  "order": 450,
+  "title": "Canned Glow Berry Skewer (Kaleidoscope Cookery)",
+  "summary": "Restores 4 hunger and 0.8 saturation.",
+  "icon": "cvera:can/kaleidoscope_cookery/glow_berry_skewer",
+  "tags": [
+    "Canned food",
+    "Glow Berry Skewer",
+    "Kaleidoscope Cookery"
+  ],
+  "item_bindings": [
+    "cvera:can/kaleidoscope_cookery/glow_berry_skewer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Glow Berry Skewer and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_kaleidoscope_cookery_glow_berry_skewer#overview;Glow Berry Skewer Juice (Kaleidoscope Cookery)>, §<link;cvera:bottle_sauce_kaleidoscope_cookery_glow_berry_skewer#overview;Glow Berry Skewer Purée (Kaleidoscope Cookery)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can> and the original stick."
+        }
+      ]
+    }
+  ]
+}

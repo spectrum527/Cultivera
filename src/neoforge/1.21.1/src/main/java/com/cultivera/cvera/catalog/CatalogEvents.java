@@ -1,9 +1,6 @@
 package com.cultivera.cvera.catalog;
 
 import com.cultivera.cvera.api.RegistryView;
-import com.cultivera.cvera.compat.curios.CuriosSlots;
-import com.cultivera.cvera.compat.curios.HeadFeeding;
-import com.cultivera.cvera.flask.MealFlask;
 import com.cultivera.cvera.protocol.CatalogFrame;
 import java.util.*;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,7 +8,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.tags.TagKey;
 import net.neoforged.bus.api.IEventBus;
@@ -82,23 +78,7 @@ public final class CatalogEvents implements RegistryView {
                                             PacketDistributor.sendToPlayer(
                                                     player, new Payload(packet)));
                 });
-        if (Catalogs.modules().enabled("theoneprobe"))
-            bus.addListener(
-                    (net.neoforged.fml.event.lifecycle.InterModEnqueueEvent event) ->
-                            net.neoforged.fml.InterModComms.sendTo(
-                                    "theoneprobe",
-                                    "getTheOneProbe",
-                                    com.cultivera.cvera.compat.probe.TopProcess::new));
-        if (Catalogs.modules().enabled("curios")) {
-            CuriosSlots.install(bus);
-            game.addListener(
-                    net.neoforged.bus.api.EventPriority.LOWEST,
-                    net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class,
-                    event -> {
-                        if (event.getEntity() instanceof ServerPlayer player)
-                            HeadFeeding.tick(player, MealFlask::autoFeed);
-                    });
-        }
+        com.cultivera.cvera.compat.OptionalHandlers.register(bus, game);
         if (FMLEnvironment.dist.isClient()) Client.listen(game);
     }
 

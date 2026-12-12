@@ -1,10 +1,13 @@
 {
   "id": "kitchen_base",
-  "category": "production",
-  "order": 12,
+  "category": "machines",
+  "order": 103,
   "title": "Kitchen Base",
-  "summary": "Powers a single appliance directly above it. Insert batteries and upgrades here. Removing the base pauses processing.",
+  "summary": "Power one kitchen appliance directly above and manage its battery, upgrades and automation.",
   "icon": "cvera:kitchen_base",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:kitchen_base"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Powers a single appliance directly above it. Insert batteries and upgrades here. Removing the base pauses processing. Voltage limit 32 EU per packet. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;cvera:electric_pot#overview;Electric Pot>"
+          "text": "Fit an §<link;cvera:electric_pot#overview;Electric Pot>, §<link;cvera:electric_board#overview;Electric Board> or §<link;cvera:electric_skillet#overview;Electric Skillet> on top. Connect the base to the EU grid. The appliance determines the recipe and draw. Removing the base pauses processing."
         },
+        {
+          "type": "paragraph",
+          "text": "Install the battery and upgrades in the base. Connect item transport underneath to reach the appliance slots."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voltage tier 1, max voltage 32 EU/p. Power draw depends on the appliance above."
+        },
+        {
+          "type": "paragraph",
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>, §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:kitchen_base",
-          "title": "Crafting"
+          "title": "Kitchen Base"
         }
       ]
     }

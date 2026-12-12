@@ -101,7 +101,7 @@ final class CatalogLifecycle {
             LOG.warn("Rejected Cultivera catalog from server", failure);
             connection.disconnect(
                     Component.literal(
-                            "Cultivera catalog mismatch. Check required mods, kaleidoscope_cookery and kaleidoscope_tavern."));
+                            "Cultivera catalog mismatch. Check farmersdelight, kaleidoscope_cookery and kaleidoscope_tavern."));
         }
     }
 

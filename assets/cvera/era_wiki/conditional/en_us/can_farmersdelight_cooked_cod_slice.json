@@ -1,0 +1,42 @@
+{
+  "id": "can_farmersdelight_cooked_cod_slice",
+  "category": "cans",
+  "order": 438,
+  "title": "Canned Cooked Cod Slice (Farmer's Delight)",
+  "summary": "Restores 3 hunger and 3 saturation.",
+  "icon": "cvera:can/farmersdelight/cooked_cod_slice",
+  "tags": [
+    "Canned food",
+    "Cooked Cod Slice",
+    "Farmer’s Delight"
+  ],
+  "item_bindings": [
+    "cvera:can/farmersdelight/cooked_cod_slice"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cooked Cod Slice and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_farmersdelight_cooked_cod_slice#overview;Cooked Cod Slice Purée (Farmer's Delight)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

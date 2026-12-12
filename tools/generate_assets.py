@@ -1,6 +1,7 @@
 """Author 16 px Cultivera sprites, block models and bilingual names from the game catalog."""
 
-from catalog_data import food_products, read, wine_grades
+from catalog_data import GRADES, food_products, read, wine_grades
+from food_art import food, food_fluid, packaged
 import guide
 import hashlib
 import json
@@ -13,6 +14,7 @@ from machine_lang import strings
 root = Path(__file__).resolve().parents[1]
 assets = root / "assets/cvera"
 zh, en = strings("zh_cn"), strings("en_us")
+item_art = {}
 
 
 def save(name, data):
@@ -52,6 +54,9 @@ def item(path, c, e, img=None):
         {"parent": "minecraft:item/generated", "textures": {"layer0": "cvera:item/" + path}},
     )
     if img is not None:
+        previous = item_art.setdefault(img.tobytes(), path)
+        if previous != path:
+            raise ValueError(f"Identical inventory sprites: {path} and {previous}")
         sprite("item/" + path, img)
 
 
@@ -322,134 +327,38 @@ for m in read("machines"):
     save("models/item/" + p, {"parent": "cvera:block/" + p})
 
 
-def packed(kind, source):
+def drink_effect(source):
     im = start()
     d = ImageDraw.Draw(im)
     c = swatch(source)
-    ink = colour(c, -92)
-    if kind == "can":
-        d.rectangle((3, 3, 12, 12), dark)
-        d.rectangle((4, 2, 11, 13), dark)
-        d.rectangle((4, 3, 11, 12), light)
-        d.line((10, 3, 10, 12), "#8294a1")
-        d.line((5, 3, 5, 12), "#f3faee")
-        d.rectangle((4, 5, 11, 10), c)
-        d.line((10, 5, 10, 10), colour(c, -45))
-        d.line((4, 4, 11, 4), edge)
-        d.line((4, 11, 11, 11), edge)
-        if source == "empty_can":
-            d.rectangle((4, 3, 11, 5), dark)
-            d.rectangle((4, 6, 11, 10), "#a5bec8")
-            d.line((5, 6, 5, 10), light)
-        else:
-            d.ellipse((5, 6, 9, 9), "#fff2c9")
-            d.line((7, 6, 7, 8), ink)
-            d.point((8, 7), ink)
-    elif kind == "bowl":
-        d.polygon(
-            [(1, 7), (14, 7), (13, 11), (10, 13), (5, 13), (2, 11)], "#a05931", outline="#462335"
-        )
-        d.ellipse((1, 4, 14, 9), "#d69256", outline="#5b3928")
-        d.ellipse((3, 5, 12, 8), colour(c, 45))
-        for x in (5, 7, 9, 10):
-            d.point((x, 6 + x % 3), colour(c, -25))
-        d.line((4, 10, 6, 10), "#f2b063")
-    else:
-        neck = 4 if kind == "sauce" else 6
-        d.rectangle((neck, 2, 15 - neck, 7), dark)
-        d.rectangle((neck + 1, 3, 14 - neck, 7), light)
-        d.rectangle((neck - 1, 1, 16 - neck, 3), dark)
-        d.line((neck, 2, 15 - neck, 2), "#d18a4d")
-        d.polygon(
-            [(neck, 5), (15 - neck, 5), (12, 7), (12, 12), (10, 14), (5, 14), (3, 12), (3, 7)],
-            "#bfd9dc",
-            outline=dark,
-        )
-        d.rectangle((4, 7, 11, 12), c)
-        d.line((5, 13, 10, 13), ink)
-        d.line((11, 8, 11, 12), colour(c, -42))
-        d.line((5, 6, 5, 9), "#effdf4")
-        d.line((7, 9, 10, 9), "#f9edc4")
-        d.line((7, 10, 10, 10), colour(c, -55))
-        if kind == "sauce":
-            d.line((4, 5, 11, 5), c)
-    # The centre label is a tiny pictogram, with an independent source-mark on the rim.
-    if kind == "can" and source != "empty_can":
-        art = "fruit"
-        for motif, terms in [
-            ("grain", "bread dough cookie pasta corn sorghum rice"),
-            ("steak", "beef ham chicken pork bacon mutton steak lamb"),
-            ("fish", "salmon cod fish"),
-            ("root", "carrot potato radish"),
-            ("leaf", "leaf kelp cabbage lettuce onion chili"),
-            ("berry", "grape berries berry chorus"),
-        ]:
-            if any(k in source for k in terms.split()):
-                art = motif
-                break
-        pictures = {
-            "grain": ["...o", "..o.", ".oo.", "o..."],
-            "steak": [".oo.", "o.oo", "ooo.", "oo.."],
-            "fish": ["...o", ".oo.", "ooo.", "..o."],
-            "leaf": [".ooo", "o.oo", "oo..", "o..."],
-            "root": ["..oo", ".o..", "oo..", "o..."],
-            "berry": ["o.o.", ".o.o", "o.o.", ".o.."],
-            "fruit": ["..o.", "oooo", "o.oo", ".oo."],
-        }
-        d.rectangle((5, 6, 10, 9), "#f5e5b3")
-        pixels(im, pictures[art], {"o": ink}, 6, 6)
+    d.rectangle((6, 2, 9, 7), dark)
+    d.rectangle((7, 3, 8, 7), light)
+    d.rectangle((5, 1, 10, 3), dark)
+    d.line((6, 2, 9, 2), "#d18a4d")
+    d.polygon(
+        [(6, 5), (9, 5), (12, 7), (12, 12), (10, 14), (5, 14), (3, 12), (3, 7)],
+        "#bfd9dc",
+        outline=dark,
+    )
+    d.rectangle((4, 7, 11, 12), c)
+    d.line((5, 13, 10, 13), colour(c, -92))
+    d.line((11, 8, 11, 12), colour(c, -42))
+    d.line((5, 6, 5, 9), "#effdf4")
+    d.line((7, 9, 10, 9), "#f9edc4")
+    d.line((7, 10, 10, 10), colour(c, -55))
     stamp = hashlib.blake2b(source.encode(), digest_size=2).digest()
-    if source != "empty_can":
-        for i in range(4):
-            d.point(
-                (6 + i, 11 if kind != "can" else 10), colour(c, -35 if stamp[0] & (1 << i) else 35)
-            )
-        if "kaleidoscope_" in source:
-            d.point((9, 3), "#ffd74b" if "tavern" in source else "#85fa72")
+    for i in range(4):
+        d.point((6 + i, 11), colour(c, -35 if stamp[0] & (1 << i) else 35))
     return im
 
 
 def produce(name):
+    if name == "empty_can":
+        return packaged("can", name)
     im = start()
     d = ImageDraw.Draw(im)
-    c = swatch(name)
-    stem = "#426833"
-    if name == "sorghum":
-        d.line((3, 15, 11, 2), "#946532", 2)
-        d.line((4, 12, 2, 7), "#ad8c39", 2)
-        d.line((5, 11, 12, 9), "#d3ac49", 2)
-        for x, y in ((6, 7), (8, 5), (9, 8), (11, 6), (12, 3), (9, 2)):
-            d.ellipse((x - 1, y - 1, x + 1, y + 1), "#b94935", outline="#6b2c1d")
-            d.point((x, y), "#ffa862")
-    elif name == "hops":
-        d.line((8, 6, 10, 1), stem, 2)
-        d.polygon([(9, 4), (4, 1), (4, 3), (7, 5)], "#699643")
-        for j in range(4):
-            for i in range(2 if j < 3 else 1):
-                x = 4 + i * 4 + (j == 3) * 2
-                y = 3 + j * 2
-                d.polygon(
-                    [(x, y), (x + 4, y), (x + 3, y + 3), (x + 2, y + 5), (x, y + 3)],
-                    "#98c246",
-                    outline="#407033",
-                )
-                d.point((x + 2, y + 1), "#e7ed6c")
-    elif name == "grape":
-        for i in range(3):
-            for j in range(3 - i):
-                x, y = 2 + i * 2 + j * 4, 4 + 3 * i
-                d.ellipse((x, y, x + 4, y + 4), c, outline=colour(c, -73))
-                d.point((x + 1, y + 1), colour(c, 80))
-        d.line((7, 5, 10, 1), stem, 2)
-        d.polygon([(8, 3), (3, 1), (4, 4), (7, 5)], "#77aa49")
-    elif name in ("corn", "roasted_corn"):
-        c = "#ce7131" if "roasted" in name else "#efba36"
-        d.polygon([(3, 9), (8, 2), (13, 1), (14, 5), (9, 12), (4, 13)], c, outline="#8d4626")
-        for y in range(4, 11, 2):
-            for x in range(12 - y // 2, 15 - y // 2, 2):
-                d.point((x, y), "#ffe488")
-        d.polygon([(2, 15), (2, 7), (6, 10), (11, 9), (6, 14)], "#7b9833", outline="#405522")
-    elif name.endswith(("seeds", "kernels", "rhizome")):
+    if name.endswith(("seeds", "rhizome")):
+        c = swatch(name)
         for x, y in ((4, 5), (9, 4), (7, 9), (2, 10), (11, 8)):
             d.rectangle((x, y, x + 2, y + 2), colour(c, -50))
             d.line((x, y + 1, x + 1, y), colour(c, 58))
@@ -469,8 +378,6 @@ def produce(name):
         if name == "flax":
             for x, y in ((7, 3), (12, 4), (10, 1)):
                 d.ellipse((x - 1, y - 1, x + 1, y + 1), "#88acfc")
-    elif name == "tomato_noodles":
-        return packed("bowl", "tomato")
     elif name in ["ethanol_cell", "meal_flask"]:
         d.rounded_rectangle((3, 2, 12, 14), 2, "#73888e", dark)
         d.rectangle((4, 4, 11, 12), "#40979c", outline=light)
@@ -480,42 +387,8 @@ def produce(name):
             d.line([(2, 11), (1, 5), (4, 3), (10, 3), (14, 8), (14, 12)], "#9a632e")
             d.line((7, 6, 7, 10), "#f5cf8e")
             d.line((6, 8, 9, 8), "#f5cf8e")
-    elif name in (
-        "sorghum_dough",
-        "grape_roll_dough",
-        "grape_roll",
-        "sorghum_flatbread",
-        "corn_beef_patty",
-    ):
-        raw = name.endswith("dough")
-        bread = "#edcd98" if raw else "#bb703e"
-        if "roll" in name:
-            d.rounded_rectangle((2, 4, 13, 12), 3, bread, outline="#74372d")
-            d.ellipse((7, 4, 14, 12), "#f1c68c", outline="#82422e")
-            d.arc((9, 6, 12, 10), -65, 245, "#8f395d", 2)
-            d.line((4, 5, 4, 7), "#ffecab")
-        else:
-            d.ellipse((1, 5, 14, 12), bread, outline="#703f2f")
-            d.ellipse((1, 4, 14, 10), colour(bread, 20), outline="#784033")
-            for x, y in ((6, 7), (9, 9), (4, 8), (10, 6), (8, 5)):
-                d.point((x, y), "#eba832" if "patty" in name else "#9e5534")
-            if "patty" in name:
-                d.line((4, 11, 11, 11), "#6b3525")
-    elif "flour" in name or "mix" in name:
-        d.polygon(
-            [(5, 2), (10, 2), (9, 5), (13, 9), (13, 13), (3, 13), (3, 9), (6, 5)],
-            "#ebd7a7",
-            outline="#755039",
-        )
-        d.line((5, 5, 10, 5), c, 2)
-        d.rectangle((6, 8, 10, 11), c)
     else:
-        d.ellipse((1, 5, 14, 13), c, outline=colour(c, -65))
-        d.ellipse((1, 3, 14, 10), colour(c, 33), outline=colour(c, -42))
-        for i in range(4):
-            d.line((4 + i * 2, 5, 3 + i * 2, 7), colour(c, -33))
-        if "patty" in name:
-            d.line((3, 9, 12, 9), "#7d3025", 2)
+        return food(name)
     return im
 
 
@@ -537,7 +410,7 @@ for code, c in dict(
     meal_flask="餐瓶",
     ethanol_cell="乙醇单元",
 ).items():
-    item(code, c, label(code), packed("can", code) if code == "empty_can" else produce(code))
+    item(code, c, label(code), produce(code))
 
 
 def liquid(path, c, e, shade):
@@ -550,6 +423,16 @@ def liquid(path, c, e, shade):
     for y in range(16):
         for x in range(16):
             img.putpixel((x, y), colour(shade, rng.randrange(-11, 12)) + (255,))
+    if path.startswith(("juice/", "sauce/", "porridge/")):
+        # A few connected glints in juice, larger flecks of pulp or grain in thick foods.
+        d = ImageDraw.Draw(img)
+        clear = path.startswith("juice/")
+        for _ in range(5 if clear else 14):
+            x, y = rng.randrange(14), rng.randrange(15)
+            tone = rng.choice((-18, 20, 27) if clear else (-36, -26, 32, 42))
+            d.line((x, y, x + 1, y), colour(shade, tone))
+            if not clear:
+                d.point((x + 1, y + 1), colour(shade, tone // 2))
     sprite("block/liquid/" + path, img)
 
 
@@ -570,25 +453,27 @@ cans, liquids = food_products(read("foods"))
 for row in cans:
     key = row["id"][6:]
     cn, us = provenance(key)
-    item(key, row["zh"] + cn, "Canned " + label(key) + us, packed("can", key))
+    item(key, row["zh"] + cn, "Canned " + label(key) + us, packaged("can", key))
 for row in liquids:
     p = row["package"][6:]
     k = row["type"]
     cn, us = provenance(p)
     base = label(p)
     e = (base if k == "porridge" else base + " " + ("Juice" if k == "juice" else "Purée")) + us
-    liquid(row["id"], row["zh"] + cn, e, swatch(p))
+    liquid(row["id"], row["zh"] + cn, e, food_fluid(p))
     item(
         p,
         ("碗装" if k == "porridge" else "瓶装") + row["zh"] + cn,
         e,
-        packed("bowl" if k == "porridge" else k, p),
+        food(p) if k == "porridge" else packaged(k, p),
     )
+for rank, (_, cn, us, _) in enumerate(GRADES, 1):
+    loc(f"grade.cvera.{rank}", cn, us)
 drinks = {d["id"]: d for d in read("drinks")}
 for row in wine_grades(drinks.values()):
     key = row["bottle"][6:]
-    typ, grade = key.split("/")[-2:]
-    e = label(grade) + " " + label(typ)
+    typ = key.split("/")[-2]
+    e = row["grade_en"] + " " + label(typ)
     item(key, row["zh"], e)
     path = assets / "textures/item" / (key + ".png")
     # The original bottle sprites are tracked directly under assets/cvera.
@@ -598,7 +483,7 @@ for row in wine_grades(drinks.values()):
     if "/mash/" in row["barrel_product"] or ":mash/" in row["barrel_product"]:
         liquid(row["barrel_product"], row["zh"] + "酒醪", e + " Mash", "#b88646")
     loc("effect.cvera.buff." + typ, drinks[typ]["zh"], label(typ))
-    sprite("mob_effect/buff/" + typ, packed("juice", typ))
+    sprite("mob_effect/buff/" + typ, drink_effect(typ))
 
 
 def field(name, stage, top=False, wild=False):

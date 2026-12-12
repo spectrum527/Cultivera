@@ -1,0 +1,56 @@
+{
+  "id": "bottle_juice_minecraft_chorus_fruit",
+  "category": "juice",
+  "order": 513,
+  "title": "瓶装紫颂果汁",
+  "summary": "每瓶 250 mB，恢复 4 点饱食度和 2.4 点饱和度。",
+  "icon": "cvera:bottle/juice/minecraft/chorus_fruit",
+  "tags": [
+    "果蔬汁",
+    "紫颂果",
+    "榨汁机"
+  ],
+  "item_bindings": [
+    "cvera:bottle/juice/minecraft/chorus_fruit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:juicer#overview;榨汁机>中用 1 份紫颂果榨汁，产出 250 mB，正好装一瓶。"
+        },
+        {
+          "type": "paragraph",
+          "text": "未安装升级时，每批加工 80 刻，耗电 320 EU。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "食用后会尝试随机传送，与紫颂果共享 1 秒冷却。"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "相关加工",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同一种原料还可制成§<link;cvera:can_minecraft_chorus_fruit#overview;紫颂果罐头>、§<link;cvera:bottle_sauce_minecraft_chorus_fruit#overview;瓶装紫颂果酱>。"
+        }
+      ]
+    }
+  ]
+}

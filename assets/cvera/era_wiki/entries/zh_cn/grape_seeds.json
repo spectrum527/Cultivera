@@ -1,0 +1,41 @@
+{
+  "id": "grape_seeds",
+  "category": "production",
+  "order": 2,
+  "title": "葡萄籽",
+  "summary": "从野葡萄取种，也能把一串葡萄拆成一粒种子。",
+  "icon": "cvera:grape_seeds",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:grape_seeds"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将一串§<link;cvera:grape#overview;葡萄>放进合成栏，得到一粒葡萄籽。播种后在相邻格立木栅栏，或在正上方架绳。没有支撑时，藤蔓长到第 3 期就会停下。"
+        },
+        {
+          "type": "paragraph",
+          "text": "想留藤就右击采果。想迁移植株时挖掉根部，收回种子。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:grape_seeds",
+          "title": "葡萄籽"
+        }
+      ]
+    }
+  ]
+}

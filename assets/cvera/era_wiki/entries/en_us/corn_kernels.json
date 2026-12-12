@@ -1,0 +1,41 @@
+{
+  "id": "corn_kernels",
+  "category": "production",
+  "order": 8,
+  "title": "Corn Kernels",
+  "summary": "Split one ear into two kernels and leave room above each planting.",
+  "icon": "cvera:corn_kernels",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:corn_kernels"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Find wild corn in plains or sunflower plains, or trade with an apprentice farmer. From stage 4 corn takes two blocks of height. A blocked plant stops at stage 3."
+        },
+        {
+          "type": "paragraph",
+          "text": "A mature plant yields one or two ears of §<link;cvera:corn#overview;Corn> and one or two kernels."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:corn_kernels",
+          "title": "Corn Kernels"
+        }
+      ]
+    }
+  ]
+}

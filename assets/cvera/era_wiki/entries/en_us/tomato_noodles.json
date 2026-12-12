@@ -1,0 +1,26 @@
+{
+  "id": "tomato_noodles",
+  "category": "kitchen",
+  "order": 309,
+  "title": "Tomato Noodles",
+  "summary": "A serving restores 8 hunger and 6 saturation. Eating returns the bowl.",
+  "icon": "cvera:tomato_noodles",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:tomato_noodles"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cook one §<link;cvera:tomato_noodle_mix#overview;Tomato Noodle Mix> for 200 ticks in a Farmer’s Delight cooking pot or an §<link;cvera:electric_pot#overview;Electric Pot>. If the noodles stay in the pot, supply an empty bowl in the serving slot."
+        }
+      ]
+    }
+  ]
+}

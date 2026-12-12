@@ -1,0 +1,57 @@
+{
+  "id": "bottle_juice_kaleidoscope_cookery_zongzi",
+  "category": "juice",
+  "order": 546,
+  "title": "Zongzi Juice (Kaleidoscope Cookery)",
+  "summary": "A 250 mB bottle. Restores 8 hunger and 10 saturation.",
+  "icon": "cvera:bottle/juice/kaleidoscope_cookery/zongzi",
+  "tags": [
+    "Juices",
+    "Kaleidoscope Cookery",
+    "Zongzi",
+    "Juicer"
+  ],
+  "item_bindings": [
+    "cvera:bottle/juice/kaleidoscope_cookery/zongzi"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Press 1 × Zongzi with 125 mB of water in the §<link;cvera:juicer#overview;Juicer> to make 250 mB, enough for one bottle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 80 ticks and uses 320 EU."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Grants Regeneration for 20 seconds."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "Related recipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:can_kaleidoscope_cookery_zongzi#overview;Canned Zongzi (Kaleidoscope Cookery)>, §<link;cvera:bottle_sauce_kaleidoscope_cookery_zongzi#overview;Zongzi Purée (Kaleidoscope Cookery)>."
+        }
+      ]
+    }
+  ]
+}

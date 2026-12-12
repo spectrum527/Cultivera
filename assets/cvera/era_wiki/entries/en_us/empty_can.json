@@ -1,21 +1,28 @@
 {
   "id": "empty_can",
-  "category": "production",
-  "order": 3,
-  "title": "Reusable cans",
-  "summary": "One ingredient per can. Eating returns the shell.",
+  "category": "materials",
+  "order": 203,
+  "title": "Empty Can",
+  "summary": "Seal one ingredient in a reusable can and recover the shell after eating.",
   "icon": "cvera:empty_can",
+  "tags": [
+    "Materials and containers"
+  ],
   "item_bindings": [
     "cvera:empty_can"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "Operation",
+      "title": "Obtaining and using",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Form a shell in the §<link;cvera:can_shaper#overview;can shaper>. Use it with a golden carrot in a §<link;mhera:solid_canner#overview;solid canner>. You can eat a can at full hunger to replenish saturation for natural regeneration."
+          "text": "Form a tin or iron casing in the §<link;cvera:can_shaper#overview;Can Shaper>. Load the can and food into a §<link;mhera:solid_canner#overview;Solid Canner>, or select solid canning in the §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "One golden carrot yields one §<link;cvera:can_minecraft_golden_carrot#overview;Canned Golden Carrot>. Machinera tin cans use a separate recipe that fills six tin cans from one golden carrot."
         }
       ]
     }

@@ -1,0 +1,26 @@
+{
+  "id": "grape_roll_dough",
+  "category": "kitchen",
+  "order": 306,
+  "title": "葡萄面包卷生坯",
+  "summary": "把葡萄酱揉进面团，一次可做两个生坯。",
+  "icon": "cvera:grape_roll_dough",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:grape_roll_dough"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;cvera:food_processor#overview;料理机>把两串葡萄打成果酱。向§<link;mhera:chemical_reaction_pool#overview;化学反应池>输入 250 mB §<link;cvera:bottle_sauce_cvera_grape#overview;瓶装葡萄酱>中的酱液和 2 份农夫乐事面团。每个生坯在营火上烤成一个§<link;cvera:grape_roll#overview;葡萄面包卷>。"
+        }
+      ]
+    }
+  ]
+}

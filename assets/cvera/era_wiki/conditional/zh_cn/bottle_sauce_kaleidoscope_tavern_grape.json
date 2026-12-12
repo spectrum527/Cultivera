@@ -1,0 +1,53 @@
+{
+  "id": "bottle_sauce_kaleidoscope_tavern_grape",
+  "category": "sauce",
+  "order": 670,
+  "title": "瓶装葡萄酱（森罗酒馆）",
+  "summary": "每瓶 250 mB，恢复 4 点饱食度和 4 点饱和度。",
+  "icon": "cvera:bottle/sauce/kaleidoscope_tavern/grape",
+  "tags": [
+    "酱料",
+    "森罗酒馆",
+    "葡萄",
+    "料理机"
+  ],
+  "item_bindings": [
+    "cvera:bottle/sauce/kaleidoscope_tavern/grape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:food_processor#overview;料理机>中用 2 份葡萄打酱，产出 250 mB，正好装一瓶。"
+        },
+        {
+          "type": "paragraph",
+          "text": "未安装升级时，每批加工 100 刻，耗电 600 EU。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "相关加工",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同一种原料还可制成§<link;cvera:can_kaleidoscope_tavern_grape#overview;葡萄罐头（森罗酒馆）>、§<link;cvera:bottle_juice_kaleidoscope_tavern_grape#overview;瓶装葡萄汁（森罗酒馆）>。"
+        }
+      ]
+    }
+  ]
+}

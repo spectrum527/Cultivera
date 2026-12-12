@@ -1,10 +1,13 @@
 {
   "id": "electric_pot",
-  "category": "production",
-  "order": 13,
+  "category": "machines",
+  "order": 104,
   "title": "全自动电厨锅",
-  "summary": "读取农夫乐事烹饪配方与原时长。锅中允许暂存，凑齐餐具后按份分装。",
+  "summary": "自动执行农夫乐事厨锅配方，按份分装并保留余物。",
   "icon": "cvera:electric_pot",
+  "tags": [
+    "机器与厨具"
+  ],
   "item_bindings": [
     "cvera:electric_pot"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "读取农夫乐事烹饪配方与原时长。锅中允许暂存，凑齐餐具后按份分装。 电力和升级由下方的底座提供。耐压 32 EU/包。基础功耗 6 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;cvera:kitchen_base#overview;厨房机器供电底座>"
+          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>上方。六个原料格按配方分别放料，烹饪时间沿用原配方。例如两个番茄要分开放，再放入一只碗盛番茄酱。"
         },
+        {
+          "type": "paragraph",
+          "text": "缺餐具时成品留在锅内，补齐后自动分装。用§<link;cvera:tomato_noodle_mix#overview;番茄面料包>做§<link;cvera:tomato_noodles#overview;番茄汤面>时记得备碗。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "底座电压等级1，最大电压32 EU/p。基础功耗 6 EU/t。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>安装电池及升级，厨具本身不接电缆。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:electric_pot",
-          "title": "合成"
+          "title": "全自动电厨锅"
         }
       ]
     }

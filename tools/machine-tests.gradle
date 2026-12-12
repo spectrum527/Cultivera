@@ -9,7 +9,7 @@ gradle.beforeProject { target ->
 gradle.projectsEvaluated {
     rootProject.subprojects.findAll { it.name in ['1.19.2', '1.20.1', '1.21.1'] }.each { target ->
         if (!target.providers.gradleProperty('cvera.qa').get().toBoolean()) throw new GradleException('QA source set required')
-        if (!target.providers.gradleProperty('cvera.capture').isPresent()) {
+        if (!target.providers.gradleProperty('cvera.capture').isPresent() && target.providers.gradleProperty('cvera.omit').orNull != 'farmersdelight') {
             target.sourceSets.main.java.exclude('**/qa/RouteTest.java')
         }
     }

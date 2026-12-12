@@ -1,0 +1,41 @@
+{
+  "id": "corn_kernels",
+  "category": "production",
+  "order": 8,
+  "title": "玉米粒",
+  "summary": "一根玉米拆成两粒种子，播种时要给茎秆留出上层空间。",
+  "icon": "cvera:corn_kernels",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:corn_kernels"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在平原或向日葵平原采集野玉米，也可向学徒农民购买。种在耕地上，第 4 期起占两格高。上方有障碍时会停在第 3 期。"
+        },
+        {
+          "type": "paragraph",
+          "text": "成熟后收获 1 至 2 根§<link;cvera:corn#overview;玉米>和 1 至 2 粒种子。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:corn_kernels",
+          "title": "玉米粒"
+        }
+      ]
+    }
+  ]
+}

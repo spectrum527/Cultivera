@@ -1,0 +1,30 @@
+{
+  "id": "corn",
+  "category": "production",
+  "order": 9,
+  "title": "玉米",
+  "summary": "鲜玉米可食用、烤制、煮粥，也能发酵成蒸馏用酒醪。",
+  "icon": "cvera:corn",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:corn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;cvera:corn_kernels#overview;玉米粒>种植，成熟后收割。直接食用恢复 2 点饱食度和 1.2 点饱和度。在营火上烤成§<link;cvera:roasted_corn#overview;烤玉米>可恢复更多。"
+        },
+        {
+          "type": "paragraph",
+          "text": "两根可煮成两碗§<link;cvera:bowl_corn_porridge#overview;碗装玉米粥>。四根可酿成§<link;cvera:bottle_wine_corn_whiskey_young#overview;玉米威士忌（标准）>所需的酒醪。还可用一根制备两份§<link;cvera:corn_beef_patty_mix#overview;玉米牛肉饼馅>。"
+        }
+      ]
+    }
+  ]
+}

@@ -29,8 +29,8 @@ public final class CanningBridge {
         } catch (NoClassDefFoundError | NoSuchMethodError missing) {
             throw new IllegalStateException(
                     "Cultivera needs Machinera with the ContainerFillingProvider API. "
-                            + "Replace the older 3.1.0 JAR with the matching patched build. "
-                            + "农厨纪元需要带定量装瓶接口的机电纪元，请更换旧版 3.1.0。",
+                            + "Install Machinera 3.2.5 or later. "
+                            + "农厨纪元需要带定量装瓶接口的机电纪元，请安装 3.2.5 或更高版本。",
                     missing);
         }
     }

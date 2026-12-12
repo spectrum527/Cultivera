@@ -7,15 +7,13 @@ import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 
 /** A fixed serving is deliberately not a native food input for other machines. */
-public final class Serving extends ServingItem {
+public final class Serving extends ServingUse {
     /** Packaging determines hunger gating, animation and the exact returned container. */
     public enum Kind {
         CAN,
@@ -30,7 +28,9 @@ public final class Serving extends ServingItem {
 
     /** Constructs a registered serving. Nutrition is looked up again at the time of consumption. */
     public Serving(String key, Kind kind) {
-        super(new Item.Properties().stacksTo(kind == Kind.NOODLES ? 1 : 16));
+        super(
+                com.cultivera.cvera.GameBindings.item(key.substring(6))
+                        .stacksTo(kind == Kind.NOODLES ? 1 : 16));
         this.key = key;
         this.kind = kind;
     }
@@ -41,11 +41,6 @@ public final class Serving extends ServingItem {
 
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return 32;
-    }
-
-    @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return kind == Kind.BOTTLE || kind == Kind.WINE ? UseAnim.DRINK : UseAnim.EAT;
     }
 
     private record Portion(
@@ -116,22 +111,21 @@ public final class Serving extends ServingItem {
             lines.add(Component.translatable("tooltip.cvera.drink"));
     }
 
+    boolean drinkAnimation() {
+        return kind == Kind.BOTTLE || kind == Kind.WINE;
+    }
+
+    boolean eligible(Player player) {
+        return eligible(player, lookup());
+    }
+
     private boolean eligible(Player player, Portion p) {
         return p != null
                 && player.isAlive()
                 && !player.isSpectator()
                 && player.canEat(kind == Kind.CAN || kind == Kind.WINE)
-                && !player.getCooldowns().isOnCooldown(this)
+                && !com.cultivera.cvera.GameBindings.cooling(player, getDefaultInstance())
                 && Meals.canApply(player, p.effect);
-    }
-
-    @Override
-    public InteractionResultHolder<ItemStack> use(
-            Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (!eligible(player, lookup())) return InteractionResultHolder.fail(stack);
-        player.startUsingItem(hand);
-        return InteractionResultHolder.consume(stack);
     }
 
     @Override
@@ -145,7 +139,8 @@ public final class Serving extends ServingItem {
             if (!MealPlatform.drink(player, p.wine)) return stack;
             for (var wine : Catalogs.active().wines().values()) {
                 var bottle = WorkshopPlatform.itemStack(wine.bottle(), 1);
-                if (!bottle.isEmpty()) player.getCooldowns().addCooldown(bottle.getItem(), 100);
+                if (!bottle.isEmpty())
+                    com.cultivera.cvera.GameBindings.cooldown(player, bottle, 100);
             }
         } else {
             var food = player.getFoodData();

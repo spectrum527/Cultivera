@@ -33,7 +33,7 @@ side="BOTH"
 
 [[dependencies.cvera]]
 modId="farmersdelight"
-type="required"
+type="optional"
 versionRange="[${fd},)"
 ordering="AFTER"
 side="BOTH"

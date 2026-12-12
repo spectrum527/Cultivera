@@ -1,0 +1,42 @@
+{
+  "id": "can_kaleidoscope_cookery_apple_skewer",
+  "category": "cans",
+  "order": 453,
+  "title": "Canned Apple Skewer (Kaleidoscope Cookery)",
+  "summary": "Restores 8 hunger and 4.8 saturation.",
+  "icon": "cvera:can/kaleidoscope_cookery/apple_skewer",
+  "tags": [
+    "Canned food",
+    "Apple Skewer",
+    "Kaleidoscope Cookery"
+  ],
+  "item_bindings": [
+    "cvera:can/kaleidoscope_cookery/apple_skewer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Apple Skewer and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_kaleidoscope_cookery_apple_skewer#overview;Apple Skewer Juice (Kaleidoscope Cookery)>, §<link;cvera:bottle_sauce_kaleidoscope_cookery_apple_skewer#overview;Apple Skewer Purée (Kaleidoscope Cookery)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can> and the original stick."
+        }
+      ]
+    }
+  ]
+}

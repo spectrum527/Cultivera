@@ -1,0 +1,26 @@
+{
+  "id": "roasted_corn",
+  "category": "kitchen",
+  "order": 307,
+  "title": "Roasted Corn",
+  "summary": "Campfire-roasted corn restores 5 hunger and 6 saturation.",
+  "icon": "cvera:roasted_corn",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:roasted_corn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roast one ear of §<link;cvera:corn#overview;Corn> for 600 ticks. With Farmer’s Delight, an §<link;cvera:electric_skillet#overview;Electric Skillet> also works. Use the cooked ear for §<link;cvera:can_cvera_roasted_corn#overview;Canned Roasted Corn>, or add 125 mB of water to press it for juice."
+        }
+      ]
+    }
+  ]
+}

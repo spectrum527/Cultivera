@@ -1,0 +1,10 @@
+{
+  "id": "cans",
+  "parent": "",
+  "order": 50,
+  "icon": "cvera:can/minecraft/golden_carrot",
+  "title": {
+    "zh_cn": "罐头",
+    "en_us": "Canned food"
+  }
+}

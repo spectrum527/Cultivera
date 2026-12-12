@@ -1,0 +1,53 @@
+{
+  "id": "bottle_sauce_farmersdelight_smoked_ham",
+  "category": "sauce",
+  "order": 641,
+  "title": "瓶装烟熏火腿酱（农夫乐事）",
+  "summary": "每瓶 250 mB，恢复 10 点饱食度和 16 点饱和度。",
+  "icon": "cvera:bottle/sauce/farmersdelight/smoked_ham",
+  "tags": [
+    "酱料",
+    "农夫乐事",
+    "烟熏火腿",
+    "料理机"
+  ],
+  "item_bindings": [
+    "cvera:bottle/sauce/farmersdelight/smoked_ham"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:food_processor#overview;料理机>中用 1 份烟熏火腿打酱，产出 250 mB，正好装一瓶。"
+        },
+        {
+          "type": "paragraph",
+          "text": "未安装升级时，每批加工 100 刻，耗电 600 EU。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "相关加工",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同一种原料还可制成§<link;cvera:can_farmersdelight_smoked_ham#overview;烟熏火腿罐头（农夫乐事）>。"
+        }
+      ]
+    }
+  ]
+}

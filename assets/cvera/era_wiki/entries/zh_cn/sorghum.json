@@ -1,0 +1,30 @@
+{
+  "id": "sorghum",
+  "category": "production",
+  "order": 10,
+  "title": "高粱",
+  "summary": "高粱本身就是种子。每株成熟后收获 3 至 5 粒。",
+  "icon": "cvera:sorghum",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:sorghum"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在热带草原采集野高粱，或向学徒农民购买。种在耕地上，正上方要留空一格。收获后留一粒复种。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:food_processor#overview;料理机>里干磨成§<link;cvera:sorghum_flour#overview;高粱粉>，或用两粒煮两碗§<link;cvera:bowl_sorghum_porridge#overview;碗装高粱粥>。四粒高粱可发酵为§<link;cvera:bottle_wine_sorghum_spirit_young#overview;高粱烧（标准）>所需的酒醪。"
+        }
+      ]
+    }
+  ]
+}

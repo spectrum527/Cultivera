@@ -1,10 +1,13 @@
 {
   "id": "electric_skillet",
-  "category": "production",
-  "order": 15,
+  "category": "machines",
+  "order": 106,
   "title": "全自动电煎锅",
-  "summary": "逐件运行农夫乐事煎锅接受的营火配方。600 刻配方以普通热源为例需 120 刻。",
+  "summary": "逐件处理农夫乐事煎锅接受的营火配方。",
   "icon": "cvera:electric_skillet",
+  "tags": [
+    "机器与厨具"
+  ],
   "item_bindings": [
     "cvera:electric_skillet"
   ],
@@ -15,12 +18,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "逐件运行农夫乐事煎锅接受的营火配方。600 刻配方以普通热源为例需 120 刻。 电力和升级由下方的底座提供。耐压 32 EU/包。基础功耗 8 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;cvera:kitchen_base#overview;厨房机器供电底座>"
+          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>上方。以§<link;cvera:corn#overview;玉米>为例，营火上需 600 刻，电煎锅只需 120 刻即可得到§<link;cvera:roasted_corn#overview;烤玉米>。只有烟熏配方的食材无法在此加工。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "底座电压等级1，最大电压32 EU/p。基础功耗 8 EU/t。"
         },
+        {
+          "type": "paragraph",
+          "text": "在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>安装电池及升级，厨具本身不接电缆。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:electric_skillet",
-          "title": "合成"
+          "title": "全自动电煎锅"
         }
       ]
     }

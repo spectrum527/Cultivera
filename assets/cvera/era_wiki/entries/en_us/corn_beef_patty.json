@@ -1,0 +1,26 @@
+{
+  "id": "corn_beef_patty",
+  "category": "kitchen",
+  "order": 310,
+  "title": "Corn Beef Patty",
+  "summary": "Each cooked patty restores 6 hunger and 7 saturation.",
+  "icon": "cvera:corn_beef_patty",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:corn_beef_patty"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cook §<link;cvera:corn_beef_patty_mix#overview;Corn Beef Patty Mix> over a campfire for 600 ticks or use an §<link;cvera:electric_skillet#overview;Electric Skillet>. Each portion makes one patty, so one batch of mix makes two."
+        }
+      ]
+    }
+  ]
+}
