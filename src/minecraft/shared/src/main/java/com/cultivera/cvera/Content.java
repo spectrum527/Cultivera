@@ -15,12 +15,15 @@ import com.machinera.mhera.logistics.CellFamily;
 import java.util.*;
 import java.util.function.*;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
 
 /** Registration is driven by the launch catalog. Recipes may change after registry freeze. */
 public final class Content {
     private static final Map<String, Supplier<? extends Item>> ITEMS = new LinkedHashMap<>();
     private static final Set<String> LIQUIDS = new TreeSet<>();
+    private static Supplier<? extends Block> ethanolBlock;
 
     private Content() {}
 
@@ -31,6 +34,10 @@ public final class Content {
 
     static Set<String> liquids() {
         return Collections.unmodifiableSet(LIQUIDS);
+    }
+
+    static LiquidBlock ethanolBlock() {
+        return (LiquidBlock) ethanolBlock.get();
     }
 
     static void display(Consumer<Item> out) {
@@ -95,7 +102,14 @@ public final class Content {
                 "tomato_noodles", () -> new Serving("cvera:tomato_noodles", Serving.Kind.NOODLES));
         add.accept("meal_flask", MealFlask::new);
         add.accept("ethanol_cell", EthanolCell::new);
-        LIQUIDS.add("ethanol");
+        ethanolBlock = blocks.apply("ethanol", Ingredients::ethanolBlock);
+        add.accept(
+                "ethanol_bucket",
+                () ->
+                        Ingredients.ethanolBucket(
+                                GameBindings.item("ethanol_bucket")
+                                        .stacksTo(1)
+                                        .craftRemainder(Items.BUCKET)));
         plan.cans().keySet().forEach(key -> serving(add, key, Serving.Kind.CAN));
         plan.liquids()
                 .forEach(

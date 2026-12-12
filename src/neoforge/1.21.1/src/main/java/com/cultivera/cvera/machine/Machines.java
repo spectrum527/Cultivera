@@ -99,7 +99,7 @@ public final class Machines {
                             (node, face) ->
                                     node.allowsFluids(face)
                                             ? MachinePorts.fluid(
-                                                    node, face, new NativeTanks(node, face, false))
+                                                    node, face, new NativeTanks(node, face))
                                             : null);
                 });
         if (FMLEnvironment.dist.isClient())

@@ -65,7 +65,7 @@ abstract class MachineHost extends BlockEntity implements MachineAccessTarget {
                     : LazyOptional.empty();
         if (cap == ForgeCapabilities.FLUID_HANDLER)
             return node.allowsFluids(side)
-                    ? cache.fluid(side, () -> new NativeTanks(node, side, false)).cast()
+                    ? cache.fluid(side, () -> new NativeTanks(node, side)).cast()
                     : LazyOptional.empty();
         return super.getCapability(cap, side);
     }
@@ -89,16 +89,17 @@ abstract class MachineHost extends BlockEntity implements MachineAccessTarget {
                 || isRemoved()
                 || getLevel() == null
                 || player.isSpectator()) return false;
-        if (!FluidUtil.getFluidHandler(player.getItemInHand(hand)).isPresent()) {
+        var held = player.getItemInHand(hand);
+        if (!FluidUtil.getFluidHandler(held).isPresent()) {
             if (!node.allowsFluids(side)) return false;
             return ContainerBridge.exchange(
                     player,
                     hand,
                     getLevel().isClientSide,
-                    MachinePorts.fluid(node, side, new NativeTanks(node, side, false)));
+                    MachinePorts.fluid(node, side, new NativeTanks(node, side)));
         }
         return getLevel().isClientSide
                 || FluidUtil.interactWithFluidHandler(
-                        player, hand, new NativeTanks(node, side, true));
+                        player, hand, new NativeTanks(node, side, held));
     }
 }

@@ -56,7 +56,7 @@ python3 tools/gallery.py
 
 ## Wikiera 物品词条
 
-`python3 tools/test_wiki.py --mc 26.2` 会在没有农夫乐事的临时世界逐项核对 125 件可见物品的词条和正文链接，打开 7 个代表页面并截图。26.1.2 同样适用，三个 1.x 版本可用 `--standalone` 选择这套测试。
+`python3 tools/test_wiki.py --mc 26.2` 会在没有农夫乐事的临时世界逐项核对 126 件可见物品的词条和正文链接，打开 8 个代表页面并截图，包括乙醇单元和乙醇桶。26.1.2 同样适用，三个 1.x 版本可用 `--standalone` 选择这套测试。
 
 `python3 tools/wiki_book.py` 从中英文物品名、配方参数、食品效果和[独立正文](../tools/wiki_articles.py)更新百科资源与署名表。完整素材生成也会执行同一套词条生成逻辑。`python3 tools/check_assets.py` 检查每个物品模型是否有中英文独立词条、链接是否有效、实际资源与生成结果是否一致。
 
@@ -68,4 +68,4 @@ python3 tools/test_wiki.py --mc 1.20.1 --language zh_cn --full
 python3 tools/test_wiki.py --mc 1.21.1 --language en_us --full
 ```
 
-客户端会在一次性世界中检查创造栏物品的独立入口、正文语言和关联词条，随后打开代表性页面并将截图和日志保存到 `build/evidence/wiki/`。基础组合预期有 188 个物品与机器入口，森罗双开为 268 个。另有一篇不占用物品绑定的种植入门。
+客户端会在一次性世界中检查创造栏物品的独立入口、正文语言和关联词条，随后打开代表性页面并将截图和日志保存到 `build/evidence/wiki/`。基础组合预期有 189 个物品与机器入口，森罗双开为 269 个。另有一篇不占用物品绑定的种植入门。

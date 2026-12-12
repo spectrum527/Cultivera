@@ -20,7 +20,7 @@ CATEGORIES = {
     "porridge": ("粥", "Porridge", "bowl/corn_porridge"),
     "wine": ("酿造酒与烈酒", "Wines and spirits", "bottle/wine/red_wine/young"),
 }
-MATERIALS = {"empty_can", "flax_fiber", "linen_strap", "meal_flask", "ethanol_cell"}
+MATERIALS = {"empty_can", "flax_fiber", "linen_strap", "meal_flask", "ethanol_cell", "ethanol_bucket"}
 CRAFT = {"grape_seeds", "corn_kernels", "flax_fiber", "linen_strap", "meal_flask"}
 MACHINERA = {
     "solid_canner": ("固体装罐机", "Solid Canner"),

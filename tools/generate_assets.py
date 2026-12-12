@@ -47,11 +47,13 @@ def sprite(name, img):
     img.save(p)
 
 
-def item(path, c, e, img=None):
+def item(path, c, e, img=None, *, shell=None):
     loc("item.cvera." + path.replace("/", "."), c, e)
+    texture = "cvera:item/" + path
+    layers = {"layer0": shell, "layer1": texture} if shell else {"layer0": texture}
     save(
         "models/item/" + path,
-        {"parent": "minecraft:item/generated", "textures": {"layer0": "cvera:item/" + path}},
+        {"parent": "minecraft:item/generated", "textures": layers},
     )
     if img is not None:
         previous = item_art.setdefault(img.tobytes(), path)
@@ -378,15 +380,14 @@ def produce(name):
         if name == "flax":
             for x, y in ((7, 3), (12, 4), (10, 1)):
                 d.ellipse((x - 1, y - 1, x + 1, y + 1), "#88acfc")
-    elif name in ["ethanol_cell", "meal_flask"]:
+    elif name == "meal_flask":
         d.rounded_rectangle((3, 2, 12, 14), 2, "#73888e", dark)
         d.rectangle((4, 4, 11, 12), "#40979c", outline=light)
         d.rectangle((6, 1, 9, 2), "#d2dad5", outline=dark)
         d.line((5, 7, 10, 7), "#95ebda")
-        if name == "meal_flask":
-            d.line([(2, 11), (1, 5), (4, 3), (10, 3), (14, 8), (14, 12)], "#9a632e")
-            d.line((7, 6, 7, 10), "#f5cf8e")
-            d.line((6, 8, 9, 8), "#f5cf8e")
+        d.line([(2, 11), (1, 5), (4, 3), (10, 3), (14, 8), (14, 12)], "#9a632e")
+        d.line((7, 6, 7, 10), "#f5cf8e")
+        d.line((6, 8, 9, 8), "#f5cf8e")
     else:
         return food(name)
     return im
@@ -408,7 +409,6 @@ for code, c in dict(
     grape_roll="葡萄面包卷",
     tomato_noodles="番茄汤面",
     meal_flask="餐瓶",
-    ethanol_cell="乙醇单元",
 ).items():
     item(code, c, label(code), produce(code))
 
@@ -436,7 +436,31 @@ def liquid(path, c, e, shade):
     sprite("block/liquid/" + path, img)
 
 
-liquid("cvera:ethanol", "乙醇", "Ethanol", "#61aabd")
+def ethanol():
+    # Keep the metalwork in the base models. Only the fluid is painted here.
+    tones = dict(d="#285771", s="#418399", m="#61aabd", l="#8bd9d9", h="#cef9ed")
+    cell = start()
+    pixels(
+        cell,
+        ["hhll", "hmls", "hlls", "lmms", "mlmd", "hlms", "lmms", "lsld", "mlms", "lmss"],
+        tones, 6, 3,
+    )
+    item("ethanol_cell", "乙醇单元", "Ethanol Cell", cell, shell="mhera:items/cell/fluid_cell")
+
+    # Machinera uses three stepped rows inside the iron rim, lit from the upper left.
+    bucket = start()
+    pixels(bucket, [".ssmmlmss.", "smlhhmllms", "..mlmmms.."], tones, 3, 3)
+    item("ethanol_bucket", "乙醇桶", "Ethanol Bucket", bucket, shell="minecraft:item/bucket")
+    liquid("cvera:ethanol", "乙醇", "Ethanol", tones["m"])
+    loc("block.cvera.ethanol", "乙醇", "Ethanol")
+    save("blockstates/ethanol", {"variants": {"": {"model": "cvera:block/ethanol"}}})
+    save(
+        "models/block/ethanol",
+        {"parent": "minecraft:block/block", "textures": {"particle": "cvera:block/liquid/ethanol"}},
+    )
+
+
+ethanol()
 
 
 def provenance(key):

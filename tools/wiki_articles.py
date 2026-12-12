@@ -178,6 +178,18 @@ ARTICLES = {
             "The {mhera:semifluid_generator} returns the empty cell after burning the fuel. Subtract any cultivation, distillation and rectification costs to find the net energy yield.",
         ),
     ),
+    "ethanol_bucket": (
+        (
+            "一桶装 1,000 mB 乙醇。",
+            "等{rectifier}的输出槽积攒至少 1,000 mB 乙醇，手持空铁桶右键机器。一个{ethanol_cell}也能装下同样多的乙醇。",
+            "手持乙醇桶右键{mhera:semifluid_generator}，注入乙醇后收回空铁桶。一桶乙醇可发出 24,000 EU。",
+        ),
+        (
+            "Holds 1,000 mB of ethanol.",
+            "Use an empty bucket on a {rectifier} once its output tank contains at least 1,000 mB of ethanol. An {ethanol_cell} holds the same amount.",
+            "Use the filled bucket on a {mhera:semifluid_generator} to transfer the fuel and recover the empty bucket. One bucket of ethanol generates 24,000 EU.",
+        ),
+    ),
 }
 
 ARTICLES.update(
@@ -454,12 +466,12 @@ MACHINES = {
         (
             "每次精馏 250 mB 成酒，乙醇产量取决于酒种。",
             "标准和典藏红葡萄酒每份都产 40 mB 乙醇，高粱烧每份产 100 mB。提高品质只会延长饮用增益。酒醪要先经{distiller}处理。",
-            "累积 1,000 mB 乙醇可装满一个{ethanol_cell}，供{mhera:semifluid_generator}使用。",
+            "每 1,000 mB 乙醇可装满一个{ethanol_cell}或一只{ethanol_bucket}，供{mhera:semifluid_generator}使用。",
         ),
         (
             "Extract ethanol from 250 mB of finished wine or spirits at a time.",
             "Standard and Reserve Red Wine both yield 40 mB per portion. Sorghum spirit yields 100 mB. Aging only extends the drinking effect. Process mash in a {distiller} first.",
-            "Collect 1,000 mB to fill an {ethanol_cell} for the {mhera:semifluid_generator}.",
+            "Collect 1,000 mB to fill an {ethanol_cell} or an {ethanol_bucket} for the {mhera:semifluid_generator}.",
         ),
     ),
 }

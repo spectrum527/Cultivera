@@ -64,21 +64,13 @@ def run(args):
             stderr=subprocess.STDOUT,
         )
     text = log.read_text(errors="replace")
-    marker = (
-        "CVERA WIKI PASS "
-        + (
-            "268 items 11"
-            if args.full
-            else "125 items 7" if args.standalone else "188 items 9"
-        )
-        + " captures "
-        + args.language
-    )
+    items, captures = (269, 12) if args.full else (126, 8) if args.standalone else (189, 10)
+    marker = f"CVERA WIKI PASS {items} items {captures} captures {args.language}"
     shots = list((home / "screenshots/wiki").glob("*.png"))
     if (
         result.returncode
         or marker not in text
-        or len(shots) != (11 if args.full else 7 if args.standalone else 9)
+        or len(shots) != captures
     ):
         raise SystemExit(f"Missing Wikiera coverage, see {log}")
     out = (

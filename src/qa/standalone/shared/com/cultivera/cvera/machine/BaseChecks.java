@@ -5,15 +5,65 @@ import static com.cultivera.cvera.machine.FarmChecks.*;
 import com.cultivera.cvera.Content;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.compat.viewer.RecipePages;
+import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /** Tests only the base recipes, registry and machines. */
 final class BaseChecks {
     private BaseChecks() {}
+
+    static void ethanol(ServerLevel world, BlockPos pos, Player player) {
+        var hand = InteractionHand.MAIN_HAND;
+        var bucket = Content.item("ethanol_bucket");
+        var fuel = WorkshopPlatform.fluid("cvera:ethanol", 1000).getFluid();
+        test(
+                fuel.getBucket() == bucket && bucket.getDefaultInstance().getMaxStackSize() == 1,
+                "Ethanol bucket registration");
+        test(
+                fuel.defaultFluidState().createLegacyBlock().getFluidState().getType() == fuel,
+                "Ethanol bucket has no placeable source");
+        var rectifier = machine(world, pos, "rectifier");
+        player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+        test(
+                rectifier.fill(0, "cvera:wine/red_wine/young", 1000, false) == 1000,
+                "Wine input rejected");
+        rectifier.tanks[1].fill("cvera:ethanol", 999, false);
+        test(
+                !rectifier.exchangeHeldFluid(player, hand, Direction.UP)
+                        && player.getItemInHand(hand).is(Items.BUCKET)
+                        && rectifier.amount(0) == 1000
+                        && rectifier.amount(1) == 999,
+                "Bucket took wine or a partial dose");
+        rectifier.tanks[1].fill("cvera:ethanol", 1, false);
+        test(
+                rectifier.exchangeHeldFluid(player, hand, Direction.UP)
+                        && player.getItemInHand(hand).is(bucket)
+                        && rectifier.amount(0) == 1000
+                        && rectifier.amount(1) == 0,
+                "Bucket failed to collect ethanol with wine in the input");
+        var generator =
+                (BlockItem) WorkshopPlatform.itemStack("mhera:semifluid_generator", 1).getItem();
+        world.setBlockAndUpdate(pos.east(), generator.getBlock().defaultBlockState());
+        var node = (WorkshopNode) world.getBlockEntity(pos.east());
+        test(
+                node.exchangeHeldFluid(player, hand, Direction.UP)
+                        && node.fluidContents().get(0).amount() == 1000
+                        && player.getItemInHand(hand).is(Items.BUCKET),
+                "Generator did not receive a full bucket or return the empty bucket");
+        player.setItemInHand(hand, ItemStack.EMPTY);
+        LogUtils.getLogger()
+                .info("CVERA ETHANOL OK 999/1000 mB, retained wine, generator and empty bucket");
+    }
 
     static void run(GameTestHelper helper) {
         var world = helper.getLevel();

@@ -20,12 +20,13 @@ public final class BaseTests {
     }
 
     static void platform(ServerLevel world, MachineNode barrel, BlockPos pos) {
+        var player =
+                net.neoforged.neoforge.common.util.FakePlayerFactory.get(
+                        world,
+                        new com.mojang.authlib.GameProfile(
+                                java.util.UUID.randomUUID(), "CveraTester"));
+        BaseChecks.ethanol(world, pos.south(2), player);
         if (com.cultivera.cvera.catalog.Catalogs.modules().enabled("curios")) {
-            var player =
-                    net.neoforged.neoforge.common.util.FakePlayerFactory.get(
-                            world,
-                            new com.mojang.authlib.GameProfile(
-                                    java.util.UUID.randomUUID(), "CveraTester"));
             com.cultivera.cvera.compat.curios.HeadProbe.run(player);
         }
         for (var path :

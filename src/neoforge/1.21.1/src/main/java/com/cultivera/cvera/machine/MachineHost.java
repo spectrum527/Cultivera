@@ -71,16 +71,17 @@ abstract class MachineHost extends BlockEntity implements MachineAccessTarget {
                 || isRemoved()
                 || getLevel() == null
                 || player.isSpectator()) return false;
-        if (player.getItemInHand(hand).getCapability(Capabilities.FluidHandler.ITEM) == null) {
+        var held = player.getItemInHand(hand);
+        if (held.getCapability(Capabilities.FluidHandler.ITEM) == null) {
             if (!node.allowsFluids(side)) return false;
             return ContainerBridge.exchange(
                     player,
                     hand,
                     getLevel().isClientSide,
-                    MachinePorts.fluid(node, side, new NativeTanks(node, side, false)));
+                    MachinePorts.fluid(node, side, new NativeTanks(node, side)));
         }
         return getLevel().isClientSide
                 || FluidUtil.interactWithFluidHandler(
-                        player, hand, new NativeTanks(node, side, true));
+                        player, hand, new NativeTanks(node, side, held));
     }
 }

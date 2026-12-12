@@ -123,13 +123,14 @@ public final class BaseTests {
                 Catalogs.registry().itemsInTag("curios:head").contains("cvera:meal_flask")
                         == Catalogs.modules().enabled("curios"),
                 "conditional head tag");
+        var player =
+                net.neoforged.neoforge.common.util.FakePlayerFactory.get(
+                        world,
+                        new com.mojang.authlib.GameProfile(
+                                java.util.UUID.randomUUID(), "CveraTester"));
+        BaseChecks.ethanol(world, pos.south(2), player);
         if (Catalogs.modules().enabled("curios")) {
             // GameTest fake players never receive the Curios login event.
-            var player =
-                    net.neoforged.neoforge.common.util.FakePlayerFactory.get(
-                            world,
-                            new com.mojang.authlib.GameProfile(
-                                    java.util.UUID.randomUUID(), "CveraTester"));
             var inventory =
                     top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElseThrow();
             inventory.loadDatapacks();

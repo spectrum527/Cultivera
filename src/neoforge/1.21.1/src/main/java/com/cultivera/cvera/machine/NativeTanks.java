@@ -3,11 +3,22 @@ package com.cultivera.cvera.machine;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Authoritative state lives on the server node, including for simulation and cached handlers. */
-record NativeTanks(MachineNode node, Direction side, boolean manual) implements IFluidHandler {
+record NativeTanks(MachineNode node, Direction side, boolean manual, boolean emptyBucket)
+        implements IFluidHandler {
+    NativeTanks(MachineNode node, Direction side) {
+        this(node, side, false, false);
+    }
+
+    NativeTanks(MachineNode node, Direction side, ItemStack held) {
+        this(node, side, true, held.is(Items.BUCKET));
+    }
+
     private static String key(FluidStack stack) {
         if (stack.isEmpty() || !stack.getComponentsPatch().isEmpty()) return "";
         var key = BuiltInRegistries.FLUID.getKey(stack.getFluid());
@@ -71,6 +82,8 @@ record NativeTanks(MachineNode node, Direction side, boolean manual) implements 
             if (!expected.isEmpty() && !expected.equals(fluid)) continue;
             var result = WorkshopPlatform.fluid(fluid, Math.min(node.amount(t), amount));
             if (result.isEmpty()) continue;
+            // FluidUtil probes only the first drainable fluid. Wine must not hide ethanol.
+            if (emptyBucket && result.getFluid().getBucket() == Items.AIR) continue;
             node.drain(t, result.getAmount(), action.simulate());
             return result;
         }

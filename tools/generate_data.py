@@ -85,6 +85,7 @@ def shapeless(name, ingredients, target, n=1):
 machines = read("machines")
 symbols = json.loads((SOURCE / "ingredients.json").read_text())
 conventions = "c" if neo else "forge"
+tag("item", "buckets/ethanol", ["cvera:ethanol_bucket"], conventions)
 
 
 # Only interchangeable supplies use generic tags. Tools, preloaded machines and samples keep their identity.
