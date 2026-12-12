@@ -1,0 +1,26 @@
+{
+  "id": "flax",
+  "category": "production",
+  "order": 7,
+  "title": "Flax",
+  "summary": "Strip the stalk by hand or cut it with a knife for twice as much fibre.",
+  "icon": "cvera:flax",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:flax"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grow and harvest §<link;cvera:flax_seeds#overview;Flax Seeds>. One stalk makes one §<link;cvera:flax_fiber#overview;Flax Fiber> in a crafting grid. Cut it with a knife on a Farmer’s Delight cutting board or an §<link;cvera:electric_board#overview;Electric Board> to obtain two."
+        }
+      ]
+    }
+  ]
+}

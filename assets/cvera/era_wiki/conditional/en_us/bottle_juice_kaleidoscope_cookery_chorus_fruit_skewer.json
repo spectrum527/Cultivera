@@ -1,0 +1,57 @@
+{
+  "id": "bottle_juice_kaleidoscope_cookery_chorus_fruit_skewer",
+  "category": "juice",
+  "order": 538,
+  "title": "Chorus Fruit Skewer Juice (Kaleidoscope Cookery)",
+  "summary": "A 250 mB bottle. Restores 8 hunger and 4.8 saturation.",
+  "icon": "cvera:bottle/juice/kaleidoscope_cookery/chorus_fruit_skewer",
+  "tags": [
+    "Juices",
+    "Kaleidoscope Cookery",
+    "Chorus Fruit Skewer",
+    "Juicer"
+  ],
+  "item_bindings": [
+    "cvera:bottle/juice/kaleidoscope_cookery/chorus_fruit_skewer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Press 1 × Chorus Fruit Skewer in the §<link;cvera:juicer#overview;Juicer> to make 250 mB, enough for one bottle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Leave room in the byproduct slot for the original stick."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 80 ticks and uses 320 EU."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "Related recipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:can_kaleidoscope_cookery_chorus_fruit_skewer#overview;Canned Chorus Fruit Skewer (Kaleidoscope Cookery)>, §<link;cvera:bottle_sauce_kaleidoscope_cookery_chorus_fruit_skewer#overview;Chorus Fruit Skewer Purée (Kaleidoscope Cookery)>."
+        }
+      ]
+    }
+  ]
+}

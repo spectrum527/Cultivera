@@ -8,10 +8,18 @@ gradle.beforeProject { target ->
 }
 gradle.projectsEvaluated {
     def oldDriver = rootProject.file('src/qa/shared/src/main/java/com/cultivera/cvera/machine/PanelCaptureStages.java').canonicalFile
-    rootProject.subprojects.findAll { it.name in ['1.19.2', '1.20.1', '1.21.1'] }.each { target ->
+    def baseDriver = rootProject.file('src/qa/standalone/shared/com/cultivera/cvera/machine/PanelCaptureStages.java').canonicalFile
+    rootProject.subprojects.findAll { it.name in ['1.19.2', '1.20.1', '1.21.1', '26.1.2', '26.2'] }.each { target ->
         if (!target.providers.gradleProperty('cvera.qa').get().toBoolean()) throw new GradleException('QA source set required')
-        target.sourceSets.main.java.exclude { it.file.name == oldDriver.name && it.file.canonicalFile == oldDriver }
+        target.sourceSets.main.java.exclude { it.file.name == oldDriver.name && it.file.canonicalFile in [oldDriver, baseDriver] }
         target.sourceSets.main.java.srcDir rootProject.file('tools/viewer-fixtures/shared')
-        target.sourceSets.main.java.srcDir rootProject.file("tools/viewer-fixtures/${target.parent.name}")
+        if (target.name.startsWith('26.')) {
+            target.sourceSets.main.java.srcDir rootProject.file('tools/viewer-fixtures/26.x')
+        } else {
+            target.sourceSets.main.java.srcDir rootProject.file('tools/viewer-fixtures/legacy')
+            target.sourceSets.main.java.srcDir rootProject.file("tools/viewer-fixtures/${target.parent.name}")
+            if (target.providers.gradleProperty('cvera.omit').orNull != 'farmersdelight')
+                target.sourceSets.main.java.srcDir rootProject.file('src/qa/standalone/legacy')
+        }
     }
 }

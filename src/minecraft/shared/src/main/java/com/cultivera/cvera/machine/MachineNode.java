@@ -1,5 +1,6 @@
 package com.cultivera.cvera.machine;
 
+import com.cultivera.cvera.SaveTags;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.catalog.Profiles;
 import com.cultivera.cvera.compat.optional.Quarantine;
@@ -69,8 +70,14 @@ public final class MachineNode extends MachineHost
         super(pos, state);
         layout = ((MachineBlock) state.getBlock()).layout;
         routes = new FaceRoutes(layout);
-        inventory = new SimpleContainer(layout.kitchen() ? layout.materials() : layout.size());
-        inventory.addListener(ignored -> changed());
+        inventory =
+                new SimpleContainer(layout.kitchen() ? layout.materials() : layout.size()) {
+                    @Override
+                    public void setChanged() {
+                        super.setChanged();
+                        MachineNode.this.changed();
+                    }
+                };
         tanks =
                 layout.tanks().stream()
                         .map(t -> new MachineTank(t.capacity()))
@@ -573,7 +580,7 @@ public final class MachineNode extends MachineHost
     void restoreCarry(ItemStack stack) {
         var data = MachineHost.readCarry(stack);
         if (data.isEmpty()) return;
-        if (layout.path().equals(data.getString("machine"))) {
+        if (layout.path().equals(SaveTags.getString(data, "machine"))) {
             loadMachine(data, this::decode);
         } else if (layout.path().equals("electric_pot") && data.contains("holding")) {
             if (Quarantine.unavailable(data)) {
@@ -581,8 +588,9 @@ public final class MachineNode extends MachineHost
                 changed();
                 return;
             }
-            inventory.setItem(6, decode(data.getCompound("holding")));
-            if (data.contains("serving")) batch.dish = decode(data.getCompound("serving"));
+            inventory.setItem(6, decode(SaveTags.getCompound(data, "holding")));
+            if (data.contains("serving"))
+                batch.dish = decode(SaveTags.getCompound(data, "serving"));
         }
         changed();
     }
@@ -621,35 +629,43 @@ public final class MachineNode extends MachineHost
                 return;
             }
             isolated = null;
-            inventory.setItem(6, decode.apply(data.getCompound("holding")));
-            if (data.contains("serving")) batch.dish = decode.apply(data.getCompound("serving"));
+            inventory.setItem(6, decode.apply(SaveTags.getCompound(data, "holding")));
+            if (data.contains("serving"))
+                batch.dish = decode.apply(SaveTags.getCompound(data, "serving"));
             return;
         }
-        if (!layout.path().equals(data.getString("machine")) || Quarantine.unavailable(data)) {
+        if (!layout.path().equals(SaveTags.getString(data, "machine"))
+                || Quarantine.unavailable(data)) {
             isolated = data.copy();
             return;
         }
         isolated = null;
-        mode = Math.max(0, Math.min(layout.modes() - 1, data.getInt("mode")));
+        mode = Math.max(0, Math.min(layout.modes() - 1, SaveTags.getInt(data, "mode")));
         batches =
                 layout.path().equals("iron_barrel")
-                        ? Math.max(1, Math.min(4, data.getInt("batches")))
+                        ? Math.max(1, Math.min(4, SaveTags.getInt(data, "batches")))
                         : 1;
-        redstone = Math.max(0, Math.min(2, data.getInt("redstone")));
-        filter = data.getString("filter");
-        energy.restore(data.getDouble("energy"));
+        redstone = Math.max(0, Math.min(2, SaveTags.getInt(data, "redstone")));
+        filter = SaveTags.getString(data, "filter");
+        energy.restore(SaveTags.getDouble(data, "energy"));
         for (var channel : Channel.values())
-            if (data.contains(channel.name())) routes.restore(channel, data.getInt(channel.name()));
-        var items = data.getCompound("inventory");
+            if (data.contains(channel.name()))
+                routes.restore(channel, SaveTags.getInt(data, channel.name()));
+        var items = SaveTags.getCompound(data, "inventory");
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             var key = Integer.toString(i);
             inventory.setItem(
                     i,
-                    items.contains(key) ? decode.apply(items.getCompound(key)) : ItemStack.EMPTY);
+                    items.contains(key)
+                            ? decode.apply(SaveTags.getCompound(items, key))
+                            : ItemStack.EMPTY);
         }
         for (int t = 0; t < tanks.length; t++) {
             tanks[t].drain(tanks[t].amount(), false);
-            tanks[t].fill(data.getString("fluid" + t), data.getInt("amount" + t), false);
+            tanks[t].fill(
+                    SaveTags.getString(data, "fluid" + t),
+                    SaveTags.getInt(data, "amount" + t),
+                    false);
         }
         batch.load(data, decode);
     }

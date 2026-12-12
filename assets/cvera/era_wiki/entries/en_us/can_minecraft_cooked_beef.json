@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_cooked_beef",
+  "category": "cans",
+  "order": 417,
+  "title": "Canned Cooked Beef",
+  "summary": "Restores 8 hunger and 12.8 saturation.",
+  "icon": "cvera:can/minecraft/cooked_beef",
+  "tags": [
+    "Canned food",
+    "Steak"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/cooked_beef"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Steak and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_minecraft_cooked_beef#overview;Cooked Beef Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

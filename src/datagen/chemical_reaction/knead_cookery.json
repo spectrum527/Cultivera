@@ -1,7 +1,6 @@
 {
   "required_mods": [
     "cvera",
-    "farmersdelight",
     "kaleidoscope_cookery"
   ],
   "fluid_inputs": [

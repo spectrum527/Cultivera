@@ -1,0 +1,38 @@
+{
+  "id": "bottle_juice_kaleidoscope_tavern_glow_berries",
+  "category": "juice",
+  "order": 553,
+  "title": "瓶装发光浆果汁（森罗酒馆）",
+  "summary": "每瓶 250 mB，恢复 4 点饱食度和 1 点饱和度。",
+  "icon": "cvera:bottle/juice/kaleidoscope_tavern/glow_berries",
+  "tags": [
+    "果蔬汁",
+    "森罗酒馆",
+    "发光浆果"
+  ],
+  "item_bindings": [
+    "cvera:bottle/juice/kaleidoscope_tavern/glow_berries"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "从森罗酒馆引入发光浆果汁原液并送至灌装设备。用原版浆果榨出的§<link;cvera:bottle_juice_minecraft_glow_berries#overview;瓶装发光浆果汁>是另一种产品，两种汁液须分开存放。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+        }
+      ]
+    }
+  ]
+}

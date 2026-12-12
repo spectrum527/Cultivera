@@ -1,0 +1,37 @@
+{
+  "id": "flax_fiber",
+  "category": "materials",
+  "order": 201,
+  "title": "亚麻纤维",
+  "summary": "两份纤维可搓一根线，三份可编一条亚麻带。",
+  "icon": "cvera:flax_fiber",
+  "tags": [
+    "材料与容器"
+  ],
+  "item_bindings": [
+    "cvera:flax_fiber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "获取与使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把§<link;cvera:flax#overview;亚麻茎>放进合成栏手剥，或用刀切割。做线时两份纤维可以随意摆放，编§<link;cvera:linen_strap#overview;亚麻带>时将三份横排。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:flax_fiber",
+          "title": "亚麻纤维"
+        }
+      ]
+    }
+  ]
+}

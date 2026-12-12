@@ -1,10 +1,13 @@
 {
   "id": "can_shaper",
-  "category": "production",
-  "order": 16,
+  "category": "machines",
+  "order": 107,
   "title": "Can Shaper",
-  "summary": "Forms one reusable empty can from a tin or iron casing. Use the empty can in a canner with one eligible food.",
+  "summary": "Press a tin or iron casing into a reusable empty can.",
   "icon": "cvera:can_shaper",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:can_shaper"
   ],
@@ -15,12 +18,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Forms one reusable empty can from a tin or iron casing. Use the empty can in a canner with one eligible food. Voltage limit 32 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;mhera:solid_canner#overview;Solid Canner>"
+          "text": "One casing makes one §<link;cvera:empty_can#overview;Empty Can> in 80 ticks. Feed the shell and one ingredient into the §<link;mhera:solid_canner#overview;Solid Canner>. A golden carrot makes one §<link;cvera:can_minecraft_golden_carrot#overview;Canned Golden Carrot>."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voltage tier 1, max voltage 32 EU/p. Base draw is 4 EU/t."
         },
+        {
+          "type": "paragraph",
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>, §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:can_shaper",
-          "title": "Crafting"
+          "title": "Can Shaper"
         }
       ]
     }

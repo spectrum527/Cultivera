@@ -1,5 +1,6 @@
 package com.cultivera.cvera.integration.machinera;
 
+import com.cultivera.cvera.GameBindings;
 import com.cultivera.cvera.api.ContainerAdapter;
 import com.cultivera.cvera.api.ContainerAdapter.Transfer;
 import com.cultivera.cvera.api.RegistrationContext;
@@ -7,7 +8,6 @@ import com.cultivera.cvera.catalog.Catalogs;
 import com.machinera.mhera.world.MachineAutomation;
 import com.mojang.logging.LogUtils;
 import java.util.Optional;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -46,7 +46,7 @@ public final class ContainerTransfers {
     private static boolean knownFluid(String key) {
         return key != null
                 && !key.equals("minecraft:empty")
-                && ResourceLocation.tryParse(key) != null
+                && GameBindings.parse(key) != null
                 && Catalogs.registry().fluid(key);
     }
 

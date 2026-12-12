@@ -1,0 +1,10 @@
+{
+  "id": "juice",
+  "parent": "",
+  "order": 60,
+  "icon": "cvera:bottle/juice/cvera/grape",
+  "title": {
+    "zh_cn": "果蔬汁",
+    "en_us": "Juices"
+  }
+}

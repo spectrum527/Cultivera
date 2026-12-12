@@ -4,9 +4,14 @@ import csv
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1] / "src/datagen"
-VERSIONS = ("1.19.2", "1.20.1", "1.21.1")
+VERSIONS = ("1.19.2", "1.20.1", "1.21.1", "26.1.2", "26.2")
 TAVERN = "kaleidoscope_tavern"
-GRADES = (("young", "新酿", 600), ("aged", "陈酿", 900), ("reserve", "窖藏", 1200))
+# Stable registry suffix, display names and effect duration in ascending barrel order.
+GRADES = (
+    ("young", "标准", "Standard", 600),
+    ("aged", "佳品", "Premium", 900),
+    ("reserve", "典藏", "Reserve", 1200),
+)
 
 
 def read(name):
@@ -98,7 +103,7 @@ def wine_grades(drinks):
     wines = []
     for drink in drinks:
         route = drink["route"]
-        for grade, label, ticks in GRADES:
+        for grade, label, english, ticks in GRADES:
             path = drink["id"] + "/" + grade
             product = "cvera:wine/" + path
             if route == "mash":
@@ -109,6 +114,7 @@ def wine_grades(drinks):
                 dict(
                     id="cvera:wine/" + path,
                     zh=drink["zh"] + "（" + label + "）",
+                    grade_en=english,
                     bottle="cvera:bottle/wine/" + path,
                     barrel_product=product,
                     buff_ticks=ticks,

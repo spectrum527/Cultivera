@@ -1,0 +1,51 @@
+{
+  "id": "bottle_wine_rice_wine_aged",
+  "category": "wine",
+  "order": 814,
+  "title": "清米酒（佳品）",
+  "summary": "饮用后攻击伤害 +1，击退抗性 +0.05，持续 45 秒。",
+  "icon": "cvera:bottle/wine/rice_wine/aged",
+  "tags": [
+    "酿造酒与烈酒",
+    "佳品",
+    "农夫乐事",
+    "大米"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/rice_wine/aged"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "单批酿造",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "每批用 4 × 大米 和 1,000 mB 水。选择「佳品」，发酵 2 轮。§<link;cvera:barrel#overview;酒桶>共需 12,000 刻，§<link;cvera:iron_barrel#overview;铁皮酒桶>共需 9,000 刻。"
+        },
+        {
+          "type": "paragraph",
+          "text": "每批得到 1,000 mB 成酒，可装 4 瓶。大米可用农夫乐事或森罗厨房的品种，同一批用同一种大米。"
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "饮用与精馏",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>每瓶灌装 250 mB，喝完退回玻璃瓶。所有酒品共享 5 秒冷却，后喝的酒会替换上一次的增益。"
+        },
+        {
+          "type": "paragraph",
+          "text": "每 250 mB 成酒在§<link;cvera:rectifier#overview;精馏机>中产出 40 mB 乙醇。升品延长增益时间，不增加乙醇产量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同酒种的其他品质有§<link;cvera:bottle_wine_rice_wine_young#overview;清米酒（标准）>、§<link;cvera:bottle_wine_rice_wine_reserve#overview;清米酒（典藏）>。"
+        }
+      ]
+    }
+  ]
+}

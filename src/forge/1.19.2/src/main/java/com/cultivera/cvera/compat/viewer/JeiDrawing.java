@@ -4,10 +4,9 @@ import com.cultivera.cvera.compat.viewer.RecipePages.Page;
 import com.mojang.blaze3d.vertex.PoseStack;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 
-interface JeiDrawing extends IRecipeCategory<Page> {
+interface JeiDrawing extends JeiLayout {
     IGuiHelper gui();
 
     @Override

@@ -1,0 +1,42 @@
+{
+  "id": "can_farmersdelight_sweet_berry_cookie",
+  "category": "cans",
+  "order": 432,
+  "title": "Canned Sweet Berry Cookie (Farmer's Delight)",
+  "summary": "Restores 2 hunger and 0.4 saturation.",
+  "icon": "cvera:can/farmersdelight/sweet_berry_cookie",
+  "tags": [
+    "Canned food",
+    "Sweet Berry Cookie",
+    "Farmer’s Delight"
+  ],
+  "item_bindings": [
+    "cvera:can/farmersdelight/sweet_berry_cookie"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Sweet Berry Cookie and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_farmersdelight_sweet_berry_cookie#overview;Sweet Berry Cookie Juice (Farmer's Delight)>, §<link;cvera:bottle_sauce_farmersdelight_sweet_berry_cookie#overview;Sweet Berry Cookie Purée (Farmer's Delight)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

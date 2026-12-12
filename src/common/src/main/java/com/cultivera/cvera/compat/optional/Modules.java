@@ -9,12 +9,14 @@ import java.util.TreeMap;
 public record Modules(String minecraftVersion, Map<String, String> versions)
         implements Environment {
     private static final Map<String, String> CURIOS =
-            Map.of("1.19.2", "5.1.6.4", "1.20.1", "5.14.1", "1.21.1", "9.6.0");
-    private static final Set<String> CORE = Set.of("minecraft", "cvera", "farmersdelight", "mhera");
+            Map.of(
+                    "1.19.2", "5.1.6.4", "1.20.1", "5.14.1", "1.21.1", "9.6.0", "26.1.2", "15.0.0",
+                    "26.2", "16.0.0");
+    private static final Set<String> CORE = Set.of("minecraft", "cvera", "mhera");
 
     /** Constructs a snapshot of this launch's versions. */
     public Modules {
-        if (!CURIOS.containsKey(minecraftVersion))
+        if (!Set.of("1.19.2", "1.20.1", "1.21.1", "26.1.2", "26.2").contains(minecraftVersion))
             throw new IllegalArgumentException("Unsupported Minecraft version " + minecraftVersion);
         versions = Map.copyOf(versions);
     }
@@ -27,7 +29,9 @@ public record Modules(String minecraftVersion, Map<String, String> versions)
         if (raw == null || raw.isBlank() || raw.equalsIgnoreCase("unknown")) return false;
         String suffix =
                 ("-"
-                        + (minecraftVersion.equals("1.21.1") ? "neoforge" : "forge")
+                        + (minecraftVersion.equals("1.19.2") || minecraftVersion.equals("1.20.1")
+                                ? "forge"
+                                : "neoforge")
                         + "+mc"
                         + minecraftVersion);
         String version =
@@ -39,12 +43,15 @@ public record Modules(String minecraftVersion, Map<String, String> versions)
                 version = raw.substring(0, raw.length() - minecraftVersion.length() - 1);
         }
         return switch (modId) {
+            case "farmersdelight" -> !minecraftVersion.startsWith("26.");
             case "kaleidoscope_cookery" ->
-                    !minecraftVersion.equals("1.19.2") && version.equals("1.7.0");
+                    Set.of("1.20.1", "1.21.1").contains(minecraftVersion)
+                            && version.equals("1.7.0");
             case "kaleidoscope_tavern" ->
-                    !minecraftVersion.equals("1.19.2") && version.equals("1.2.0");
-            case "ecera", "wikiera" -> version.equals("3.1.0");
-            case "curios" -> CURIOS.get(minecraftVersion).equals(version);
+                    Set.of("1.20.1", "1.21.1").contains(minecraftVersion)
+                            && version.equals("1.2.0");
+            case "ecera", "wikiera" -> Set.of("3.1.0", "3.2.5").contains(version);
+            case "curios" -> version.equals(CURIOS.get(minecraftVersion));
             default -> true;
         };
     }
@@ -52,7 +59,7 @@ public record Modules(String minecraftVersion, Map<String, String> versions)
     /** Only modules introducing new registry keys belong in the content handshake. */
     public Map<String, String> contentBranches() {
         var result = new TreeMap<String, String>();
-        for (String id : Set.of("kaleidoscope_cookery", "kaleidoscope_tavern"))
+        for (String id : Set.of("farmersdelight", "kaleidoscope_cookery", "kaleidoscope_tavern"))
             if (enabled(id)) result.put(id, versions.get(id));
         return Map.copyOf(result);
     }

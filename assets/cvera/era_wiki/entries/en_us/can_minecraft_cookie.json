@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_cookie",
+  "category": "cans",
+  "order": 405,
+  "title": "Canned Cookie",
+  "summary": "Restores 2 hunger and 0.4 saturation.",
+  "icon": "cvera:can/minecraft/cookie",
+  "tags": [
+    "Canned food",
+    "Cookie"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/cookie"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cookie and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_cookie#overview;Cookie Juice>, §<link;cvera:bottle_sauce_minecraft_cookie#overview;Cookie Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

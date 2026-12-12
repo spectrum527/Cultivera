@@ -1,10 +1,13 @@
 {
   "id": "barrel",
-  "category": "production",
-  "order": 20,
+  "category": "machines",
+  "order": 111,
   "title": "Barrel",
-  "summary": "Seal four grapes with 1,000 mB of water. Wait one to three rounds. Drawing any wine fixes the grade of the rest.",
+  "summary": "Ferment one batch with 1,000 mB of water. The outlet opens at the selected grade.",
   "icon": "cvera:barrel",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:barrel"
   ],
@@ -15,12 +18,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Seal four grapes with 1,000 mB of water. Wait one to three rounds. Drawing any wine fixes the grade of the rest. No power or upgrades. Related equipment §<link;cvera:distiller#overview;Distiller>"
+          "text": "Match the ingredient quantities exactly. Combine 4 × §<link;cvera:grape#overview;Grape> with water for 1,000 mB of red wine. Each round takes 6,000 ticks. One, two and three rounds give Standard, Premium and Reserve."
         },
+        {
+          "type": "paragraph",
+          "text": "Drawing any liquid fixes the grade of the rest. Use an §<link;cvera:iron_barrel#overview;Iron Barrel> for larger batches and a §<link;cvera:distiller#overview;Distiller> to finish mash."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fermentation needs no EU. Barrels have no battery or upgrade slots."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:barrel",
-          "title": "Crafting"
+          "title": "Barrel"
         }
       ]
     }

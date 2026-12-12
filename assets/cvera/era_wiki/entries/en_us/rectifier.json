@@ -1,10 +1,13 @@
 {
   "id": "rectifier",
-  "category": "production",
-  "order": 23,
+  "category": "machines",
+  "order": 114,
   "title": "Rectifier",
-  "summary": "Refine 250 mB of finished wine into ethanol. Each 1,000 mB cell generates 24,000 EU before processing costs.",
+  "summary": "Extract ethanol from 250 mB of finished wine or spirits at a time.",
   "icon": "cvera:rectifier",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:rectifier"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Refine 250 mB of finished wine into ethanol. Each 1,000 mB cell generates 24,000 EU before processing costs. Voltage limit 128 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;mhera:semifluid_generator#overview;Semifluid Generator>"
+          "text": "Standard and Reserve Red Wine both yield 40 mB per portion. Sorghum spirit yields 100 mB. Aging only extends the drinking effect. Process mash in a §<link;cvera:distiller#overview;Distiller> first."
         },
+        {
+          "type": "paragraph",
+          "text": "Collect 1,000 mB to fill an §<link;cvera:ethanol_cell#overview;Ethanol Cell> for the §<link;mhera:semifluid_generator#overview;Semifluid Generator>."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voltage tier 2, max voltage 128 EU/p. Base draw is 4 EU/t."
+        },
+        {
+          "type": "paragraph",
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>, §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>, §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling>, §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector>."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:rectifier",
-          "title": "Crafting"
+          "title": "Rectifier"
         }
       ]
     }

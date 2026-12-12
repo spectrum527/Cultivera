@@ -1,12 +1,12 @@
 package com.cultivera.cvera.agriculture;
 
+import com.cultivera.cvera.GameBindings;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.machine.MachineInput;
 import com.cultivera.cvera.machine.MachinePlan;
 import com.cultivera.cvera.machine.MachineRecipe;
 import com.cultivera.cvera.machine.MachineRecipes;
 import com.machinera.mhera.world.MachineAutomation;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,7 +24,8 @@ public final class FarmRecipes implements MachineRecipe {
     /** Binds both resolvers once. Reloads only change the immutable catalog they read. */
     public static void register() {
         MachineRecipes.bind("organic_chamber", new FarmRecipes(true));
-        MachineRecipes.bind("soil_enricher", new FarmRecipes(false));
+        if (Catalogs.modules().enabled("farmersdelight"))
+            MachineRecipes.bind("soil_enricher", new FarmRecipes(false));
     }
 
     @Override
@@ -34,7 +35,7 @@ public final class FarmRecipes implements MachineRecipe {
             case "soil_kept", "dirt" -> stack.is(Items.DIRT);
             case "sample" -> Catalogs.active().samples().containsKey(MachineAutomation.id(stack));
             case "nutrient" ->
-                    stack.is(ItemTags.create(ResourceLocation.tryParse("cvera:soil_nutrients")));
+                    stack.is(ItemTags.create(GameBindings.parse("cvera:soil_nutrients")));
             default -> false;
         };
     }

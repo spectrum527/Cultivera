@@ -10,7 +10,7 @@ pluginManagement {
     }
 }
 rootProject.name = 'cvera'
-['common','test','forge','neoforge','forge:1.19.2','forge:1.20.1','neoforge:1.21.1'].each { path ->
+['common','test','forge','neoforge','forge:1.19.2','forge:1.20.1','neoforge:1.21.1','neoforge:26.1.2','neoforge:26.2'].each { path ->
     include path
     project(":${path}").projectDir = file("src/" + path.replace(':','/'))
 }

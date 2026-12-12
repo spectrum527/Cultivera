@@ -1,5 +1,6 @@
 package com.cultivera.cvera.machine;
 
+import com.cultivera.cvera.GameBindings;
 import com.cultivera.cvera.api.MachineProcess;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.catalog.Profiles;
@@ -12,7 +13,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -62,7 +62,7 @@ public final class MachineRecipes {
     public static AutoCloseable contribute(
             String path, String key, int priority, Extension extension) {
         var layout = MachineLayout.get(path);
-        var id = ResourceLocation.tryParse(key);
+        var id = GameBindings.parse(key);
         if (id == null || !key.contains(":") || id.getNamespace().equals("cvera") || layout.base())
             throw new IllegalArgumentException("Invalid extension " + key + " on " + path);
         var spec = Objects.requireNonNull(extension.spec());
@@ -124,7 +124,7 @@ public final class MachineRecipes {
 
         boolean fits(MachineInput in, MachinePlan p) {
             if (!p.id.startsWith(namespace)
-                    || ResourceLocation.tryParse(p.id) == null
+                    || GameBindings.parse(p.id) == null
                     || p.inputs.size() > spec.inputs()
                     || p.outputs.size() > spec.outputs()
                     || p.drains.size() > spec.fluidInputs()

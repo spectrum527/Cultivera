@@ -1,0 +1,10 @@
+{
+  "id": "kitchen",
+  "parent": "",
+  "order": 40,
+  "icon": "cvera:roasted_corn",
+  "title": {
+    "zh_cn": "面点与备料",
+    "en_us": "Ingredients and meals"
+  }
+}

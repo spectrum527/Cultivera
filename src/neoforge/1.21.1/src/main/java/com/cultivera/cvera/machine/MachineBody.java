@@ -38,4 +38,13 @@ abstract class MachineBody extends Block {
                 ? InteractionResult.SUCCESS
                 : InteractionResult.PASS;
     }
+
+    @Override
+    public void onRemove(
+            BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+        if (!state.is(next.getBlock())
+                && level instanceof net.minecraft.server.level.ServerLevel
+                && level.getBlockEntity(pos) instanceof MachineNode node) node.dropInventory();
+        super.onRemove(state, level, pos, next, moving);
+    }
 }

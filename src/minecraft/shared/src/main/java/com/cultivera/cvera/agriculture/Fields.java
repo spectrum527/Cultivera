@@ -1,13 +1,13 @@
 package com.cultivera.cvera.agriculture;
 
 import com.cultivera.cvera.Content;
+import com.cultivera.cvera.GameBindings;
 import com.cultivera.cvera.catalog.Catalogs;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.level.block.Block;
 
 /** Schedules field and wild variants. A sorghum grain is itself the planting item. */
@@ -23,15 +23,20 @@ public final class Fields {
             var profile = Catalogs.plan().crops().get("cvera:" + path);
             String seed = profile.seed().substring(6);
             var crop = blocks.apply(path, () -> new FieldCrop(species, seed));
-            blocks.apply("wild_" + species, () -> new WildPlant(CropBody.properties(false)));
-            items.accept(seed, () -> new ItemNameBlockItem(crop.get(), new Item.Properties()));
+            blocks.apply(
+                    "wild_" + species,
+                    () ->
+                            new WildPlant(
+                                    GameBindings.block(
+                                            "wild_" + species, CropBody.properties(false))));
+            items.accept(seed, () -> GameBindings.seed(seed, crop.get()));
             if (!species.equals(seed))
                 items.accept(
                         species,
                         () ->
                                 species.equals("grape") || species.equals("corn")
-                                        ? Content.edible(2, 1.2f)
-                                        : new Item(new Item.Properties()));
+                                        ? Content.edible(species, 2, 1.2f)
+                                        : new Item(GameBindings.item(species)));
         }
     }
 }

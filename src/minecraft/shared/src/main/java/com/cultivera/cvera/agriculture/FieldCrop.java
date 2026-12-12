@@ -1,10 +1,10 @@
 package com.cultivera.cvera.agriculture;
 
 import com.cultivera.cvera.Content;
+import com.cultivera.cvera.GameBindings;
 import com.cultivera.cvera.catalog.Catalogs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -22,7 +22,7 @@ final class FieldCrop extends CropBody {
     private final boolean tall, vine;
 
     FieldCrop(String species, String seed) {
-        super(CropBody.properties(true));
+        super(GameBindings.block(species + "_crop", CropBody.properties(true)));
         this.species = species;
         this.seed = seed;
         tall = species.equals("corn") || species.equals("sorghum");
@@ -47,16 +47,15 @@ final class FieldCrop extends CropBody {
         if (state.getValue(TOP))
             return floor.is(this) && !floor.getValue(TOP) && getAge(floor) >= 4;
         return floor.is(Blocks.FARMLAND)
-                || floor.is(BlockTags.create(ResourceLocation.tryParse("cvera:rich_farmland")));
+                || floor.is(BlockTags.create(GameBindings.parse("cvera:rich_farmland")));
     }
 
     private boolean supported(LevelReader level, BlockPos root) {
         var above = level.getBlockState(root.above());
         if (tall)
-            return root.getY() + 1 < level.getMaxBuildHeight()
+            return !level.isOutsideBuildHeight(root.above())
                     && (above.isAir() || above.is(this) && above.getValue(TOP));
-        if (!vine || above.is(BlockTags.create(ResourceLocation.tryParse("cvera:trellises"))))
-            return true;
+        if (!vine || above.is(BlockTags.create(GameBindings.parse("cvera:trellises")))) return true;
         for (Direction dir : Direction.Plane.HORIZONTAL)
             if (level.getBlockState(root.relative(dir)).is(BlockTags.WOODEN_FENCES)) return true;
         return false;
@@ -93,7 +92,7 @@ final class FieldCrop extends CropBody {
     @Override
     public void growCrops(Level level, BlockPos pos, BlockState state) {
         if (level instanceof ServerLevel server)
-            advance(server, pos, state, 2 + server.random.nextInt(3));
+            advance(server, pos, state, 2 + server.getRandom().nextInt(3));
     }
 
     private void advance(ServerLevel level, BlockPos pos, BlockState observed, int steps) {
@@ -109,10 +108,8 @@ final class FieldCrop extends CropBody {
             level.setBlock(root.above(), grown.setValue(TOP, true), Block.UPDATE_CLIENTS);
     }
 
-    @Override
-    public void onRemove(
-            BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
-        if (tall && !next.is(this) && !level.isClientSide) {
+    void removed(BlockState state, Level level, BlockPos pos) {
+        if (tall && level instanceof ServerLevel) {
             if (state.getValue(TOP) && level.getBlockState(pos.below()).is(this))
                 level.destroyBlock(pos.below(), true);
             else if (!state.getValue(TOP)
@@ -120,7 +117,6 @@ final class FieldCrop extends CropBody {
                     && level.getBlockState(pos.above()).getValue(TOP))
                 level.removeBlock(pos.above(), false);
         }
-        super.onRemove(state, level, pos, next, moving);
     }
 
     InteractionResult pick(Level level, BlockPos pos, BlockState state) {
@@ -136,7 +132,8 @@ final class FieldCrop extends CropBody {
             if (!adapter.mature(cell, profile)) return InteractionResult.PASS;
             var leave = adapter.replant(cell, profile);
             var drops =
-                    adapter.harvest(cell, profile, new java.util.Random(server.random.nextLong()));
+                    adapter.harvest(
+                            cell, profile, new java.util.Random(server.getRandom().nextLong()));
             if (leave.age() < 0 || leave.age() >= getMaxAge() || drops.isEmpty())
                 return InteractionResult.PASS;
             var items = new java.util.ArrayList<ItemStack>();
@@ -154,6 +151,6 @@ final class FieldCrop extends CropBody {
                 com.cultivera.cvera.KitchenSounds.play(server, pos, "harvest");
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return GameBindings.success(level);
     }
 }

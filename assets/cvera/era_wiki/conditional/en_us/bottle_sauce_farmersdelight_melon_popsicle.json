@@ -1,0 +1,57 @@
+{
+  "id": "bottle_sauce_farmersdelight_melon_popsicle",
+  "category": "sauce",
+  "order": 633,
+  "title": "Melon Popsicle Purée (Farmer's Delight)",
+  "summary": "A 250 mB bottle. Restores 3 hunger and 1.2 saturation.",
+  "icon": "cvera:bottle/sauce/farmersdelight/melon_popsicle",
+  "tags": [
+    "Purées",
+    "Farmer’s Delight",
+    "Melon Popsicle",
+    "Food Processor"
+  ],
+  "item_bindings": [
+    "cvera:bottle/sauce/farmersdelight/melon_popsicle"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Purée 1 × Melon Popsicle in the §<link;cvera:food_processor#overview;Food Processor> to make 250 mB, enough for one bottle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 100 ticks and uses 600 EU."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Extinguishes you if you are on fire."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "Related recipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:can_farmersdelight_melon_popsicle#overview;Canned Melon Popsicle (Farmer's Delight)>, §<link;cvera:bottle_juice_farmersdelight_melon_popsicle#overview;Melon Popsicle Juice (Farmer's Delight)>."
+        }
+      ]
+    }
+  ]
+}

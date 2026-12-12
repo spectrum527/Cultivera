@@ -1,0 +1,56 @@
+{
+  "id": "bottle_sauce_minecraft_enchanted_golden_apple",
+  "category": "sauce",
+  "order": 604,
+  "title": "Enchanted Golden Apple Purée",
+  "summary": "A 250 mB bottle. Restores 4 hunger and 9.6 saturation.",
+  "icon": "cvera:bottle/sauce/minecraft/enchanted_golden_apple",
+  "tags": [
+    "Purées",
+    "Enchanted Golden Apple",
+    "Food Processor"
+  ],
+  "item_bindings": [
+    "cvera:bottle/sauce/minecraft/enchanted_golden_apple"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Purée 1 × Enchanted Golden Apple in the §<link;cvera:food_processor#overview;Food Processor> to make 250 mB, enough for one bottle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 100 ticks and uses 600 EU."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Grants Regeneration II for 20 seconds. Grants Absorption IV for 120 seconds. Grants Resistance for 300 seconds. Grants Fire Resistance for 300 seconds."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "Related recipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:can_minecraft_enchanted_golden_apple#overview;Canned Enchanted Golden Apple>, §<link;cvera:bottle_juice_minecraft_enchanted_golden_apple#overview;Enchanted Golden Apple Juice>."
+        }
+      ]
+    }
+  ]
+}

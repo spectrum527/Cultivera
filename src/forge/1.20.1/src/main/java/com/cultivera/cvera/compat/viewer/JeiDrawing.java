@@ -3,11 +3,10 @@ package com.cultivera.cvera.compat.viewer;
 import com.cultivera.cvera.compat.viewer.RecipePages.Page;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 
-interface JeiDrawing extends IRecipeCategory<Page> {
+interface JeiDrawing extends JeiLayout {
     IGuiHelper gui();
 
     @Override

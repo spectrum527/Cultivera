@@ -1,0 +1,53 @@
+{
+  "id": "bottle_sauce_kaleidoscope_cookery_sticky_rice_cake",
+  "category": "sauce",
+  "order": 660,
+  "title": "瓶装糍粑酱（森罗厨房）",
+  "summary": "每瓶 250 mB，恢复 8 点饱食度和 14 点饱和度。",
+  "icon": "cvera:bottle/sauce/kaleidoscope_cookery/sticky_rice_cake",
+  "tags": [
+    "酱料",
+    "森罗厨房",
+    "糍粑",
+    "料理机"
+  ],
+  "item_bindings": [
+    "cvera:bottle/sauce/kaleidoscope_cookery/sticky_rice_cake"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:food_processor#overview;料理机>中用 1 份糍粑打酱，产出 250 mB，正好装一瓶。"
+        },
+        {
+          "type": "paragraph",
+          "text": "未安装升级时，每批加工 100 刻，耗电 600 EU。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "相关加工",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同一种原料还可制成§<link;cvera:can_kaleidoscope_cookery_sticky_rice_cake#overview;糍粑罐头（森罗厨房）>、§<link;cvera:bottle_juice_kaleidoscope_cookery_sticky_rice_cake#overview;瓶装糍粑米汁（森罗厨房）>。"
+        }
+      ]
+    }
+  ]
+}

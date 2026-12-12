@@ -1,10 +1,13 @@
 {
   "id": "electric_board",
-  "category": "production",
-  "order": 14,
+  "category": "machines",
+  "order": 105,
   "title": "全自动切割板",
-  "summary": "读取切割配方并校验工具。保留副产、概率、附魔与工具耐久。",
+  "summary": "按农夫乐事切割配方处理食材，保留工具要求、概率副产物与附魔。",
   "icon": "cvera:electric_board",
+  "tags": [
+    "机器与厨具"
+  ],
   "item_bindings": [
     "cvera:electric_board"
   ],
@@ -15,12 +18,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "读取切割配方并校验工具。保留副产、概率、附魔与工具耐久。 电力和升级由下方的底座提供。耐压 32 EU/包。基础功耗 4 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;cvera:kitchen_base#overview;厨房机器供电底座>"
+          "text": "装在§<link;cvera:kitchen_base#overview;厨房机器供电底座>上方，放入一份材料和相应工具。完成切割时才扣耐久。刀切§<link;cvera:flax#overview;亚麻茎>可得两份§<link;cvera:flax_fiber#overview;亚麻纤维>，处理稻穗时要为稻草留出位置。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "底座电压等级1，最大电压32 EU/p。基础功耗 4 EU/t。"
         },
+        {
+          "type": "paragraph",
+          "text": "在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>安装电池及升级，厨具本身不接电缆。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:electric_board",
-          "title": "合成"
+          "title": "全自动切割板"
         }
       ]
     }

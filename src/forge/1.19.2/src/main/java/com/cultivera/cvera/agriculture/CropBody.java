@@ -43,4 +43,11 @@ abstract class CropBody extends CropBlock {
             BlockHitResult hit) {
         return ((FieldCrop) this).pick(level, pos, state);
     }
+
+    @Override
+    public void onRemove(
+            BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+        if (!next.is(this)) ((FieldCrop) this).removed(state, level, pos);
+        super.onRemove(state, level, pos, next, moving);
+    }
 }

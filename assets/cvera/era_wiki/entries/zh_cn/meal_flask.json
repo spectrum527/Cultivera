@@ -1,26 +1,43 @@
 {
   "id": "meal_flask",
-  "category": "production",
-  "order": 2,
+  "category": "materials",
+  "order": 204,
   "title": "餐瓶",
-  "summary": "容量 8,000 mB，只装一种食品流体。",
+  "summary": "容量 8,000 mB，单次补足饱食度和饱和度，液量不足时不消耗。",
   "icon": "cvera:meal_flask",
+  "tags": [
+    "材料与容器"
+  ],
   "item_bindings": [
     "cvera:meal_flask"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "使用方法",
+      "title": "获取与使用",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;mhera:canner#overview;装罐机>的灌装模式中加入果汁、酱或粥。饱食度低于 20 时长按使用，按两个缺口中较大的用量补满。液量不足不扣。安装 Curios 后可在头饰功能槽自动进食，潜行使用可关闭。"
+          "text": "装配时用空的§<link;mhera:fluid_cell#overview;通用流体单元>。在§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式中注入一种果汁、酱或粥。换口味前先排空，酒液不能装入餐瓶。"
         },
+        {
+          "type": "paragraph",
+          "text": "饱食度低于 20 时长按使用。按两项缺口中需要的较大液量扣除，向上取整到 1 mB。例如饱食度 14、饱和度 5 时，苹果汁需要 1,563 mB。饱食度已满时不会单独补充饱和度。"
+        },
+        {
+          "type": "paragraph",
+          "text": "安装 Curios 后放入功能头饰槽。潜行使用切换自动进食，外观槽不生效。原料的特殊效果仍会触发。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:meal_flask",
-          "title": "合成"
+          "title": "餐瓶"
         }
       ]
     }

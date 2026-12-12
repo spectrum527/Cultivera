@@ -8,7 +8,8 @@ allprojects {
     // Loader tests get their own outputs so normal compilation cannot remove QA classes mid-run.
     if (providers.gradleProperty('cvera.qa').getOrElse('false').toBoolean()
             && layout.buildDirectory.get().asFile == file('build')) {
-        layout.buildDirectory.set(file('build/game-tests'))
+        def baseOnly = providers.gradleProperty('cvera.omit').orNull == 'farmersdelight'
+        layout.buildDirectory.set(file(baseOnly ? 'build/game-tests-base' : 'build/game-tests'))
     }
     group = 'com.cultivera.cvera'
     version = rootProject.property('mod_version')

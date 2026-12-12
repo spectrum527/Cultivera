@@ -1,12 +1,16 @@
 """Build the local evidence viewer from runClient screenshots and the game catalog."""
 
 import base64
-from catalog_data import read, VERSIONS
+from catalog_data import read
+
 import json
 from pathlib import Path
 from urllib.parse import quote
 
 from packaged_lines import verify
+
+# The full kitchen gallery is captured with the optional cooking integration.
+VERSIONS = ("1.19.2", "1.20.1", "1.21.1")
 
 BASE = Path(__file__).resolve().parents[1]
 EVIDENCE = BASE / "build/evidence"

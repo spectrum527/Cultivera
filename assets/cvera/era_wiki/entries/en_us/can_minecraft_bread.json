@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_bread",
+  "category": "cans",
+  "order": 402,
+  "title": "Canned Bread",
+  "summary": "Restores 5 hunger and 6 saturation.",
+  "icon": "cvera:can/minecraft/bread",
+  "tags": [
+    "Canned food",
+    "Bread"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/bread"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Bread and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_bread#overview;Bread Juice>, §<link;cvera:bottle_sauce_minecraft_bread#overview;Bread Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

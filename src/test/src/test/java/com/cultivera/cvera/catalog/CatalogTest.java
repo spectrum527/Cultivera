@@ -61,6 +61,94 @@ class CatalogTest {
     }
 
     @Test
+    void optionalPluginsLeaveTheBaseRegistryAndChannelUnchanged() {
+        Map<String, String> versions =
+                Map.of(
+                        "1.19.2",
+                        "1.19.2-5.1.6.4",
+                        "1.20.1",
+                        "1.20.1-5.14.1",
+                        "1.21.1",
+                        "9.6.0+1.21.1",
+                        "26.1.2",
+                        "15.0.0+26.1.2",
+                        "26.2",
+                        "16.0.0+26.2");
+        versions.forEach(
+                (mc, curios) -> {
+                    var plain = compiler(mc, Map.of());
+                    var installed =
+                            compiler(
+                                    mc,
+                                    Map.of(
+                                            "curios",
+                                            curios,
+                                            "jade",
+                                            "1",
+                                            "wthit",
+                                            "1",
+                                            "theoneprobe",
+                                            "1",
+                                            "jei",
+                                            "1",
+                                            "emi",
+                                            "1",
+                                            "wikiera",
+                                            "3.2.5"));
+                    for (String name : installed.modules.versions().keySet()) {
+                        assertFalse(plain.modules.enabled(name));
+                        assertTrue(installed.modules.enabled(name), mc + " " + name);
+                    }
+                    assertFalse(new Modules(mc, Map.of("curios", "99.0")).enabled("curios"));
+                    assertEquals(plain.plan.products(), installed.plan.products());
+                    assertEquals(
+                            CatalogFrame.channel(plain.modules.contentBranches(), plain.plan),
+                            CatalogFrame.channel(
+                                    installed.modules.contentBranches(), installed.plan));
+                });
+    }
+
+    @Test
+    void independentCatalogDoesNotResolveAbsentFarmersDelight() {
+        for (String mc : List.of("1.19.2", "1.20.1", "1.21.1", "26.1.2", "26.2")) {
+            var base = compiler(mc, Map.of());
+            var registry = new Registry();
+            var live = base.reload(Map.of(), registry, 1);
+            assertFalse(base.modules.enabled("farmersdelight"));
+            assertTrue(registry.queried.stream().noneMatch(id -> id.contains("farmersdelight")));
+            assertEquals(mc.equals("1.19.2") ? 33 : 35, live.samples().size());
+            assertEquals(49, live.liquids().size());
+            assertEquals(27, live.cans().size());
+            assertEquals(21, live.wines().size());
+            assertFalse(live.brews().containsKey("cvera:wine/rice_wine"));
+            for (var grain : List.of("corn", "sorghum"))
+                assertEquals("cvera:none", live.liquid("porridge", "cvera:" + grain).effect());
+            assertNotNull(live.liquid("juice", "cvera:grape"));
+            assertEquals(base.plan.products(), live.products());
+            if (!mc.startsWith("26.")) {
+                var with = compiler(mc, Map.of("farmersdelight", "1.3.4"));
+                assertNotEquals(
+                        CatalogFrame.channel(base.modules.contentBranches(), base.plan),
+                        CatalogFrame.channel(with.modules.contentBranches(), with.plan));
+            }
+        }
+    }
+
+    @Test
+    void cookeryWithoutFarmersDelightKeepsItsOtherFoods() {
+        for (var mc : List.of("1.20.1", "1.21.1")) {
+            var registry = new Registry();
+            var cookery = compiler(mc, Map.of(COOKERY, "1.7.0", TAVERN, "1.2.0"));
+            var view = cookery.reload(Map.of(), registry, 1);
+            assertTrue(registry.queried.stream().noneMatch(id -> id.contains("farmersdelight")));
+            assertTrue(view.brews().containsKey("cvera:wine/ice_wine"));
+            assertFalse(view.brews().containsKey("cvera:wine/tea_rice_wine"));
+            assertFalse(view.liquids().containsKey("cvera:porridge/rice"));
+            assertEquals(52, view.cans().size());
+        }
+    }
+
+    @Test
     void allInstallationProfilesAndInputIsolation() throws IOException {
         var rows = Files.readAllLines(Path.of("src/test/fixtures/installations.csv"));
         assertEquals(37, rows.size());
@@ -68,6 +156,7 @@ class CatalogTest {
             var v = row.split(",");
             String mc = v[0];
             var mods = new TreeMap<String, String>();
+            mods.put("farmersdelight", "1.3.4");
             String suffix = mc.equals("1.20.1") ? "-forge+mc1.20.1" : "-neoforge+mc1.21.1";
             if (v[1].equals("1")) mods.put(COOKERY, "1.7.0" + suffix);
             if (v[2].equals("1")) mods.put(TAVERN, "1.2.0" + suffix);
@@ -82,7 +171,7 @@ class CatalogTest {
                                         "1.21.1",
                                         "9.6.0+1.21.1")
                                 .get(mc));
-            if (v[4].equals("1")) mods.put("ecera", "3.1.0");
+            if (v[4].equals("1")) mods.put("ecera", "3.2.5");
             var runtime = compiler(mc, mods);
             var registry = new Registry();
             var live = runtime.reload(Map.of("uninstalled", example("pear")), registry, 1);
@@ -145,12 +234,26 @@ class CatalogTest {
     @Test
     void brokenVersionsAndOneMissingEffectDoNotDropOtherBranches() {
         var reg = new Registry();
-        var unknown = compiler("1.20.1", Map.of(COOKERY, "1.7.1", TAVERN, "1.2.0", "curios", "99"));
+        var unknown =
+                compiler(
+                        "1.20.1",
+                        Map.of(
+                                "farmersdelight",
+                                "1.3.4",
+                                COOKERY,
+                                "1.7.1",
+                                TAVERN,
+                                "1.2.0",
+                                "curios",
+                                "99"));
         var view = unknown.reload(Map.of(), reg, 1);
         assertFalse(unknown.modules.enabled("curios"));
         assertEquals(49, view.cans().size());
         assertFalse(reg.queried.contains(COOKERY + ":rice"));
-        var supported = compiler("1.20.1", Map.of(COOKERY, "1.7.0", TAVERN, "1.2.0"));
+        var supported =
+                compiler(
+                        "1.20.1",
+                        Map.of("farmersdelight", "1.3.4", COOKERY, "1.7.0", TAVERN, "1.2.0"));
         reg.missing.add(COOKERY + ":sulfur");
         var filtered = supported.reload(Map.of(), reg, 2);
         assertEquals(70, filtered.cans().size());
@@ -165,7 +268,15 @@ class CatalogTest {
         reg.missing.clear();
         assertEquals(129, supported.reload(Map.of(), reg, 3).liquids().size());
         assertFalse(
-                compiler("1.19.2", Map.of(COOKERY, "1.7.0", TAVERN, "1.2.0"))
+                compiler(
+                                "1.19.2",
+                                Map.of(
+                                        "farmersdelight",
+                                        "1.3.4",
+                                        COOKERY,
+                                        "1.7.0",
+                                        TAVERN,
+                                        "1.2.0"))
                         .modules
                         .enabled(COOKERY));
     }
@@ -305,7 +416,7 @@ class CatalogTest {
 
     @Test
     void joinDeltaRollbackAndWorldSwitchWorkAcrossEveryTarget() {
-        for (String mc : List.of("1.19.2", "1.20.1", "1.21.1")) {
+        for (String mc : List.of("1.19.2", "1.20.1", "1.21.1", "26.1.2", "26.2")) {
             var registry = new Registry();
             var runtime = compiler(mc, Map.of());
             var session = UUID.randomUUID();

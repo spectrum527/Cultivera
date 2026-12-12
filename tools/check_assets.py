@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+from wiki_book import validate_assets
+
 assets = Path("assets")
 ledger = (assets / "SOURCES.md").read_text(encoding="utf-8").splitlines()
 entries = [line.split(" | ")[0][2:] for line in ledger if " | new | " in line]
@@ -18,3 +20,6 @@ if sorted(entries) != sorted(actual):
         f"Missing or stale assets (including duplicates): {set(entries) ^ set(actual)}"
     )
 print(f"Validated {len(actual)} Cultivera asset sources.")
+
+# Fail the normal build if a new item lacks its own page or generated articles have gone stale.
+validate_assets()

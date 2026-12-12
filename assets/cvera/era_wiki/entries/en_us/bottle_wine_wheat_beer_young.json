@@ -1,0 +1,51 @@
+{
+  "id": "bottle_wine_wheat_beer_young",
+  "category": "wine",
+  "order": 801,
+  "title": "Standard Wheat Beer",
+  "summary": "Grants +10% attack speed for 30 seconds.",
+  "icon": "cvera:bottle/wine/wheat_beer/young",
+  "tags": [
+    "Wines and spirits",
+    "Standard",
+    "Wheat",
+    "Hops"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/wheat_beer/young"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "One batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 3 × Wheat, 1 × §<link;cvera:hops#overview;Hops> and 1,000 mB of water per batch. Select Standard and ferment for 1 round. A §<link;cvera:barrel#overview;Barrel> takes 6,000 ticks and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 4,500 ticks."
+        },
+        {
+          "type": "paragraph",
+          "text": "One batch yields 1,000 mB, enough for four bottles."
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and refining",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<link;mhera:fluid_bottler#overview;Fluid Bottler> fills 250 mB per bottle. Drinking returns the bottle. Alcoholic drinks share a 5-second cooldown. A new drink replaces the previous effect."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<link;cvera:rectifier#overview;Rectifier> yields 20 mB of ethanol per 250 mB of this drink. Aging extends its effect without increasing ethanol yield."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other grades include §<link;cvera:bottle_wine_wheat_beer_aged#overview;Premium Wheat Beer>, §<link;cvera:bottle_wine_wheat_beer_reserve#overview;Reserve Wheat Beer>."
+        }
+      ]
+    }
+  ]
+}

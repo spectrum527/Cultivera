@@ -1,0 +1,42 @@
+{
+  "id": "can_farmersdelight_tomato",
+  "category": "cans",
+  "order": 425,
+  "title": "Canned Tomato (Farmer's Delight)",
+  "summary": "Restores 1 hunger and 0.6 saturation.",
+  "icon": "cvera:can/farmersdelight/tomato",
+  "tags": [
+    "Canned food",
+    "Tomato",
+    "Farmer’s Delight"
+  ],
+  "item_bindings": [
+    "cvera:can/farmersdelight/tomato"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Tomato and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_farmersdelight_tomato#overview;Tomato Juice (Farmer's Delight)>, §<link;cvera:bottle_sauce_farmersdelight_tomato#overview;Tomato Purée (Farmer's Delight)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "can_minecraft_chorus_fruit",
+  "category": "cans",
+  "order": 413,
+  "title": "Canned Chorus Fruit",
+  "summary": "Restores 4 hunger and 2.4 saturation.",
+  "icon": "cvera:can/minecraft/chorus_fruit",
+  "tags": [
+    "Canned food",
+    "Chorus Fruit"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/chorus_fruit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Chorus Fruit and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_chorus_fruit#overview;Chorus Fruit Juice>, §<link;cvera:bottle_sauce_minecraft_chorus_fruit#overview;Chorus Fruit Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Attempts a random teleport and shares a one-second cooldown with chorus fruit."
+        },
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "grape_seeds",
+  "category": "production",
+  "order": 2,
+  "title": "Grape Seeds",
+  "summary": "Find wild vines or turn a grape into a seed in the crafting grid.",
+  "icon": "cvera:grape_seeds",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:grape_seeds"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Craft one §<link;cvera:grape#overview;Grape> into a seed. Plant it on farmland with a wooden fence beside it or a rope directly above. An unsupported vine stops at stage 3."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the ripe vine to pick its fruit. Break the root to recover the seed when moving the vine."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:grape_seeds",
+          "title": "Grape Seeds"
+        }
+      ]
+    }
+  ]
+}

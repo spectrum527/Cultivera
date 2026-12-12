@@ -1,5 +1,6 @@
 package com.cultivera.cvera.flask;
 
+import com.cultivera.cvera.SaveTags;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.food.Meals;
 import java.util.Map;
@@ -7,20 +8,18 @@ import java.util.WeakHashMap;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 
 /** A portable one-fluid tank. Manual and equipped use share the same server commit. */
-public final class MealFlask extends FlaskBody {
+public final class MealFlask extends MealFlaskUse {
     private static final Map<Player, Integer> LAST = new WeakHashMap<>();
 
     /** Creates a nonstackable, initially empty flask. */
     public MealFlask() {
-        super(new Properties().stacksTo(1));
+        super(com.cultivera.cvera.GameBindings.item("meal_flask").stacksTo(1));
     }
 
     public int getUseDuration(ItemStack stack) {
@@ -32,20 +31,18 @@ public final class MealFlask extends FlaskBody {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.DRINK;
-    }
-
-    @Override
     public boolean isBarVisible(ItemStack stack) {
-        return read(stack).getInt("amount") > 0;
+        return SaveTags.getInt(read(stack), "amount") > 0;
     }
 
     @Override
     public int getBarWidth(ItemStack stack) {
         return Math.min(
                 13,
-                Math.max(0, Math.round(read(stack).getInt("amount") * 13f / MealDose.CAPACITY)));
+                Math.max(
+                        0,
+                        Math.round(
+                                SaveTags.getInt(read(stack), "amount") * 13f / MealDose.CAPACITY)));
     }
 
     @Override
@@ -61,13 +58,13 @@ public final class MealFlask extends FlaskBody {
         write(stack, tag);
     }
 
-    private static int needed(Player player, ItemStack stack, boolean explain) {
+    static int needed(Player player, ItemStack stack, boolean explain) {
         if (!player.isAlive()
                 || player.isSpectator()
                 || stack.getCount() != 1
                 || !(stack.getItem() instanceof MealFlask)) return 0;
         var tag = read(stack);
-        var p = Catalogs.active().liquids().get(tag.getString("fluid"));
+        var p = Catalogs.active().liquids().get(SaveTags.getString(tag, "fluid"));
         if (p == null || !Meals.canApply(player, p.effect())) return 0;
         var food = player.getFoodData();
         int need =
@@ -77,34 +74,15 @@ public final class MealFlask extends FlaskBody {
                         p.hunger(),
                         p.saturationTenths(),
                         !p.effect().equals("cvera:none"));
-        if (tag.getInt("amount") < need) {
+        if (SaveTags.getInt(tag, "amount") < need) {
             if (explain && player instanceof ServerPlayer)
-                player.displayClientMessage(
-                        Component.translatable("message.cvera.short", need - tag.getInt("amount")),
-                        true);
+                com.cultivera.cvera.GameBindings.overlay(
+                        player,
+                        Component.translatable(
+                                "message.cvera.short", need - SaveTags.getInt(tag, "amount")));
             return 0;
         }
-        return tag.getInt("amount") > MealDose.CAPACITY ? 0 : need;
-    }
-
-    @Override
-    public InteractionResultHolder<ItemStack> use(
-            Level world, Player player, InteractionHand hand) {
-        var stack = player.getItemInHand(hand);
-        if (player.isShiftKeyDown() && Catalogs.modules().enabled("curios")) {
-            if (world instanceof ServerLevel) {
-                var tag = read(stack);
-                tag.putBoolean("disabled", !tag.getBoolean("disabled"));
-                write(stack, tag);
-                player.displayClientMessage(
-                        Component.translatable("message.cvera.auto." + !tag.getBoolean("disabled")),
-                        true);
-            }
-            return InteractionResultHolder.sidedSuccess(stack, world.isClientSide);
-        }
-        if (needed(player, stack, true) <= 0) return InteractionResultHolder.fail(stack);
-        player.startUsingItem(hand);
-        return InteractionResultHolder.consume(stack);
+        return SaveTags.getInt(tag, "amount") > MealDose.CAPACITY ? 0 : need;
     }
 
     @Override
@@ -119,7 +97,7 @@ public final class MealFlask extends FlaskBody {
         return Catalogs.modules().enabled("curios")
                 && !player.isUsingItem()
                 && stack.getItem() instanceof MealFlask
-                && !read(stack).getBoolean("disabled")
+                && !SaveTags.getBoolean(read(stack), "disabled")
                 && consume(player, stack, false);
     }
 
@@ -128,16 +106,16 @@ public final class MealFlask extends FlaskBody {
         int need = needed(player, stack, manual);
         if (need == 0) return false;
         var tag = read(stack);
-        String id = tag.getString("fluid");
+        String id = SaveTags.getString(tag, "fluid");
         var profile = Catalogs.active().liquids().get(id);
         if (profile == null) return false;
         LAST.put(player, player.tickCount);
-        setContents(stack, id, tag.getInt("amount") - need);
+        setContents(stack, id, SaveTags.getInt(tag, "amount") - need);
         var food = player.getFoodData();
         food.setFoodLevel(20);
         food.setSaturation(20);
         Meals.apply(
-                (ServerLevel) player.getCommandSenderWorld(),
+                (ServerLevel) com.cultivera.cvera.GameBindings.world(player),
                 player,
                 profile.effect(),
                 (need + 249) / 250);

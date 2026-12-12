@@ -1,10 +1,13 @@
 {
   "id": "rectifier",
-  "category": "production",
-  "order": 23,
+  "category": "machines",
+  "order": 114,
   "title": "精馏机",
-  "summary": "每 250 mB 成酒按品种产出定量乙醇。品质不影响产量，乙醇可直接发电。",
+  "summary": "每次精馏 250 mB 成酒，乙醇产量取决于酒种。",
   "icon": "cvera:rectifier",
+  "tags": [
+    "机器与厨具"
+  ],
   "item_bindings": [
     "cvera:rectifier"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "每 250 mB 成酒按品种产出定量乙醇。品质不影响产量，乙醇可直接发电。 耐压 128 EU/包。基础功耗 4 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。另支持与液槽方向相符的流体抽入或弹出升级。关联设备 §<link;mhera:semifluid_generator#overview;半流质发电机>"
+          "text": "标准和典藏红葡萄酒每份都产 40 mB 乙醇，高粱烧每份产 100 mB。提高品质只会延长饮用增益。酒醪要先经§<link;cvera:distiller#overview;蒸馏机>处理。"
         },
+        {
+          "type": "paragraph",
+          "text": "累积 1,000 mB 乙醇可装满一个§<link;cvera:ethanol_cell#overview;乙醇单元>，供§<link;mhera:semifluid_generator#overview;半流质发电机>使用。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "电压等级2，最大电压128 EU/p。基础功耗 4 EU/t。"
+        },
+        {
+          "type": "paragraph",
+          "text": "四个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;高压升级>、§<link;mhera:energy_storage_upgrade#overview;储能升级>、§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>、§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>、§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>、§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>、§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:rectifier",
-          "title": "合成"
+          "title": "精馏机"
         }
       ]
     }

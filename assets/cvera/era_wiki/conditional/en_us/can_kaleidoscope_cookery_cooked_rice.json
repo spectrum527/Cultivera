@@ -1,0 +1,42 @@
+{
+  "id": "can_kaleidoscope_cookery_cooked_rice",
+  "category": "cans",
+  "order": 461,
+  "title": "Canned Cooked Rice (Kaleidoscope Cookery)",
+  "summary": "Restores 6 hunger and 12 saturation.",
+  "icon": "cvera:can/kaleidoscope_cookery/cooked_rice",
+  "tags": [
+    "Canned food",
+    "Cooked Rice",
+    "Kaleidoscope Cookery"
+  ],
+  "item_bindings": [
+    "cvera:can/kaleidoscope_cookery/cooked_rice"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cooked Rice and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_kaleidoscope_cookery_cooked_rice#overview;Cooked Rice Juice (Kaleidoscope Cookery)>, §<link;cvera:bottle_sauce_kaleidoscope_cookery_cooked_rice#overview;Cooked Rice Purée (Kaleidoscope Cookery)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can> and the original bowl."
+        }
+      ]
+    }
+  ]
+}

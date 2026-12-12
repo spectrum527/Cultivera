@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_cooked_cod",
+  "category": "cans",
+  "order": 422,
+  "title": "Canned Cooked Cod",
+  "summary": "Restores 5 hunger and 6 saturation.",
+  "icon": "cvera:can/minecraft/cooked_cod",
+  "tags": [
+    "Canned food",
+    "Cooked Cod"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/cooked_cod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cooked Cod and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_minecraft_cooked_cod#overview;Cooked Cod Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "materials",
+  "parent": "",
+  "order": 30,
+  "icon": "cvera:meal_flask",
+  "title": {
+    "zh_cn": "材料与容器",
+    "en_us": "Materials and containers"
+  }
+}

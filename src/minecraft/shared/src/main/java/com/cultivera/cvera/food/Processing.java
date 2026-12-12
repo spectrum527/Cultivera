@@ -1,5 +1,6 @@
 package com.cultivera.cvera.food;
 
+import com.cultivera.cvera.GameBindings;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.catalog.Profiles;
 import com.cultivera.cvera.machine.MachineInput;
@@ -7,7 +8,6 @@ import com.cultivera.cvera.machine.MachinePlan;
 import com.cultivera.cvera.machine.MachineRecipe;
 import com.cultivera.cvera.machine.MachineRecipes;
 import com.machinera.mhera.world.MachineAutomation;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 
@@ -44,9 +44,9 @@ public final class Processing implements MachineRecipe {
     }
 
     private static String flour(ItemStack stack) {
-        if (stack.is(ItemTags.create(ResourceLocation.tryParse("cvera:milling/wheat"))))
+        if (stack.is(ItemTags.create(GameBindings.parse("cvera:milling/wheat"))))
             return "cvera:wheat_flour";
-        if (stack.is(ItemTags.create(ResourceLocation.tryParse("cvera:milling/sorghum"))))
+        if (stack.is(ItemTags.create(GameBindings.parse("cvera:milling/sorghum"))))
             return "cvera:sorghum_flour";
         return "";
     }
@@ -57,7 +57,7 @@ public final class Processing implements MachineRecipe {
         String id = MachineAutomation.id(stack);
         if (!Catalogs.active().processes(machine, id).isEmpty()) return true;
         if (type.equals("can"))
-            return stack.is(ItemTags.create(ResourceLocation.tryParse("cvera:can_casings")));
+            return stack.is(ItemTags.create(GameBindings.parse("cvera:can_casings")));
         return type.equals("sauce") && !flour(stack).isEmpty() || liquid(id) != null;
     }
 
@@ -103,7 +103,7 @@ public final class Processing implements MachineRecipe {
             return plan;
         }
         if (type.equals("can")) {
-            if (!in.item(0).is(ItemTags.create(ResourceLocation.tryParse("cvera:can_casings"))))
+            if (!in.item(0).is(ItemTags.create(GameBindings.parse("cvera:can_casings"))))
                 return null;
             return MachinePlan.of(machine, spec.ticks(), spec.euPerTick())
                     .take(0, 1)

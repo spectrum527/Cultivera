@@ -1,0 +1,51 @@
+{
+  "id": "bowl_rice_porridge",
+  "category": "porridge",
+  "order": 702,
+  "title": "Rice Porridge",
+  "summary": "A 250 mB bowl. Restores 5 hunger and 6 saturation.",
+  "icon": "cvera:bowl/rice_porridge",
+  "tags": [
+    "Porridge",
+    "Farmer’s Delight",
+    "Rice",
+    "Porridge Cooker"
+  ],
+  "item_bindings": [
+    "cvera:bowl/rice_porridge"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 2 × Rice with 500 mB of water in the §<link;cvera:porridge_cooker#overview;Porridge Cooker> for 500 mB of porridge. Use an empty bowl on the outlet to draw 250 mB."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kaleidoscope Cookery rice also works. Both portions must come from the same source."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 200 ticks and uses 1,600 EU."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Eating returns an empty bowl. You can also fill a §<link;cvera:meal_flask#overview;Meal Flask> directly with porridge."
+        },
+        {
+          "type": "paragraph",
+          "text": "With Farmer’s Delight, this also grants Comfort for 30 seconds."
+        }
+      ]
+    }
+  ]
+}

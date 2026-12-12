@@ -7,7 +7,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -40,12 +39,12 @@ final class PanelCaptureStages {
             if (failure != null) throw new IllegalStateException("Server reload failed", failure);
             if (++elapsed > 2400)
                 throw new IllegalStateException(
-                        "Timed out stage=" + stage + " round=" + round + " screen=" + mc.screen);
+                        "Timed out stage=" + stage + " round=" + round + " screen=" + BaseShot.screen(mc));
             if (wait > 0) {
                 wait--;
                 return;
             }
-            if (mc.getOverlay() != null) return;
+            if (BaseShot.overlay(mc)) return;
             if (stage == 0) {
                 if (!PanelCapture.ready(mc)) return;
                 Files.createDirectories(SHOTS);
@@ -59,7 +58,7 @@ final class PanelCaptureStages {
             if (!server.getWorldData().getLevelName().equals(WORLD))
                 throw new IllegalStateException("Wrong world");
             if (stage == 1) {
-                if (mc.screen != null) return;
+                if (BaseShot.screen(mc) != null) return;
                 stage = 2;
                 wait = 60;
                 return;
@@ -87,7 +86,7 @@ final class PanelCaptureStages {
                 LogUtils.getLogger()
                         .info("CVERA VIEWER {} round {} matched {} recipes", viewer, round, live);
                 if ("1".equals(System.getenv("CVERA_WIKI"))) ViewerWikiTest.verify(round);
-                mc.setScreen(new InventoryScreen(mc.player));
+                BaseShot.show(mc, new InventoryScreen(mc.player));
                 stage = 3;
                 wait = 3;
                 return;
@@ -99,23 +98,21 @@ final class PanelCaptureStages {
                 return;
             }
             if (stage == 4) {
-                if (mc.screen == null
-                        || !mc.screen
+                if (BaseShot.screen(mc) == null
+                        || !BaseShot.screen(mc)
                                 .getClass()
                                 .getName()
                                 .startsWith(viewer.equals("jei") ? "mezz.jei." : "dev.emi."))
-                    throw new IllegalStateException("Missing recipe screen " + mc.screen);
+                    throw new IllegalStateException("Missing recipe screen " + BaseShot.screen(mc));
                 String label = viewer + "-" + round + ".png";
-                try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
-                    image.writeToFile(SHOTS.resolve(label));
-                }
+                BaseShot.save(mc, "viewer/" + label);
                 LogUtils.getLogger()
                         .info(
                                 "CVERA VIEWER {} screenshot {} {}",
                                 viewer,
                                 label,
-                                mc.screen.getClass());
-                mc.setScreen(null);
+                                BaseShot.screen(mc).getClass());
+                BaseShot.show(mc, null);
                 if (++round > 2) {
                     LogUtils.getLogger()
                             .info(
@@ -125,8 +122,7 @@ final class PanelCaptureStages {
                                     initial - 2,
                                     initial);
                     if (!"1".equals(System.getenv("CVERA_TRANSFER"))) {
-                        stage = -1;
-                        mc.stop();
+                        stage = 11;
                         return;
                     }
                     stage = 6;
@@ -167,9 +163,7 @@ final class PanelCaptureStages {
                                 Files.createDirectories(dir);
                                 Files.writeString(
                                         pack.resolve("pack.mcmeta"),
-                                        "{\"pack\":{\"pack_format\":"
-                                                + System.getenv("CVERA_FORMAT")
-                                                + ",\"description\":\"Cvera viewer test\"}}");
+                                        System.getenv("CVERA_PACK"));
                                 Files.writeString(
                                         dir.resolve("grape.json"),
                                         round == 1
@@ -193,6 +187,11 @@ final class PanelCaptureStages {
                         });
                 return;
             }
+            if (stage == 11 && Files.isRegularFile(SHOTS.resolve(viewer + "-2.png"))) {
+                stage = -1;
+                mc.stop();
+                return;
+            }
             if (stage == 5 && reloaded) {
                 stage = 2;
                 wait = 50;
@@ -210,24 +209,22 @@ final class PanelCaptureStages {
                 return;
             }
             if (stage == 7) {
-                try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
-                    image.writeToFile(SHOTS.resolve(viewer + "-transfer-before.png"));
-                }
+                BaseShot.save(mc, "viewer/" + viewer + "-transfer-before.png");
                 LogUtils.getLogger()
                         .info(
                                 "CVERA VIEWER transfer before {} {}x{} {}",
                                 viewer,
-                                mc.screen.width,
-                                mc.screen.height,
-                                mc.screen);
+                                BaseShot.screen(mc).width,
+                                BaseShot.screen(mc).height,
+                                BaseShot.screen(mc));
                 stage = 8;
                 return;
             }
             if (stage == 8) {
                 // Centers of the one-recipe transfer buttons at GUI scale 2 in the test client.
                 // Offsets are relative to the screen center. The Python runner can override them.
-                int x = mc.screen.width / 2 + Integer.parseInt(System.getenv("CVERA_CLICK_X"));
-                int y = mc.screen.height / 2 + Integer.parseInt(System.getenv("CVERA_CLICK_Y"));
+                int x = BaseShot.screen(mc).width / 2 + Integer.parseInt(System.getenv("CVERA_CLICK_X"));
+                int y = BaseShot.screen(mc).height / 2 + Integer.parseInt(System.getenv("CVERA_CLICK_Y"));
                 boolean hit = ViewerClick.press(mc, x, y);
                 LogUtils.getLogger()
                         .info("CVERA VIEWER transfer click {} {} {} handled {}", viewer, x, y, hit);
@@ -236,9 +233,7 @@ final class PanelCaptureStages {
                 return;
             }
             if (stage == 9) {
-                try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
-                    image.writeToFile(SHOTS.resolve(viewer + "-transfer-after.png"));
-                }
+                BaseShot.save(mc, "viewer/" + viewer + "-transfer-after.png");
                 if (!(mc.player.containerMenu instanceof MachineMenu menu)
                         || menu.getSlot(0).getItem().getCount() != 1)
                     throw new IllegalStateException("Transfer did not reach the client slot");

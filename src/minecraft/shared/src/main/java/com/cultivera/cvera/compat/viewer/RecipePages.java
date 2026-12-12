@@ -9,6 +9,7 @@ import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -79,8 +80,12 @@ public final class RecipePages {
         /** Secondary line for quantities, mode and retained materials. */
         public String details() {
             if (key.startsWith("mill/"))
-                return net.minecraft.network.chat.Component.translatable("viewer.cvera.milling")
-                        .getString();
+                return Component.translatable("viewer.cvera.milling").getString();
+            if (key.startsWith("brew/"))
+                return Component.translatable(note).getString()
+                        + "   ·   "
+                        + fills.get(0).amountMb()
+                        + " mB";
             if (!note.isEmpty()) return ticks == 0 ? "" : note;
             String in =
                     drains.stream()
@@ -218,6 +223,7 @@ public final class RecipePages {
                                                 ""));
                             });
         }
+        if (!Catalogs.modules().enabled("farmersdelight")) return;
         var enrich = List.of(one(DIRT, 1, 0), tag("cvera:soil_nutrients", 1));
         add(
                 pages,
@@ -321,7 +327,7 @@ public final class RecipePages {
                                     List.of(new Fluid(product, brew.outputMb())),
                                     spec(path).ticks() * (grade + 1),
                                     0,
-                                    "I".repeat(grade + 1) + "   ·   " + brew.outputMb() + " mB"));
+                                    "grade.cvera." + (grade + 1)));
                 }
             }
         }

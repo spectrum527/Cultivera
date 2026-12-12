@@ -1,0 +1,11 @@
+// Only the isolated client driver may open the wiki or take captures.
+gradle.projectsEvaluated {
+    def oldDriver = rootProject.file('src/qa/shared/src/main/java/com/cultivera/cvera/machine/PanelCaptureStages.java').canonicalFile
+    def baseDriver = rootProject.file('src/qa/standalone/shared/com/cultivera/cvera/machine/PanelCaptureStages.java').canonicalFile
+    rootProject.subprojects.findAll { it.name in ['1.19.2', '1.20.1', '1.21.1','26.1.2','26.2'] }.each { target ->
+        target.sourceSets.main.java.exclude { it.file.name == oldDriver.name && it.file.canonicalFile in [oldDriver,baseDriver] }
+        if (!target.name.startsWith("26.") && target.providers.gradleProperty("cvera.omit").orNull != "farmersdelight")
+            target.sourceSets.main.java.srcDir rootProject.file('src/qa/standalone/legacy')
+        target.sourceSets.main.java.srcDir rootProject.file('tools/wiki-fixtures')
+    }
+}

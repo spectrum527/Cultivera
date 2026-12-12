@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_cooked_salmon",
+  "category": "cans",
+  "order": 423,
+  "title": "Canned Cooked Salmon",
+  "summary": "Restores 6 hunger and 9.6 saturation.",
+  "icon": "cvera:can/minecraft/cooked_salmon",
+  "tags": [
+    "Canned food",
+    "Cooked Salmon"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/cooked_salmon"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Cooked Salmon and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_minecraft_cooked_salmon#overview;Cooked Salmon Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

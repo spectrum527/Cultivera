@@ -1,10 +1,13 @@
 {
   "id": "kitchen_base",
-  "category": "production",
-  "order": 12,
+  "category": "machines",
+  "order": 103,
   "title": "厨房机器供电底座",
-  "summary": "只驱动正上方一台厨具。电池和四个升级槽在底座，菜单随上方厨具切换。",
+  "summary": "为正上方的一台厨具供电，并集中管理电池、升级和自动进出料。",
   "icon": "cvera:kitchen_base",
+  "tags": [
+    "机器与厨具"
+  ],
   "item_bindings": [
     "cvera:kitchen_base"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "只驱动正上方一台厨具。电池和四个升级槽在底座，菜单随上方厨具切换。 耐压 32 EU/包。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;cvera:electric_pot#overview;全自动电厨锅>"
+          "text": "在底座上放一台§<link;cvera:electric_pot#overview;全自动电厨锅>、§<link;cvera:electric_board#overview;全自动切割板>或§<link;cvera:electric_skillet#overview;全自动电煎锅>。底座接入电网，厨具决定用电量和配方。移走底座后，厨具暂停工作。"
         },
+        {
+          "type": "paragraph",
+          "text": "将电池和升级装进底座。在下方接入物流，通过底座访问上方厨具的物品槽。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "电压等级1，最大电压32 EU/p。用电量取决于上方厨具。"
+        },
+        {
+          "type": "paragraph",
+          "text": "四个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;高压升级>、§<link;mhera:energy_storage_upgrade#overview;储能升级>、§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>、§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>、§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:kitchen_base",
-          "title": "合成"
+          "title": "厨房机器供电底座"
         }
       ]
     }

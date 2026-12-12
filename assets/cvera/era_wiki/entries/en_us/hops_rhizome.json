@@ -1,0 +1,30 @@
+{
+  "id": "hops_rhizome",
+  "category": "production",
+  "order": 4,
+  "title": "Hops Rhizome",
+  "summary": "Collect wild hops near rivers and swamps to obtain a rhizome.",
+  "icon": "cvera:hops_rhizome",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:hops_rhizome"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Apprentice farmers also sell rhizomes. Plant one on farmland beside a wooden fence or beneath a rope. From stage 3 even bone meal requires that support."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pick the mature vine for repeated harvests of §<link;cvera:hops#overview;Hops>. Break the root to recover the rhizome."
+        }
+      ]
+    }
+  ]
+}

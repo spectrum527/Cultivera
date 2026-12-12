@@ -9,9 +9,9 @@ import zlib
 from pathlib import Path
 
 LIMIT = 32 * 1024 * 1024
-SOURCE = re.compile(r"^(kaleidoscope_cookery|kaleidoscope_tavern):[a-z0-9_./-]+$")
+SOURCE = re.compile(r"^(farmersdelight|kaleidoscope_cookery|kaleidoscope_tavern):[a-z0-9_./-]+$")
 SAVED = re.compile(
-    r"^cvera:(?:(?:can|juice|sauce|bottle/(?:juice|sauce))/(kaleidoscope_cookery|kaleidoscope_tavern)/[a-z0-9_./-]+|(?:bottle/)?wine/(tea_rice_wine|ice_wine)(?:/[a-z_]+)?)$"
+    r"^cvera:(?:(?:can|juice|sauce|bottle/(?:juice|sauce))/(farmersdelight|kaleidoscope_cookery|kaleidoscope_tavern)/[a-z0-9_./-]+|(?:bottle/)?wine/(tea_rice_wine|ice_wine)(?:/[a-z_]+)?)$"
 )
 SCALARS = {1: ">b", 2: ">h", 3: ">i", 4: ">q", 5: ">f", 6: ">d"}
 
@@ -25,6 +25,10 @@ def origin(value):
         return match[1] or (
             "kaleidoscope_cookery" if match[2] == "tea_rice_wine" else "kaleidoscope_tavern"
         )
+    if value in ("cvera:porridge/rice", "cvera:bowl/rice_porridge") or value.startswith(
+        ("cvera:wine/rice_wine/", "cvera:bottle/wine/rice_wine/")
+    ):
+        return "farmersdelight"
     if value == "ecera:culture_medium":
         return "ecera"
     return None
@@ -188,7 +192,10 @@ def export(world, output):
                         word in raw
                         for word in (
                             b"kaleidoscope_",
-                            b"tea_rice_wine",
+                            b"farmersdelight",
+                            b"rice_wine",
+                            b"rice_porridge",
+                            b"porridge/rice",
                             b"ice_wine",
                             b"ecera:culture_medium",
                         )

@@ -1,0 +1,52 @@
+{
+  "id": "bottle_sauce_minecraft_cooked_chicken",
+  "category": "sauce",
+  "order": 620,
+  "title": "Cooked Chicken Purée",
+  "summary": "A 250 mB bottle. Restores 6 hunger and 7.2 saturation.",
+  "icon": "cvera:bottle/sauce/minecraft/cooked_chicken",
+  "tags": [
+    "Purées",
+    "Cooked Chicken",
+    "Food Processor"
+  ],
+  "item_bindings": [
+    "cvera:bottle/sauce/minecraft/cooked_chicken"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Purée 1 × Cooked Chicken in the §<link;cvera:food_processor#overview;Food Processor> to make 250 mB, enough for one bottle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 100 ticks and uses 600 EU."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "Related recipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:can_minecraft_cooked_chicken#overview;Canned Cooked Chicken>."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "grape",
+  "category": "production",
+  "order": 3,
+  "title": "Grape",
+  "summary": "A ripe vine yields two or three grapes per picking.",
+  "icon": "cvera:grape",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:grape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grow a vine from §<link;cvera:grape_seeds#overview;Grape Seeds>. Picking it returns it to stage 4. Eating one grape restores 2 hunger and 1.2 saturation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use two grapes for §<link;cvera:bottle_juice_cvera_grape#overview;Grape Juice> or §<link;cvera:bottle_sauce_cvera_grape#overview;Grape Purée>. The purée goes into §<link;cvera:grape_roll_dough#overview;Grape Roll Dough>. Four grapes and 1,000 mB of water make a batch of §<link;cvera:bottle_wine_red_wine_young#overview;Standard Red Wine>."
+        }
+      ]
+    }
+  ]
+}

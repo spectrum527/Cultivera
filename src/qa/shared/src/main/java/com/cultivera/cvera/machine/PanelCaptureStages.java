@@ -1,6 +1,7 @@
 package com.cultivera.cvera.machine;
 
 import com.cultivera.cvera.catalog.Catalogs;
+import com.machinera.mhera.gui.AuthoredScreen;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.mojang.logging.LogUtils;
 import java.io.IOException;
@@ -18,6 +19,35 @@ final class PanelCaptureStages {
     private static final String WORLD = "Cultivera QA " + UUID.randomUUID();
     private static final Path SHOTS = Path.of("screenshots", "cvera");
     private static final List<String> PANELS = List.copyOf(MachineLayout.all().keySet());
+    private static final List<String> FOODS =
+            List.of(
+                    "grape",
+                    "corn",
+                    "roasted_corn",
+                    "sorghum",
+                    "sorghum_flatbread",
+                    "corn_beef_patty",
+                    "grape_roll",
+                    "tomato_noodles",
+                    "hops",
+                    "wheat_flour",
+                    "sorghum_flour",
+                    "sorghum_dough",
+                    "tomato_noodle_mix",
+                    "corn_beef_patty_mix",
+                    "grape_roll_dough",
+                    "bowl/rice_porridge",
+                    "bowl/corn_porridge",
+                    "bowl/sorghum_porridge",
+                    "can/minecraft/apple",
+                    "can/minecraft/cooked_salmon",
+                    "can/cvera/corn",
+                    "bottle/juice/cvera/grape",
+                    "bottle/juice/minecraft/carrot",
+                    "bottle/juice/farmersdelight/cabbage",
+                    "bottle/sauce/farmersdelight/tomato",
+                    "bottle/sauce/minecraft/cooked_cod",
+                    "bottle/sauce/minecraft/sweet_berries");
     private static int stage, step, wait, elapsed;
     private static volatile Throwable failure;
 
@@ -107,6 +137,10 @@ final class PanelCaptureStages {
                         mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER, 0, 0);
                         stage = 7;
                         wait = 6;
+                    } else if (menu.layout().path().equals("barrel")) {
+                        click(mc, 101, 64);
+                        stage = 10;
+                        wait = 6;
                     } else if (menu.layout().path().equals("electric_pot")) {
                         if (!menu.getSlot(8).hasItem())
                             throw new IllegalStateException("No tomato sauce ready");
@@ -130,6 +164,23 @@ final class PanelCaptureStages {
                             || menu.value(MachineMenu.Field.REDSTONE) != 1)
                         throw new IllegalStateException("Machine control sync");
                     LogUtils.getLogger().info("CVERA CAPTURE client control acknowledged");
+                    for (int i = 0; i < FOODS.size(); i++) {
+                        var stack = menu.getSlot(menu.layout().size() + i).getItem();
+                        if (!stack.is(com.cultivera.cvera.Content.item(FOODS.get(i))))
+                            throw new IllegalStateException(
+                                    "Missing inventory sample " + FOODS.get(i));
+                    }
+                    click(mc, 160, 10);
+                    click(mc, 130, 90);
+                    stage = 9;
+                    wait = 6;
+                }
+                case 9 -> {
+                    if (!(mc.player.containerMenu instanceof MachineMenu menu)
+                            || (menu.value(MachineMenu.Field.EU) & 15) != 1)
+                        throw new IllegalStateException("Top power port was not enabled");
+                    LogUtils.getLogger()
+                            .info("CVERA CAPTURE inventory and port control acknowledged");
                     mc.player.closeContainer();
                     step++;
                     wait = 5;
@@ -150,6 +201,24 @@ final class PanelCaptureStages {
                     wait = 5;
                     stage = 4;
                 }
+                case 10 -> {
+                    if (!(mc.player.containerMenu instanceof MachineMenu menu)
+                            || menu.value(MachineMenu.Field.OPENED) != 0)
+                        throw new IllegalStateException("Valve opened before confirmation");
+                    click(mc, 101, 64);
+                    stage = 11;
+                    wait = 6;
+                }
+                case 11 -> {
+                    if (!(mc.player.containerMenu instanceof MachineMenu menu)
+                            || menu.value(MachineMenu.Field.OPENED) != 1)
+                        throw new IllegalStateException("Valve confirmation did not reach server");
+                    LogUtils.getLogger().info("CVERA CAPTURE valve confirmation acknowledged");
+                    mc.player.closeContainer();
+                    step++;
+                    wait = 5;
+                    stage = 4;
+                }
                 default -> throw new IllegalStateException("Unknown capture step");
             }
         } catch (Throwable error) {
@@ -157,6 +226,14 @@ final class PanelCaptureStages {
             stage = -1;
             mc.stop();
         }
+    }
+
+    private static void click(Minecraft mc, int x, int y) {
+        var panel = (AuthoredScreen<?>) mc.screen;
+        double px = panel.getGuiLeft() + x * panel.panelScale();
+        double py = panel.getGuiTop() + y * panel.panelScale();
+        panel.mouseClicked(px, py, 0);
+        panel.mouseReleased(px, py, 0);
     }
 
     private static void capture(Minecraft mc, String label) throws IOException {
@@ -168,6 +245,15 @@ final class PanelCaptureStages {
 
     private static void open(ServerPlayer player, String path) {
         var level = player.getServer().overworld();
+        // Display the food sprites on the same native wells as machine inputs in one capture.
+        if (path.equals("organic_chamber") || path.equals("soil_enricher"))
+            for (int i = 0; i < FOODS.size(); i++)
+                player.getInventory()
+                        .setItem(
+                                i + 9,
+                                path.equals("organic_chamber")
+                                        ? WorkshopPlatform.itemStack("cvera:" + FOODS.get(i), 1)
+                                        : net.minecraft.world.item.ItemStack.EMPTY);
         BlockPos pos = player.blockPosition().east(2);
         for (var previous : List.of(pos.above(), pos))
             if (level.getBlockEntity(previous) instanceof MachineNode old)

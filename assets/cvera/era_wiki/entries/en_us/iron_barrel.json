@@ -1,10 +1,13 @@
 {
   "id": "iron_barrel",
-  "category": "production",
-  "order": 21,
+  "category": "machines",
+  "order": 112,
   "title": "Iron Barrel",
-  "summary": "Seals up to four identical batches at once. Each round takes 4,500 ticks. Empty the last batch before refilling.",
+  "summary": "Ferment one to four identical batches together in 4,500 ticks per round.",
   "icon": "cvera:iron_barrel",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:iron_barrel"
   ],
@@ -15,12 +18,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Seals up to four identical batches at once. Each round takes 4,500 ticks. Empty the last batch before refilling. No power or upgrades. Related equipment §<link;cvera:barrel#overview;Barrel>"
+          "text": "Select the batch count before loading. Four batches of red wine require 16 × §<link;cvera:grape#overview;Grape> and 4,000 mB of water. The batches ferment together, so only the chosen grade changes the time."
         },
+        {
+          "type": "paragraph",
+          "text": "As with a §<link;cvera:barrel#overview;Barrel>, drawing liquid locks the grade. Empty the previous batch before changing ingredients."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fermentation needs no EU. Barrels have no battery or upgrade slots."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:iron_barrel",
-          "title": "Crafting"
+          "title": "Iron Barrel"
         }
       ]
     }

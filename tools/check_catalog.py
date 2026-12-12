@@ -38,6 +38,12 @@ def check_screens(machines):
 
         for slot in layout["slots"]:
             counts[slot["role"]] += slot["cols"] * slot["rows"]
+            if slot["role"] == "output" and name in {
+                "can_shaper", "soil_enricher", "electric_skillet"
+            }:
+                require(slot["cols"] == slot["rows"] == 1, name)
+                reserve("output", slot["x"] - 5, slot["y"] - 5, 26, 26)
+                continue
             reserve(
                 slot["role"],
                 slot["x"] - 1,
@@ -45,7 +51,12 @@ def check_screens(machines):
                 18 * slot["cols"],
                 18 * slot["rows"],
             )
+        # The atlas is sampled pixel-for-pixel. Include the tank caps and barrel valve in hit tests.
+        native = {"energy": (11, 53), "progress": (21, 15), "rounds": (61, 58)}
         for gauge in layout["gauges"]:
+            if gauge["role"] not in {"status", "dock"}:
+                expected = native.get(gauge["role"], (19, 58))
+                require((gauge["w"], gauge["h"]) == expected, (name, gauge["role"], "atlas size"))
             reserve(gauge["role"], gauge["x"], gauge["y"], gauge["w"], gauge["h"])
         powered = name not in {"barrel", "iron_barrel"}
         require(counts["inventory"] == 27 and counts["hotbar"] == 9, name)
@@ -137,12 +148,13 @@ def check_food(foods, liquids):
             "minecraft",
             "cvera",
             "mhera",
-            "farmersdelight",
             *recipe["required_mods"],
         }
         for item in recipe["item_inputs"] + recipe["item_outputs"]:
             require(item["item"].split(":")[0] in allowed, path)
         for fluid in recipe["fluid_inputs"]:
+            if "/farmersdelight/" in fluid["fluid"]:
+                require("farmersdelight" in recipe["required_mods"], path)
             require(
                 fluid["fluid"] == "minecraft:water" or fluid["fluid"] in liquids, path
             )

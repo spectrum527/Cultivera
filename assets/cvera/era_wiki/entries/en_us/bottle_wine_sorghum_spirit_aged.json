@@ -1,0 +1,50 @@
+{
+  "id": "bottle_wine_sorghum_spirit_aged",
+  "category": "wine",
+  "order": 817,
+  "title": "Premium Sorghum Spirit",
+  "summary": "Grants +2 attack damage for 45 seconds.",
+  "icon": "cvera:bottle/wine/sorghum_spirit/aged",
+  "tags": [
+    "Wines and spirits",
+    "Premium",
+    "Sorghum"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/sorghum_spirit/aged"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "One batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 4 × §<link;cvera:sorghum#overview;Sorghum> and 1,000 mB of water per batch. Select Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks."
+        },
+        {
+          "type": "paragraph",
+          "text": "Feed all 1,000 mB of mash into the §<link;cvera:distiller#overview;Distiller> to produce 500 mB of spirits of the same grade, enough for two bottles."
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and refining",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<link;mhera:fluid_bottler#overview;Fluid Bottler> fills 250 mB per bottle. Drinking returns the bottle. Alcoholic drinks share a 5-second cooldown. A new drink replaces the previous effect."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<link;cvera:rectifier#overview;Rectifier> yields 100 mB of ethanol per 250 mB of this drink. Aging extends its effect without increasing ethanol yield."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other grades include §<link;cvera:bottle_wine_sorghum_spirit_young#overview;Standard Sorghum Spirit>, §<link;cvera:bottle_wine_sorghum_spirit_reserve#overview;Reserve Sorghum Spirit>."
+        }
+      ]
+    }
+  ]
+}

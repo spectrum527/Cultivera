@@ -1,0 +1,10 @@
+{
+  "id": "porridge",
+  "parent": "",
+  "order": 80,
+  "icon": "cvera:bowl/corn_porridge",
+  "title": {
+    "zh_cn": "粥",
+    "en_us": "Porridge"
+  }
+}

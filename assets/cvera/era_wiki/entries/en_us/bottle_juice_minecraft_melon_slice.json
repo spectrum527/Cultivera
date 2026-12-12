@@ -1,0 +1,52 @@
+{
+  "id": "bottle_juice_minecraft_melon_slice",
+  "category": "juice",
+  "order": 506,
+  "title": "Melon Slice Juice",
+  "summary": "A 250 mB bottle. Restores 4 hunger and 2.4 saturation.",
+  "icon": "cvera:bottle/juice/minecraft/melon_slice",
+  "tags": [
+    "Juices",
+    "Melon Slice",
+    "Juicer"
+  ],
+  "item_bindings": [
+    "cvera:bottle/juice/minecraft/melon_slice"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Press 2 × Melon Slice in the §<link;cvera:juicer#overview;Juicer> to make 250 mB, enough for one bottle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 80 ticks and uses 320 EU."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "Related recipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:can_minecraft_melon_slice#overview;Canned Melon Slice>, §<link;cvera:bottle_sauce_minecraft_melon_slice#overview;Melon Slice Purée>."
+        }
+      ]
+    }
+  ]
+}

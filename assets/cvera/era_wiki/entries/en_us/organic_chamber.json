@@ -1,10 +1,13 @@
 {
   "id": "organic_chamber",
-  "category": "production",
-  "order": 10,
+  "category": "machines",
+  "order": 101,
   "title": "Organic Chamber",
-  "summary": "Keep one dirt block and one plain sample. Every 300 ticks, 250 mB of water yields one copy. A full booster dose adds two copies at triple power.",
+  "summary": "Grow extra crops with water and EU while keeping the sample and dirt.",
   "icon": "cvera:organic_chamber",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:organic_chamber"
   ],
@@ -15,12 +18,36 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Keep one dirt block and one plain sample. Every 300 ticks, 250 mB of water yields one copy. A full booster dose adds two copies at triple power. Voltage limit 512 EU per packet. Base draw 16 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;cvera:juicer#overview;Juicer>"
+          "text": "Place one plain sample and one dirt in their dedicated slots. Each cycle uses 250 mB of water for one copy. Add 100 mB of §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> for three. Ecolera culture medium also works. Empty the booster tank before changing fluids."
         },
+        {
+          "type": "paragraph",
+          "text": "A §<link;cvera:grape#overview;Grape> takes 300 ticks and costs 4,800 EU for one copy or 14,400 EU for three. Automatic mode locks the dose at the start. A later top-up helps the next batch. The wait mode pauses until a full dose is available."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voltage tier 3, max voltage 512 EU/p. Power scales with sample and yield. Grapes draw 16 EU/t or 48 EU/t with a booster."
+        },
+        {
+          "type": "paragraph",
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>, §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>, §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling>."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:organic_chamber",
-          "title": "Crafting"
+          "title": "Organic Chamber"
         }
       ]
     }

@@ -1,26 +1,43 @@
 {
   "id": "meal_flask",
-  "category": "production",
-  "order": 2,
+  "category": "materials",
+  "order": 204,
   "title": "Meal Flask",
-  "summary": "Holds 8,000 mB of one edible liquid.",
+  "summary": "Holds 8,000 mB of one food. It only draws liquid when it can fill both hunger and saturation.",
   "icon": "cvera:meal_flask",
+  "tags": [
+    "Materials and containers"
+  ],
   "item_bindings": [
     "cvera:meal_flask"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "Operation",
+      "title": "Obtaining and using",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Fill with juice, purée or porridge in a §<link;mhera:canner#overview;canner>. Hold to refill both hunger and saturation when hunger is below 20. An insufficient dose stays in the flask. With Curios, equip it in the head slot and sneak-use to toggle automatic feeding."
+          "text": "Craft with an empty §<link;mhera:fluid_cell#overview;Universal Fluid Cell>. In filling mode, use a §<link;mhera:canner#overview;Canning Machine> to add juice, purée or porridge. Empty the flask before switching foods. It cannot hold alcohol."
         },
+        {
+          "type": "paragraph",
+          "text": "Hold use below 20 hunger. The larger of the two deficits determines the dose, rounded up to a whole mB. At 14 hunger and 5 saturation, apple juice costs 1,563 mB. Full hunger prevents a saturation-only dose."
+        },
+        {
+          "type": "paragraph",
+          "text": "With Curios, equip it in a functional head slot. Sneak and use to toggle automatic feeding. Cosmetic slots have no effect. Food effects still apply."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:meal_flask",
-          "title": "Crafting"
+          "title": "Meal Flask"
         }
       ]
     }

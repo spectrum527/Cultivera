@@ -3,32 +3,28 @@
   "category": "production",
   "order": 1,
   "title": "Your first vineyard",
-  "summary": "Find wild grapes in forests or buy seeds from an apprentice farmer.",
+  "summary": "Start with wild plants, then follow grapes from the field to the press or cellar.",
   "icon": "cvera:grape_seeds",
-  "item_bindings": [
-    "cvera:corn",
-    "cvera:corn_kernels",
-    "cvera:flax",
-    "cvera:flax_seeds",
-    "cvera:grape",
-    "cvera:grape_seeds",
-    "cvera:hops",
-    "cvera:hops_rhizome",
-    "cvera:sorghum"
+  "tags": [
+    "Growing and harvesting"
   ],
+  "item_bindings": [],
   "sections": [
     {
       "id": "overview",
-      "title": "Operation",
+      "title": "Growing and harvesting",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Plant on normal or rich farmland. Grapes and hops need a wooden fence beside them or rope above after stage three. Pick ripe vines to keep growing. Corn and sorghum need two blocks of space. Press two grapes in a §<link;cvera:juicer#overview;juicer> or keep a sample in an §<link;cvera:organic_chamber#overview;organic chamber>."
+          "text": "Find wild grapes in a forest or buy §<link;cvera:grape_seeds#overview;Grape Seeds> from an apprentice farmer. Put a wooden fence beside the vine. Pick it when ripe and leave the roots for the next harvest."
         },
         {
-          "type": "recipe",
-          "item": "cvera:grape_seeds",
-          "title": "Crafting"
+          "type": "paragraph",
+          "text": "Save one §<link;cvera:grape#overview;Grape> as a sample in the §<link;cvera:organic_chamber#overview;Organic Chamber>. Press two for a bottle of §<link;cvera:bottle_juice_cvera_grape#overview;Grape Juice>, or ferment four for a batch of §<link;cvera:bottle_wine_red_wine_young#overview;Standard Red Wine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Look for a §<link;cvera:hops_rhizome#overview;Hops Rhizome> near rivers and swamps, §<link;cvera:flax_seeds#overview;Flax Seeds> in meadows and sunflower plains, §<link;cvera:corn_kernels#overview;Corn Kernels> on plains and §<link;cvera:sorghum#overview;Sorghum> in savannas."
         }
       ]
     }

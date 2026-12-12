@@ -1,0 +1,57 @@
+{
+  "id": "bottle_sauce_kaleidoscope_cookery_chorus_fruit_skewer",
+  "category": "sauce",
+  "order": 653,
+  "title": "瓶装紫颂果串酱（森罗厨房）",
+  "summary": "每瓶 250 mB，恢复 8 点饱食度和 4.8 点饱和度。",
+  "icon": "cvera:bottle/sauce/kaleidoscope_cookery/chorus_fruit_skewer",
+  "tags": [
+    "酱料",
+    "森罗厨房",
+    "紫颂果串",
+    "料理机"
+  ],
+  "item_bindings": [
+    "cvera:bottle/sauce/kaleidoscope_cookery/chorus_fruit_skewer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:food_processor#overview;料理机>中用 1 份紫颂果串打酱，产出 250 mB，正好装一瓶。"
+        },
+        {
+          "type": "paragraph",
+          "text": "加工时退回原料的木棍，请留出余物槽。"
+        },
+        {
+          "type": "paragraph",
+          "text": "未安装升级时，每批加工 100 刻，耗电 600 EU。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "相关加工",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "同一种原料还可制成§<link;cvera:can_kaleidoscope_cookery_chorus_fruit_skewer#overview;紫颂果串罐头（森罗厨房）>、§<link;cvera:bottle_juice_kaleidoscope_cookery_chorus_fruit_skewer#overview;瓶装果串紫颂果汁（森罗厨房）>。"
+        }
+      ]
+    }
+  ]
+}

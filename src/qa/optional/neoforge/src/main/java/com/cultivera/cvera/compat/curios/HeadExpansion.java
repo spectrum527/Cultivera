@@ -7,7 +7,7 @@ final class HeadExpansion {
 
     static AttributeModifier modifier() {
         return new AttributeModifier(
-                net.minecraft.resources.ResourceLocation.parse("cvera:qa"),
+                com.cultivera.cvera.GameBindings.parse("cvera:qa"),
                 1,
                 AttributeModifier.Operation.ADD_VALUE);
     }

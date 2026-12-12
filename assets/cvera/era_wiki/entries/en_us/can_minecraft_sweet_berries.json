@@ -1,0 +1,41 @@
+{
+  "id": "can_minecraft_sweet_berries",
+  "category": "cans",
+  "order": 415,
+  "title": "Canned Sweet Berries",
+  "summary": "Restores 2 hunger and 0.4 saturation.",
+  "icon": "cvera:can/minecraft/sweet_berries",
+  "tags": [
+    "Canned food",
+    "Sweet Berries"
+  ],
+  "item_bindings": [
+    "cvera:can/minecraft/sweet_berries"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Sweet Berries and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_sweet_berries#overview;Sweet Berries Juice>, §<link;cvera:bottle_sauce_minecraft_sweet_berries#overview;Sweet Berries Purée>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

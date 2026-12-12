@@ -1,21 +1,28 @@
 {
   "id": "empty_can",
-  "category": "production",
-  "order": 3,
-  "title": "可回收罐头",
-  "summary": "每罐封装一份原料，吃完回收空罐。",
+  "category": "materials",
+  "order": 203,
+  "title": "空罐头",
+  "summary": "每个空罐封装一件食材，吃完还能再次使用。",
   "icon": "cvera:empty_can",
+  "tags": [
+    "材料与容器"
+  ],
   "item_bindings": [
     "cvera:empty_can"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "使用方法",
+      "title": "获取与使用",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:can_shaper#overview;罐头塑形机>压出空罐，搭配一根金胡萝卜送入§<link;mhera:solid_canner#overview;固体装罐机>。饱食度已满也能吃，增加的饱和度可供自然恢复消耗。"
+          "text": "在§<link;cvera:can_shaper#overview;罐头塑形机>中压制锡质或铁质外壳。把空罐和食材放进§<link;mhera:solid_canner#overview;固体装罐机>，或在§<link;mhera:canner#overview;流体/固体装罐机>中选择固体装罐。"
+        },
+        {
+          "type": "paragraph",
+          "text": "例如，一根金胡萝卜得到一份§<link;cvera:can_minecraft_golden_carrot#overview;金胡萝卜罐头>。改用机电纪元的空锡罐时走另一条配方，需要 6 个空锡罐，产出 6 个满锡罐。"
         }
       ]
     }

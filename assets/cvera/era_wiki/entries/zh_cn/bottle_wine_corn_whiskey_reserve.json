@@ -1,0 +1,50 @@
+{
+  "id": "bottle_wine_corn_whiskey_reserve",
+  "category": "wine",
+  "order": 821,
+  "title": "玉米威士忌（典藏）",
+  "summary": "饮用后攻击速度 +15%，持续 60 秒。",
+  "icon": "cvera:bottle/wine/corn_whiskey/reserve",
+  "tags": [
+    "酿造酒与烈酒",
+    "典藏",
+    "玉米"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/corn_whiskey/reserve"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "单批酿造",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "每批用 4 × §<link;cvera:corn#overview;玉米> 和 1,000 mB 水。选择「典藏」，发酵 3 轮。§<link;cvera:barrel#overview;酒桶>共需 18,000 刻，§<link;cvera:iron_barrel#overview;铁皮酒桶>共需 13,500 刻。"
+        },
+        {
+          "type": "paragraph",
+          "text": "将酿出的 1,000 mB 酒醪送入§<link;cvera:distiller#overview;蒸馏机>，产出 500 mB 同品质成酒，够装两瓶。"
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "饮用与精馏",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>每瓶灌装 250 mB，喝完退回玻璃瓶。所有酒品共享 5 秒冷却，后喝的酒会替换上一次的增益。"
+        },
+        {
+          "type": "paragraph",
+          "text": "每 250 mB 成酒在§<link;cvera:rectifier#overview;精馏机>中产出 90 mB 乙醇。升品延长增益时间，不增加乙醇产量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同酒种的其他品质有§<link;cvera:bottle_wine_corn_whiskey_young#overview;玉米威士忌（标准）>、§<link;cvera:bottle_wine_corn_whiskey_aged#overview;玉米威士忌（佳品）>。"
+        }
+      ]
+    }
+  ]
+}

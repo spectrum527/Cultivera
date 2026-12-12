@@ -1,10 +1,13 @@
 {
   "id": "electric_skillet",
-  "category": "production",
-  "order": 15,
+  "category": "machines",
+  "order": 106,
   "title": "Electric Skillet",
-  "summary": "Uses campfire recipes. A 600-tick recipe cooks in 120 ticks. Smoking recipes do not apply.",
+  "summary": "Cook one ingredient at a time using the campfire recipes accepted by Farmer’s Delight skillets.",
   "icon": "cvera:electric_skillet",
+  "tags": [
+    "Machines and appliances"
+  ],
   "item_bindings": [
     "cvera:electric_skillet"
   ],
@@ -15,12 +18,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Uses campfire recipes. A 600-tick recipe cooks in 120 ticks. Smoking recipes do not apply. The base below supplies power and upgrades. Voltage limit 32 EU per packet. Base draw 8 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;cvera:kitchen_base#overview;Kitchen Base>"
+          "text": "Place on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Turning §<link;cvera:corn#overview;Corn> into §<link;cvera:roasted_corn#overview;Roasted Corn> takes 120 ticks here instead of 600 over a campfire. Smoking-only recipes cannot run in this skillet."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power and upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Base voltage tier 1, max voltage 32 EU/p. Base draw is 8 EU/t."
         },
+        {
+          "type": "paragraph",
+          "text": "Install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> below. Connect the cable to that base."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
         {
           "type": "recipe",
           "item": "cvera:electric_skillet",
-          "title": "Crafting"
+          "title": "Electric Skillet"
         }
       ]
     }

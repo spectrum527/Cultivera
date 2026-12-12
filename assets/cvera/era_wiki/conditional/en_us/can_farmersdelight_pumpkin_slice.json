@@ -1,0 +1,42 @@
+{
+  "id": "can_farmersdelight_pumpkin_slice",
+  "category": "cans",
+  "order": 430,
+  "title": "Canned Pumpkin Slice (Farmer's Delight)",
+  "summary": "Restores 3 hunger and 1.8 saturation.",
+  "icon": "cvera:can/farmersdelight/pumpkin_slice",
+  "tags": [
+    "Canned food",
+    "Pumpkin Slice",
+    "Farmer’s Delight"
+  ],
+  "item_bindings": [
+    "cvera:can/farmersdelight/pumpkin_slice"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Canning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 × Pumpkin Slice and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_farmersdelight_pumpkin_slice#overview;Pumpkin Slice Juice (Farmer's Delight)>, §<link;cvera:bottle_sauce_farmersdelight_pumpkin_slice#overview;Pumpkin Slice Purée (Farmer's Delight)>."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Eating",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+        }
+      ]
+    }
+  ]
+}

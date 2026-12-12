@@ -6,20 +6,10 @@ import com.cultivera.cvera.machine.MachineMenu;
 import com.cultivera.cvera.machine.Machines;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.constants.RecipeTypes;
-import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.drawable.IDrawable;
-import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.transfer.IRecipeTransferInfo;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -27,55 +17,38 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import vectorwing.farmersdelight.integration.jei.FDRecipeTypes;
 
 /** Optional JEI entry point. The host owns solid canning and both bottling directions. */
 @JeiPlugin
-public final class CultiveraJei implements IModPlugin {
-    private final Map<String, RecipeType<Page>> types = new LinkedHashMap<>();
+public final class CultiveraJei extends JeiPlatform {
     private final Set<Page> known = new HashSet<>();
     private Set<Page> visible = Set.of();
     private AutoCloseable subscription;
     private IJeiRuntime runtime;
 
-    /** Builds stable category identities before JEI starts indexing recipes. */
-    public CultiveraJei() {
-        for (var key : RecipePages.CATEGORIES)
-            types.put(key, RecipeType.create("cvera", key, Page.class));
-    }
-
-    @Override
-    public ResourceLocation getPluginUid() {
-        return ResourceLocation.tryParse("cvera:machines");
-    }
-
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
+        // JEI may construct the plugin on a loader worker before Cultivera has bootstrapped.
+        types.clear();
+        for (var key : RecipePages.CATEGORIES)
+            if (!key.equals("soil_enricher") || Catalogs.modules().enabled("farmersdelight"))
+                types.put(key, type(key));
         var gui = registration.getJeiHelpers().getGuiHelper();
         types.forEach(
                 (path, type) -> registration.addRecipeCategories(new Category(gui, type, path)));
     }
 
-    private static ItemStack icon(String path) {
+    static ItemStack icon(String path) {
         return WorkshopPlatform.itemStack("cvera:" + path, 1);
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        types.forEach((path, type) -> registration.addRecipeCatalyst(icon(path), type));
-        registration.addRecipeCatalyst(icon("electric_pot"), FDRecipeTypes.COOKING);
-        registration.addRecipeCatalyst(icon("electric_board"), FDRecipeTypes.CUTTING);
-        registration.addRecipeCatalyst(icon("electric_skillet"), RecipeTypes.CAMPFIRE_COOKING);
-        registration.addRecipeCatalyst(
-                icon("kitchen_base"),
-                FDRecipeTypes.COOKING,
-                FDRecipeTypes.CUTTING,
-                RecipeTypes.CAMPFIRE_COOKING);
+        types.forEach((path, type) -> station(registration, icon(path), type));
+        super.registerRecipeCatalysts(registration);
     }
 
     @Override
@@ -149,111 +122,35 @@ public final class CultiveraJei implements IModPlugin {
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
         types.forEach(
                 (path, type) -> registration.addRecipeTransferHandler(new Transfer<>(type, path)));
-        registration.addRecipeTransferHandler(
-                new Transfer<>(FDRecipeTypes.COOKING, "electric_pot"));
-        registration.addRecipeTransferHandler(
-                new Transfer<>(FDRecipeTypes.CUTTING, "electric_board"));
-        registration.addRecipeTransferHandler(
-                new Transfer<>(RecipeTypes.CAMPFIRE_COOKING, "electric_skillet"));
+        super.registerRecipeTransferHandlers(registration);
     }
 
-    private record Transfer<R>(RecipeType<R> type, String path)
-            implements IRecipeTransferInfo<MachineMenu, R> {
+    interface MachineTransfer<R> extends IRecipeTransferInfo<MachineMenu, R> {
+        String path();
+
         @Override
-        public Class<? extends MachineMenu> getContainerClass() {
+        default Class<? extends MachineMenu> getContainerClass() {
             return MachineMenu.class;
         }
 
         @Override
-        public Optional<MenuType<MachineMenu>> getMenuType() {
+        default Optional<MenuType<MachineMenu>> getMenuType() {
             return Optional.of(Machines.menu());
         }
 
         @Override
-        public RecipeType<R> getRecipeType() {
-            return type;
+        default boolean canHandle(MachineMenu menu, R recipe) {
+            return RecipeTransfer.accepts(menu, path(), recipe instanceof Page p ? p : null);
         }
 
         @Override
-        public boolean canHandle(MachineMenu menu, R recipe) {
-            return RecipeTransfer.accepts(menu, path, recipe instanceof Page p ? p : null);
-        }
-
-        @Override
-        public List<Slot> getRecipeSlots(MachineMenu menu, R recipe) {
+        default List<Slot> getRecipeSlots(MachineMenu menu, R recipe) {
             return RecipeTransfer.inputs(menu, true);
         }
 
         @Override
-        public List<Slot> getInventorySlots(MachineMenu menu, R recipe) {
+        default List<Slot> getInventorySlots(MachineMenu menu, R recipe) {
             return RecipeTransfer.inventory(menu);
-        }
-    }
-
-    private record Category(IGuiHelper gui, RecipeType<Page> type, String path)
-            implements JeiDrawing {
-        @Override
-        public RecipeType<Page> getRecipeType() {
-            return type;
-        }
-
-        @Override
-        public Component getTitle() {
-            return icon(path).getHoverName();
-        }
-
-        @Override
-        public IDrawable getIcon() {
-            return gui.createDrawableItemStack(icon(path));
-        }
-
-        @Override
-        public int getWidth() {
-            return 166;
-        }
-
-        @Override
-        public int getHeight() {
-            return 54;
-        }
-
-        @Override
-        public void setRecipe(IRecipeLayoutBuilder layout, Page page, IFocusGroup focuses) {
-            for (boolean output : List.of(false, true)) {
-                var parts = output ? page.outputs() : page.inputs();
-                var fluids = output ? page.fills() : page.drains();
-                int x = output ? 115 : 3;
-                int i = 0;
-                for (var part : parts) {
-                    var role = output ? RecipeIngredientRole.OUTPUT : RecipeIngredientRole.INPUT;
-                    var slot =
-                            layout.addSlot(role, x + i * 19, 5)
-                                    .setBackground(gui.getSlotDrawable(), -1, -1)
-                                    .addItemStacks(part.stacks());
-                    if (part.retained())
-                        slot.addRichTooltipCallback(
-                                (v, t) -> t.add(Component.translatable("viewer.cvera.retained")));
-                    i++;
-                }
-                for (var fluid : fluids) {
-                    var stack = WorkshopPlatform.fluid(fluid.fluid(), fluid.amountMb());
-                    var slot =
-                            layout.addSlot(
-                                            output
-                                                    ? RecipeIngredientRole.OUTPUT
-                                                    : RecipeIngredientRole.INPUT,
-                                            x + i * 19,
-                                            5)
-                                    .setBackground(gui.getSlotDrawable(), -1, -1)
-                                    .setFluidRenderer(fluid.amountMb(), false, 16, 16)
-                                    .addFluidStack(stack.getFluid(), fluid.amountMb());
-                    if (!output)
-                        slot.addRichTooltipCallback(
-                                (v, t) ->
-                                        t.add(Component.translatable("viewer.cvera.manual_fluid")));
-                    i++;
-                }
-            }
         }
     }
 }

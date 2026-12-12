@@ -24,7 +24,7 @@ public final class KitchenSounds {
     /** Plays a short cue on the server after a committed operation. */
     public static void play(Level level, BlockPos pos, String key) {
         var supplier = EVENTS.get(key);
-        if (level != null && !level.isClientSide && supplier != null)
+        if (level instanceof net.minecraft.server.level.ServerLevel && supplier != null)
             level.playSound(null, pos, supplier.get(), SoundSource.BLOCKS, .26f, 1.0f);
     }
 }

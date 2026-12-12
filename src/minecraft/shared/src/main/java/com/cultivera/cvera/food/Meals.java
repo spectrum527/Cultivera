@@ -57,7 +57,7 @@ public final class Meals {
                             || effect.id().equals("minecraft:poison")
                             || effect.id().equals("minecraft:hunger");
             for (int i = 0; i < (harmful ? portions : 1); i++) {
-                if (effect.percent() < 100 && world.random.nextInt(100) >= effect.percent())
+                if (effect.percent() < 100 && world.getRandom().nextInt(100) >= effect.percent())
                     continue;
                 if (!effect.id().isEmpty())
                     actor.status(effect.id(), effect.ticks(), effect.amplifier());
@@ -86,12 +86,14 @@ public final class Meals {
 
         @Override
         public boolean coolingDown(String id) {
-            return player.getCooldowns().isOnCooldown(WorkshopPlatform.itemStack(id, 1).getItem());
+            return com.cultivera.cvera.GameBindings.cooling(
+                    player, WorkshopPlatform.itemStack(id, 1));
         }
 
         @Override
         public void cooldown(String id, int ticks) {
-            player.getCooldowns().addCooldown(WorkshopPlatform.itemStack(id, 1).getItem(), ticks);
+            com.cultivera.cvera.GameBindings.cooldown(
+                    player, WorkshopPlatform.itemStack(id, 1), ticks);
         }
 
         @Override

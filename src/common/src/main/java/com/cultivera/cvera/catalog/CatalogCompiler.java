@@ -534,6 +534,8 @@ final class CatalogCompiler {
                     || !item(bowl)
                     || !machine("cvera:porridge_cooker")) return false;
             var nutrition = p.getAsJsonObject("nutrition");
+            if (effect.equals("farmersdelight:comfort") && !modules.enabled("farmersdelight"))
+                effect = NONE;
             if (effect.equals("farmersdelight:comfort")) {
                 if (registry != null && !registry.effect(effect)) return false;
                 String handler = "cvera:porridge_effect/" + number(p, "duration");
@@ -720,8 +722,8 @@ final class CatalogCompiler {
                         primary = string(s, "primary"),
                         alternate = string(s, "alternative");
                 int count = Integer.parseInt(string(s, "count"));
-                if (!item(primary) || !item(alternate)) continue;
                 if (!brews.containsKey(recipe) && !liquids.containsKey(recipe)) continue;
+                if (!item(primary) || !item(alternate)) continue;
                 var key = new CatalogSnapshot.Source(recipe, new Ingredient(primary, count, false));
                 substitutes
                         .computeIfAbsent(key, k -> new LinkedHashSet<>(Set.of(primary)))
