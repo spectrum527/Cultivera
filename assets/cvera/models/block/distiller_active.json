@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/distiller_active",
+    "top": "cvera:block/distiller_top",
+    "side": "cvera:block/distiller_side"
+  }
+}

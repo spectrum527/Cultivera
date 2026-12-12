@@ -1,0 +1,5 @@
+process,recipe,primary,alternative,requires,versions,count,policy
+porridge,cvera:porridge/rice,farmersdelight:rice,kaleidoscope_cookery:rice,kaleidoscope_cookery,1.20.1|1.21.1,2,same_source_per_batch
+brew,cvera:wine/rice_wine,farmersdelight:rice,kaleidoscope_cookery:rice,kaleidoscope_cookery,1.20.1|1.21.1,4,same_source_per_batch
+brew,cvera:wine/tea_rice_wine,farmersdelight:rice,kaleidoscope_cookery:rice,kaleidoscope_cookery,1.20.1|1.21.1,3,same_source_per_batch
+brew,cvera:wine/red_wine,cvera:grape,kaleidoscope_tavern:grape,kaleidoscope_tavern,1.20.1|1.21.1,4,same_source_per_batch

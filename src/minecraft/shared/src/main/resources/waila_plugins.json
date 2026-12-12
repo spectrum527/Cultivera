@@ -1,0 +1,10 @@
+{
+  "cvera:process": {
+    "entrypoints": {
+      "common": "com.cultivera.cvera.compat.probe.WthitProcess",
+      "client": "com.cultivera.cvera.compat.probe.WthitDisplay"
+    },
+    "side": "*",
+    "required": ["cvera"]
+  }
+}

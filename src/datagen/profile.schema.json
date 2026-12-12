@@ -1,0 +1,946 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Cultivera profile v1",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/disable"
+    },
+    {
+      "$ref": "#/definitions/crop"
+    },
+    {
+      "$ref": "#/definitions/sample"
+    },
+    {
+      "$ref": "#/definitions/food"
+    },
+    {
+      "$ref": "#/definitions/brew"
+    },
+    {
+      "$ref": "#/definitions/booster"
+    },
+    {
+      "$ref": "#/definitions/porridge"
+    },
+    {
+      "$ref": "#/definitions/distillation"
+    },
+    {
+      "$ref": "#/definitions/container"
+    },
+    {
+      "$ref": "#/definitions/machine_process"
+    }
+  ],
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9._-]+:[a-z0-9_-]+(?:[./][a-z0-9_-]+)*$",
+      "maxLength": 256
+    },
+    "modInput": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "$ref": "#/definitions/id"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "item",
+            "count"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "$ref": "#/definitions/id"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "tag",
+            "count"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "fluid": {
+      "type": "object",
+      "properties": {
+        "fluid": {
+          "$ref": "#/definitions/id"
+        },
+        "amount_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        }
+      },
+      "required": [
+        "fluid",
+        "amount_mb"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "$ref": "#/definitions/id"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "item",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "foodProcess": {
+      "type": "object",
+      "properties": {
+        "machine": {
+          "$ref": "#/definitions/id"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "water_mb": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8000
+        },
+        "fluid": {
+          "$ref": "#/definitions/id"
+        },
+        "amount_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "bottle": {
+          "$ref": "#/definitions/id"
+        }
+      },
+      "required": [
+        "machine",
+        "count",
+        "water_mb",
+        "fluid",
+        "amount_mb",
+        "bottle"
+      ],
+      "additionalProperties": false
+    },
+    "nutrition": {
+      "type": "object",
+      "properties": {
+        "hunger": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "saturation_tenths": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "hunger",
+        "saturation_tenths"
+      ],
+      "additionalProperties": false
+    },
+    "grade": {
+      "type": "object",
+      "properties": {
+        "fluid": {
+          "$ref": "#/definitions/id"
+        },
+        "bottle": {
+          "$ref": "#/definitions/id"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000
+        }
+      },
+      "required": [
+        "fluid",
+        "bottle",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    "harvest": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "seed_min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "seed_max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "seed_min",
+        "seed_max"
+      ],
+      "additionalProperties": false
+    },
+    "distill": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "$ref": "#/definitions/id"
+        },
+        "output": {
+          "$ref": "#/definitions/id"
+        },
+        "bottle": {
+          "$ref": "#/definitions/id"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000
+        }
+      },
+      "required": [
+        "input",
+        "output",
+        "bottle",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    "disable": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "crop": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "enabled": {
+          "const": true
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "kind": {
+          "const": "crop"
+        },
+        "seed": {
+          "$ref": "#/definitions/id"
+        },
+        "block": {
+          "$ref": "#/definitions/id"
+        },
+        "produce": {
+          "$ref": "#/definitions/id"
+        },
+        "profile": {
+          "$ref": "#/definitions/id"
+        },
+        "max_age": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+        },
+        "harvest": {
+          "$ref": "#/definitions/harvest"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "requires",
+        "seed",
+        "block",
+        "produce",
+        "profile",
+        "max_age",
+        "harvest"
+      ],
+      "additionalProperties": false
+    },
+    "sample": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "enabled": {
+          "const": true
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "kind": {
+          "const": "sample"
+        },
+        "input": {
+          "$ref": "#/definitions/id"
+        },
+        "eu_per_tick_per_copy": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "water_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "booster_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4000
+        },
+        "ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "preserve_sample": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "requires",
+        "input",
+        "eu_per_tick_per_copy",
+        "water_mb",
+        "booster_mb",
+        "ticks",
+        "outputs",
+        "preserve_sample"
+      ],
+      "additionalProperties": false
+    },
+    "food": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "enabled": {
+          "const": true
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "kind": {
+          "const": "food"
+        },
+        "input": {
+          "$ref": "#/definitions/id"
+        },
+        "nutrition": {
+          "$ref": "#/definitions/nutrition"
+        },
+        "effect": {
+          "$ref": "#/definitions/id"
+        },
+        "can": {
+          "$ref": "#/definitions/id"
+        },
+        "process": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/foodProcess"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "remainder": {
+          "$ref": "#/definitions/id"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "requires",
+        "input",
+        "nutrition",
+        "effect"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "can"
+          ]
+        },
+        {
+          "required": [
+            "process"
+          ]
+        }
+      ]
+    },
+    "brew": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "enabled": {
+          "const": true
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "kind": {
+          "const": "brew"
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/modInput"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "water_mb": {
+          "const": 1000
+        },
+        "output_mb": {
+          "const": 1000
+        },
+        "grades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/grade"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "buff": {
+          "$ref": "#/definitions/id"
+        },
+        "ethanol_mb_per_250": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 250
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "requires",
+        "ingredients",
+        "water_mb",
+        "output_mb",
+        "grades",
+        "buff",
+        "ethanol_mb_per_250"
+      ],
+      "additionalProperties": false
+    },
+    "booster": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "enabled": {
+          "const": true
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "kind": {
+          "const": "booster"
+        },
+        "fluid": {
+          "$ref": "#/definitions/id"
+        },
+        "machines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "amount_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4000
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "requires",
+        "fluid",
+        "machines",
+        "amount_mb"
+      ],
+      "additionalProperties": false
+    },
+    "porridge": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "enabled": {
+          "const": true
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "kind": {
+          "const": "porridge"
+        },
+        "grain": {
+          "$ref": "#/definitions/modInput"
+        },
+        "water_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "fluid": {
+          "$ref": "#/definitions/id"
+        },
+        "amount_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "bowl": {
+          "$ref": "#/definitions/id"
+        },
+        "nutrition": {
+          "$ref": "#/definitions/nutrition"
+        },
+        "effect": {
+          "$ref": "#/definitions/id"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "requires",
+        "grain",
+        "water_mb",
+        "fluid",
+        "amount_mb",
+        "bowl",
+        "nutrition",
+        "effect",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    "distillation": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "enabled": {
+          "const": true
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "kind": {
+          "const": "distillation"
+        },
+        "grades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/distill"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "input_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4000
+        },
+        "output_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4000
+        },
+        "ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000
+        },
+        "eu_per_tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8192
+        },
+        "buff": {
+          "$ref": "#/definitions/id"
+        },
+        "ethanol_mb_per_250": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 250
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "requires",
+        "grades",
+        "input_mb",
+        "output_mb",
+        "ticks",
+        "eu_per_tick",
+        "buff",
+        "ethanol_mb_per_250"
+      ],
+      "additionalProperties": false
+    },
+    "container": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "enabled": {
+          "const": true
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "kind": {
+          "const": "container"
+        },
+        "empty": {
+          "$ref": "#/definitions/id"
+        },
+        "filled": {
+          "$ref": "#/definitions/id"
+        },
+        "fluid": {
+          "$ref": "#/definitions/id"
+        },
+        "amount_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "reversible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "requires",
+        "empty",
+        "filled",
+        "fluid",
+        "amount_mb",
+        "reversible"
+      ],
+      "additionalProperties": false
+    },
+    "machine_process": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "enabled": {
+          "const": true
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "kind": {
+          "const": "machine_process"
+        },
+        "machine": {
+          "$ref": "#/definitions/id"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/modInput"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "fluids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/fluid"
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/item"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "fluid_outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/fluid"
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120000
+        },
+        "eu_per_tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8192
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "kind",
+        "requires",
+        "machine",
+        "inputs",
+        "fluids",
+        "outputs",
+        "fluid_outputs",
+        "ticks",
+        "eu_per_tick"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

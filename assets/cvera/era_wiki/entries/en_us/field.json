@@ -1,0 +1,36 @@
+{
+  "id": "field",
+  "category": "production",
+  "order": 1,
+  "title": "Your first vineyard",
+  "summary": "Find wild grapes in forests or buy seeds from an apprentice farmer.",
+  "icon": "cvera:grape_seeds",
+  "item_bindings": [
+    "cvera:corn",
+    "cvera:corn_kernels",
+    "cvera:flax",
+    "cvera:flax_seeds",
+    "cvera:grape",
+    "cvera:grape_seeds",
+    "cvera:hops",
+    "cvera:hops_rhizome",
+    "cvera:sorghum"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant on normal or rich farmland. Grapes and hops need a wooden fence beside them or rope above after stage three. Pick ripe vines to keep growing. Corn and sorghum need two blocks of space. Press two grapes in a §<link;cvera:juicer#overview;juicer> or keep a sample in an §<link;cvera:organic_chamber#overview;organic chamber>."
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:grape_seeds",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

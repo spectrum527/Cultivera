@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "orchard:pear_booster",
+  "requires": [
+    "orchard"
+  ],
+  "kind": "booster",
+  "fluid": "orchard:compost_tea",
+  "machines": [
+    "cvera:organic_chamber",
+    "cvera:soil_enricher"
+  ],
+  "amount_mb": 100
+}

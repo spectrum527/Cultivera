@@ -1,0 +1,32 @@
+{
+  "seal": {
+    "sounds": [
+      "cvera:seal"
+    ],
+    "subtitle": "subtitles.cvera.seal"
+  },
+  "press": {
+    "sounds": [
+      "cvera:press"
+    ],
+    "subtitle": "subtitles.cvera.press"
+  },
+  "chop": {
+    "sounds": [
+      "cvera:chop"
+    ],
+    "subtitle": "subtitles.cvera.chop"
+  },
+  "harvest": {
+    "sounds": [
+      "cvera:harvest"
+    ],
+    "subtitle": "subtitles.cvera.harvest"
+  },
+  "simmer": {
+    "sounds": [
+      "cvera:simmer"
+    ],
+    "subtitle": "subtitles.cvera.simmer"
+  }
+}

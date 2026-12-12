@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/porridge_cooker",
+    "top": "cvera:block/porridge_cooker_top",
+    "side": "cvera:block/porridge_cooker_side"
+  }
+}

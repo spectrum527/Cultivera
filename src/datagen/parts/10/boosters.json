@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cvera:booster/slurry",
+    "schema": 1,
+    "kind": "booster",
+    "requires": ["mhera"],
+    "fluid": "mhera:fertilizer_slurry",
+    "machines": ["cvera:organic_chamber", "cvera:soil_enricher"],
+    "amount_mb": 100
+  },
+  {
+    "id": "cvera:booster/culture_medium",
+    "schema": 1,
+    "kind": "booster",
+    "requires": ["ecera"],
+    "fluid": "ecera:culture_medium",
+    "machines": ["cvera:organic_chamber", "cvera:soil_enricher"],
+    "amount_mb": 100
+  }
+]

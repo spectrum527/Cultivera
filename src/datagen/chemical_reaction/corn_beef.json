@@ -1,0 +1,32 @@
+{
+  "required_mods": [
+    "cvera",
+    "farmersdelight"
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "cvera:sauce/minecraft/cooked_beef",
+      "amount": 250
+    }
+  ],
+  "item_inputs": [
+    {
+      "item": "cvera:corn",
+      "count": 1
+    },
+    {
+      "item": "farmersdelight:wheat_dough",
+      "count": 1
+    }
+  ],
+  "fluid_outputs": [],
+  "item_outputs": [
+    {
+      "item": "cvera:corn_beef_patty_mix",
+      "count": 2
+    }
+  ],
+  "duration": 100,
+  "energy_per_tick": 6,
+  "heat_tier": "none"
+}

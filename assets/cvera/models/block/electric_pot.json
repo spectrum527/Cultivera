@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/electric_pot",
+    "top": "cvera:block/electric_pot_top",
+    "side": "cvera:block/electric_pot_side"
+  }
+}

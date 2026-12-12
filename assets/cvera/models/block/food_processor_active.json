@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/food_processor_active",
+    "top": "cvera:block/food_processor_top",
+    "side": "cvera:block/food_processor_side"
+  }
+}

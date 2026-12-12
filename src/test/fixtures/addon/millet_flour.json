@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "orchard:millet_flour",
+  "requires": [
+    "orchard"
+  ],
+  "kind": "machine_process",
+  "machine": "cvera:food_processor",
+  "inputs": [
+    {
+      "item": "orchard:millet",
+      "count": 1
+    }
+  ],
+  "fluids": [],
+  "outputs": [
+    {
+      "item": "orchard:millet_flour",
+      "count": 1
+    }
+  ],
+  "fluid_outputs": [],
+  "ticks": 100,
+  "eu_per_tick": 6
+}

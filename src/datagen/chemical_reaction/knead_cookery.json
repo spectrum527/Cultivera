@@ -1,0 +1,29 @@
+{
+  "required_mods": [
+    "cvera",
+    "farmersdelight",
+    "kaleidoscope_cookery"
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "item_inputs": [
+    {
+      "item": "kaleidoscope_cookery:flour",
+      "count": 2
+    }
+  ],
+  "fluid_outputs": [],
+  "item_outputs": [
+    {
+      "item": "kaleidoscope_cookery:raw_dough",
+      "count": 2
+    }
+  ],
+  "duration": 80,
+  "energy_per_tick": 4,
+  "heat_tier": "none"
+}

@@ -1,0 +1,15 @@
+id,zh,group,tier,eu_per_tick,ticks,reserve,has_tank,craft,description
+organic_chamber,有机培育仓,农田,HV,16,300,32000,1,GPG/GAG/VEV,保留泥土和样本。每轮用水 250 mB，另投 100 mB 增效液可从 1 份提高到 3 份。耗电按样本及产量计算。
+soil_enricher,育肥机,农田,LV,4,1800,3200,1,IHI/PBP/ICI,消耗 1 泥土和 1 腐肉或骨粉，得到 1 块沃土。另投 100 mB 增效液得到 2 块。
+kitchen_base,厨房机器供电底座,厨房,LV,0,0,8000,0,CWC/EBE/TWT,只驱动正上方一台厨具。电池和四个升级槽在底座，菜单随上方厨具切换。
+electric_pot,全自动电厨锅,厨房,底座,6,100,0,0,TOT/ECE/III,读取农夫乐事烹饪配方与原时长。锅中允许暂存，凑齐餐具后按份分装。
+electric_board,全自动切割板,厨房,底座,4,40,0,0,IDI/ECI/III,读取切割配方并校验工具。保留副产、概率、附魔与工具耐久。
+electric_skillet,全自动电煎锅,厨房,底座,8,120,0,0,ISI/LCL/III,逐件运行农夫乐事煎锅接受的营火配方。600 刻配方以普通热源为例需 120 刻。
+can_shaper,罐头塑形机,封装,LV,4,80,3200,0,IPI/EBE/ICI,1 个锡质外壳或铁质外壳压成 1 个可回收空罐头。
+juicer,榨汁机,备餐,LV,4,80,3200,1,GHG/EBE/TCT,每份鲜果、蔬菜或植物制品按表出汁。原料容器另行退回。
+food_processor,料理机,备餐,LV,6,100,3200,1,IKI/EBE/TCT,熟肉、熟鱼、熟蛋和植物制品打酱。选择干磨可将小麦磨成面粉。
+porridge_cooker,电粥锅,备餐,LV,8,200,6400,1,TOT/LBL/TCT,2 份同种谷物和 500 mB 水煮成 500 mB 粥，食用后获得舒适。
+barrel,酒桶,酿造,无,0,6000,0,1,FIF/FHF/FIF,不耗电。按所选品质等待 1 至 3 轮，未到目标前封闭出液口。
+iron_barrel,铁皮酒桶,酿造,无,0,4500,0,1,IRI/RUR/IRI,不耗电。一次锁定同种酒液的 1 至 4 批，每轮比木桶少用四分之一时间。
+distiller,蒸馏机,酿造,LV,8,200,6400,1,GPG/LBL/ICI,每 1000 mB 原酒或酒醪提取 500 mB 蒸馏酒，继承品质。
+rectifier,精馏机,酿造,MV,4,80,12800,1,VPV/LAL/RCR,每 250 mB 成酒按品种产出定量乙醇。品质不影响产量，乙醇可直接发电。

@@ -1,0 +1,28 @@
+{
+  "required_mods": [
+    "cvera",
+    "farmersdelight"
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "cvera:sauce/cvera/grape",
+      "amount": 250
+    }
+  ],
+  "item_inputs": [
+    {
+      "item": "farmersdelight:wheat_dough",
+      "count": 2
+    }
+  ],
+  "fluid_outputs": [],
+  "item_outputs": [
+    {
+      "item": "cvera:grape_roll_dough",
+      "count": 2
+    }
+  ],
+  "duration": 80,
+  "energy_per_tick": 4,
+  "heat_tier": "none"
+}

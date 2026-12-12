@@ -1,0 +1,28 @@
+{
+  "required_mods": [
+    "cvera",
+    "farmersdelight"
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "item_inputs": [
+    {
+      "item": "cvera:sorghum_flour",
+      "count": 2
+    }
+  ],
+  "fluid_outputs": [],
+  "item_outputs": [
+    {
+      "item": "cvera:sorghum_dough",
+      "count": 2
+    }
+  ],
+  "duration": 80,
+  "energy_per_tick": 4,
+  "heat_tier": "none"
+}

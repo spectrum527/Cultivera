@@ -1,0 +1,28 @@
+{
+  "id": "organic_chamber",
+  "category": "production",
+  "order": 10,
+  "title": "有机培育仓",
+  "summary": "保留泥土和样本。每轮用水 250 mB，另投 100 mB 增效液可从 1 份提高到 3 份。耗电按样本及产量计算。",
+  "icon": "cvera:organic_chamber",
+  "item_bindings": [
+    "cvera:organic_chamber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "保留泥土和样本。每轮用水 250 mB，另投 100 mB 增效液可从 1 份提高到 3 份。耗电按样本及产量计算。 耐压 512 EU/包。基础功耗 16 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。另支持与液槽方向相符的流体抽入或弹出升级。关联设备 §<link;cvera:juicer#overview;榨汁机>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:organic_chamber",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

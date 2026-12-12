@@ -1,0 +1,32 @@
+{
+  "required_mods": [
+    "cvera",
+    "farmersdelight"
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "cvera:juice/farmersdelight/tomato",
+      "amount": 250
+    }
+  ],
+  "item_inputs": [
+    {
+      "item": "farmersdelight:raw_pasta",
+      "count": 1
+    },
+    {
+      "item": "farmersdelight:onion",
+      "count": 1
+    }
+  ],
+  "fluid_outputs": [],
+  "item_outputs": [
+    {
+      "item": "cvera:tomato_noodle_mix",
+      "count": 1
+    }
+  ],
+  "duration": 60,
+  "energy_per_tick": 4,
+  "heat_tier": "none"
+}

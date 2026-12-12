@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/iron_barrel",
+    "top": "cvera:block/iron_barrel_top",
+    "side": "cvera:block/iron_barrel_side"
+  }
+}

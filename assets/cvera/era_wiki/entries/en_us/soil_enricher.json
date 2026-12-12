@@ -1,0 +1,28 @@
+{
+  "id": "soil_enricher",
+  "category": "production",
+  "order": 11,
+  "title": "Soil Enricher",
+  "summary": "Use dirt with bone meal or rotten flesh. A 100 mB dose of fertilizer slurry doubles the yield to two blocks of rich soil.",
+  "icon": "cvera:soil_enricher",
+  "item_bindings": [
+    "cvera:soil_enricher"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use dirt with bone meal or rotten flesh. A 100 mB dose of fertilizer slurry doubles the yield to two blocks of rich soil. Voltage limit 32 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;cvera:organic_chamber#overview;Organic Chamber>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:soil_enricher",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

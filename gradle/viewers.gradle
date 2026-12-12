@@ -1,0 +1,108 @@
+// Published Modrinth versions matching the host integrations. Never part of localRuntime.
+import java.security.MessageDigest
+def pins = [
+    '1.19.2': [
+        jei: ['yr59GtS6','47f911243bffb88da01fd901664deaf0c410acc5455faf758ab72fdfd78d773d'],
+        emi: ['lvh62wOB','1f3902eae8d9e6a4c719a7c176d9f9deee12ec0487cf8a05a61c2d3ecf32d43d']
+    ],
+    '1.20.1': [
+        jei: ['8v3RFqan','55bcbee33cae77741b98f5a62a9e2085bf12a76565f0b4d035cab635fd01445c'],
+        emi: ['Axuu9I9R','92784dcf5222d72983a420c90f2e9240468ee0fece96f757c82d7884b6cbdb72']
+    ],
+    '1.21.1': [
+        jei: ['lDv3cHMp','0614f0a6a6ef9d7e0a313b1d71561a561e8af4936e557710034507cfc356908f'],
+        emi: ['5sIPA1To','b68691f94f0727fc517cac2ab55bd6658d1179cc8cc715fe610b60c37469bc4c']
+    ]
+][project.name]
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'CultiveraViewerApi'
+                url = 'https://api.modrinth.com/maven'
+                metadataSources { artifact() }
+            }
+        }
+        filter {
+            includeModule('maven.modrinth','jei')
+            includeModule('maven.modrinth','emi')
+        }
+    }
+}
+pins.each { mod, pin ->
+    def provided = providers.gradleProperty("cvera.$mod")
+    def api = configurations.create("${mod}Api") {
+        canBeConsumed = false
+        transitive = false
+    }
+    if (!provided.isPresent()) {
+        dependencies.add(api.name, "maven.modrinth:$mod:${pin[0]}")
+        configurations.compileOnly.extendsFrom(api)
+    }
+    tasks.named('verifyMods') {
+        doLast {
+            def file = provided.isPresent() ? rootProject.file(provided.get()) : api.singleFile
+            def sha = MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString()
+            if (sha != pin[1]) throw new GradleException("Unexpected $mod API for ${project.name}: ${file.name} $sha")
+            logger.lifecycle("${project.name} $mod ${pin[0]} ${provided.isPresent() ? 'enabled' : 'compile only'} $sha")
+        }
+    }
+}
+
+// Compile against the public Wikiera API only. No API classes enter a Cultivera JAR.
+def supplied = providers.gradleProperty('wikiera_common_jar')
+def apiSource = rootProject.file('../WikiEra/src/common/src/main/java')
+def library = rootProject.file(supplied.getOrElse('../WikiEra/src/common/build/libs/common-3.1.0.jar'))
+if (supplied.isPresent() || library.isFile()) {
+    dependencies.add('compileOnly', files(library))
+} else if (new File(apiSource,'com/wikiera/core/api/EraRecipeProvider.java').isFile()) {
+    def spi = tasks.register('compileWikiApi', JavaCompile) {
+        source fileTree(apiSource) { include 'com/wikiera/core/api/**/*.java', 'com/wikiera/core/model/**/*.java' }
+        classpath = files()
+        destinationDirectory = layout.buildDirectory.dir('wikiApi')
+        options.release.set(17)
+    }
+    dependencies.add('compileOnly', files(spi.flatMap { it.destinationDirectory }))
+} else {
+    def local = rootProject.file('.deps/wikiera-common-3.1.0.jar')
+    dependencies.add('compileOnly', files(local))
+    tasks.named('verifyMods') {
+        doLast {
+            if (!local.isFile()) throw new GradleException('Supply the Wikiera API with -Pwikiera_common_jar=/path/to/common-3.1.0.jar or build next to WikiEra.')
+        }
+    }
+}
+
+// The selected JEI builds require MezzConfig. Load it in JEI client fixtures only.
+if (providers.gradleProperty('cvera.jei').isPresent()) {
+    def config = [
+        '1.19.2':['oMKjSl9g','64d242226eeda828e55c87d80ca2892e525c7b1cee4e07527962e3df44b12bfa'],
+        '1.20.1':['eqVRAF1i','eb9219a034f5d025fba5ab5041a3762392cbaa1289ff7ee09a7d9e98425db940'],
+        '1.21.1':['20M07wi0','8bf3d278444d1ebaec4891a88c05fac96c3b87dad15b118feaa62a45b924ca21']
+    ][project.name]
+    def jar = rootProject.file(providers.gradleProperty('cvera.mezz_config').getOrElse(".deps/mezz_config-${config[0]}.jar"))
+    tasks.named('verifyMods') {
+        doLast {
+            if (!jar.isFile()) throw new GradleException("JEI requires MezzConfig 0.7.3 (${config[0]}). Supply -Pcvera.mezz_config=/path/to/file.jar")
+            def digest = MessageDigest.getInstance('SHA-256').digest(jar.bytes).encodeHex().toString()
+            if (digest != config[1]) throw new GradleException("Unexpected MezzConfig SHA-256: $digest")
+            logger.lifecycle("${project.name} MezzConfig ${config[0]} enabled $digest")
+        }
+    }
+    if (parent.name == 'forge') {
+        repositories {
+            exclusiveContent {
+                forRepository {
+                    ivy {
+                        name = 'localMezzConfig'
+                        url = jar.parentFile.toURI()
+                        patternLayout { artifact jar.name }
+                        metadataSources { artifact() }
+                    }
+                }
+                filter { includeGroup('local.cvera.mezz_config') }
+            }
+        }
+        dependencies.add('modLocalRuntime', "local.cvera.mezz_config:mezz_config-${project.name}:${config[0]}")
+    } else dependencies.add('localRuntime', files(jar))
+}

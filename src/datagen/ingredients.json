@@ -1,0 +1,23 @@
+{
+  "G": "minecraft:glass",
+  "P": "mhera:bronze_fluid_pipe_small",
+  "A": "mhera:advanced_machine",
+  "V": "mhera:advanced_circuit",
+  "I": "mhera:iron_casing",
+  "H": "minecraft:hopper",
+  "B": "mhera:machine",
+  "C": "mhera:circuit",
+  "W": "mhera:copper_cable",
+  "E": "mhera:electric_motor",
+  "T": "mhera:tin_casing",
+  "O": "farmersdelight:cooking_pot",
+  "D": "farmersdelight:cutting_board",
+  "S": "farmersdelight:skillet",
+  "L": "mhera:coil",
+  "K": "farmersdelight:iron_knife",
+  "F": "#minecraft:planks",
+  "R": "mhera:iron_plate",
+  "U": "cvera:barrel",
+  "Z": "mhera:fluid_cell",
+  "Y": "cvera:linen_strap"
+}

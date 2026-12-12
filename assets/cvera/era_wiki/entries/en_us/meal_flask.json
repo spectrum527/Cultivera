@@ -1,0 +1,28 @@
+{
+  "id": "meal_flask",
+  "category": "production",
+  "order": 2,
+  "title": "Meal Flask",
+  "summary": "Holds 8,000 mB of one edible liquid.",
+  "icon": "cvera:meal_flask",
+  "item_bindings": [
+    "cvera:meal_flask"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fill with juice, purée or porridge in a §<link;mhera:canner#overview;canner>. Hold to refill both hunger and saturation when hunger is below 20. An insufficient dose stays in the flask. With Curios, equip it in the head slot and sneak-use to toggle automatic feeding."
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:meal_flask",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+// Activated only by tools/test_viewers.py. All classes, screenshots and worlds are per invocation.
+gradle.beforeProject { target ->
+    def run = target.providers.gradleProperty('cvera.viewerRun').get()
+    if (!(run ==~ /[a-z0-9_-]{1,64}/)) throw new GradleException('Invalid viewer test run')
+    def parent = new File(target.rootProject.projectDir, "build/viewer-qa/$run")
+    def path = target.path == ':' ? 'root' : target.path.substring(1).replace(':','/')
+    target.layout.buildDirectory.set(new File(parent, path))
+}
+gradle.projectsEvaluated {
+    def oldDriver = rootProject.file('src/qa/shared/src/main/java/com/cultivera/cvera/machine/PanelCaptureStages.java').canonicalFile
+    rootProject.subprojects.findAll { it.name in ['1.19.2', '1.20.1', '1.21.1'] }.each { target ->
+        if (!target.providers.gradleProperty('cvera.qa').get().toBoolean()) throw new GradleException('QA source set required')
+        target.sourceSets.main.java.exclude { it.file.name == oldDriver.name && it.file.canonicalFile == oldDriver }
+        target.sourceSets.main.java.srcDir rootProject.file('tools/viewer-fixtures/shared')
+        target.sourceSets.main.java.srcDir rootProject.file("tools/viewer-fixtures/${target.parent.name}")
+    }
+}

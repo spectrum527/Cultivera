@@ -1,0 +1,28 @@
+{
+  "id": "rectifier",
+  "category": "production",
+  "order": 23,
+  "title": "Rectifier",
+  "summary": "Refine 250 mB of finished wine into ethanol. Each 1,000 mB cell generates 24,000 EU before processing costs.",
+  "icon": "cvera:rectifier",
+  "item_bindings": [
+    "cvera:rectifier"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Refine 250 mB of finished wine into ethanol. Each 1,000 mB cell generates 24,000 EU before processing costs. Voltage limit 128 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;mhera:semifluid_generator#overview;Semifluid Generator>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:rectifier",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

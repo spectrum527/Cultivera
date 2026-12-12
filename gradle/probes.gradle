@@ -1,0 +1,61 @@
+// Audited probe APIs are never bundled or added to base test runs.
+import java.security.MessageDigest
+def pins = [
+    '1.19.2': [
+        jade: ['jade', 'kp0HjPre', '2c06173bae9074b11523ca9366db2b37431a90f6b65ce97a7820dac11aefca81'],
+        wthit: ['wthit', 'FuMynGus', 'e9013738a5ff42537f778056e3d4694d6ba0dc8be52b0fbb32227f7b951a064b'],
+        top: ['the-one-probe', 'KCnKC3d7', 'df20e0bb050a4a887c3bf4409e54d11e1f5d1706d401463d5cbcc2797716b4b4'],
+    ],
+    '1.20.1': [
+        jade: ['jade', 'xJQHCmWJ', 'a632c77975e5aedff6322b0072f8b0db3f5d4bf914df6bdcc87d1aea4d5f55f4'],
+        wthit: ['wthit', '1wSs1E4W', 'b12c09da683bb9aa8df128ef4c8fca274816609c37dcd1a53c3e07f25815667c'],
+        top: ['the-one-probe', 'jmZqfVS9', '4c6f29f7261a241c369017fb24dcbcd0fce1c299a634251a69ec4550406ddea3'],
+    ],
+    '1.21.1': [
+        jade: ['jade', 'eYz2YBGT', '276f1f65a20d04f536989c4f311949d770b52c440c23c2b904a08860f3c93810'],
+        wthit: ['wthit', 'xmRpwbgr', '62bffce151601da635409ef048642c2acda7a912a28a935df68239e8c1c35cb7'],
+        top: ['the-one-probe', 'kxB9y8zd', '4c9eb3c207108659c2ca512641e650eabe316a7c5c9b898ef891d8b6eaa814e5'],
+    ],
+][project.name]
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'CultiveraProbeApi'
+                url = 'https://api.modrinth.com/maven'
+                metadataSources { artifact() }
+            }
+        }
+        filter {
+            includeModule('maven.modrinth', 'jade')
+            includeModule('maven.modrinth', 'the-one-probe')
+            includeModule('maven.modrinth', 'wthit')
+        }
+    }
+}
+
+pins.each { key, pin ->
+    def jar = providers.gradleProperty("cvera.$key")
+    def api = configurations.create("${key}ProbeApi") {
+        canBeConsumed = false
+        transitive = false
+    }
+    if (!jar.isPresent()) {
+        dependencies.add(api.name, "maven.modrinth:${pin[0]}:${pin[1]}")
+        configurations.compileOnly.extendsFrom(api)
+    }
+    tasks.named('verifyMods') {
+        doLast {
+            def library = jar.isPresent() ? rootProject.file(jar.get()) : api.singleFile
+            def sha = MessageDigest.getInstance('SHA-256').digest(library.bytes).encodeHex().toString()
+            if (sha != pin[2]) throw new GradleException("Unexpected $key API for ${project.name} ($sha)")
+            logger.lifecycle("${project.name} $key ${pin[1]} ${jar.isPresent() ? 'enabled' : 'compile only'} $sha")
+        }
+    }
+}
+
+// Jade changed its data provider from BlockEntity to BlockAccessor in the modern branch.
+if (project.name != '1.19.2') {
+    sourceSets.main.java.srcDir rootProject.file('src/minecraft/modern/src/main/java')
+}

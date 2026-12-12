@@ -1,0 +1,28 @@
+{
+  "id": "barrel",
+  "category": "production",
+  "order": 20,
+  "title": "酒桶",
+  "summary": "不耗电。按所选品质等待 1 至 3 轮，未到目标前封闭出液口。",
+  "icon": "cvera:barrel",
+  "item_bindings": [
+    "cvera:barrel"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "不耗电。按所选品质等待 1 至 3 轮，未到目标前封闭出液口。 无需供电，不安装升级。关联设备 §<link;cvera:distiller#overview;蒸馏机>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:barrel",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

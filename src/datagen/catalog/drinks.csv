@@ -1,0 +1,11 @@
+id,zh,requires,ingredients,route,ethanol_per_250,liquid
+wheat_beer,麦香啤酒,cvera,minecraft:wheat@3 cvera:hops@1,ferment,20,#edac39
+red_wine,红葡萄酒,cvera,cvera:grape@4,ferment,40,#872c56
+dry_cider,干苹果酒,cvera,minecraft:apple@4,ferment,25,#e2b438
+berry_wine,林莓酒,cvera,minecraft:sweet_berries@6,ferment,25,#ce3564
+rice_wine,清米酒,cvera,farmersdelight:rice@4,ferment,40,#e3ede4
+sorghum_spirit,高粱烧,cvera,cvera:sorghum@4,mash,100,#d6ac75
+corn_whiskey,玉米威士忌,cvera,cvera:corn@4,mash,90,#cf7931
+brandy,葡萄白兰地,cvera,cvera:grape@4,red_wine,75,#b66023
+tea_rice_wine,茶香米酒,kaleidoscope_cookery,farmersdelight:rice@3 kaleidoscope_cookery:dried_tea_leaves@1,ferment,35,#b3ca60
+ice_wine,冰葡萄酿,kaleidoscope_tavern,kaleidoscope_tavern:ice_grape@4,ferment,45,#93d9ec

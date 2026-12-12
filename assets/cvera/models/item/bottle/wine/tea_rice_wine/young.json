@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cvera:item/bottle/wine/tea_rice_wine/young"
+  }
+}

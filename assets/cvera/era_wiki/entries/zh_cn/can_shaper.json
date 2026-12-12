@@ -1,0 +1,28 @@
+{
+  "id": "can_shaper",
+  "category": "production",
+  "order": 16,
+  "title": "罐头塑形机",
+  "summary": "1 个锡质外壳或铁质外壳压成 1 个可回收空罐头。",
+  "icon": "cvera:can_shaper",
+  "item_bindings": [
+    "cvera:can_shaper"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1 个锡质外壳或铁质外壳压成 1 个可回收空罐头。 耐压 32 EU/包。基础功耗 4 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;mhera:solid_canner#overview;固体装罐机>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:can_shaper",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

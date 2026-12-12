@@ -1,0 +1,28 @@
+{
+  "id": "porridge_cooker",
+  "category": "production",
+  "order": 19,
+  "title": "电粥锅",
+  "summary": "2 份同种谷物和 500 mB 水煮成 500 mB 粥，食用后获得舒适。",
+  "icon": "cvera:porridge_cooker",
+  "item_bindings": [
+    "cvera:porridge_cooker"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "2 份同种谷物和 500 mB 水煮成 500 mB 粥，食用后获得舒适。 耐压 32 EU/包。基础功耗 8 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。另支持与液槽方向相符的流体抽入或弹出升级。关联设备 §<link;cvera:meal_flask#overview;餐瓶>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:porridge_cooker",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

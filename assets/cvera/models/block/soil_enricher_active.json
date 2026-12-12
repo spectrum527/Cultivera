@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/soil_enricher_active",
+    "top": "cvera:block/soil_enricher_top",
+    "side": "cvera:block/soil_enricher_side"
+  }
+}

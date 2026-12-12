@@ -1,0 +1,28 @@
+{
+  "id": "electric_board",
+  "category": "production",
+  "order": 14,
+  "title": "Electric Board",
+  "summary": "Load a matching tool and one ingredient. The tool loses durability only when the cut finishes. Cutting rice panicles also yields straw.",
+  "icon": "cvera:electric_board",
+  "item_bindings": [
+    "cvera:electric_board"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Load a matching tool and one ingredient. The tool loses durability only when the cut finishes. Cutting rice panicles also yields straw. The base below supplies power and upgrades. Voltage limit 32 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;cvera:kitchen_base#overview;Kitchen Base>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:electric_board",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

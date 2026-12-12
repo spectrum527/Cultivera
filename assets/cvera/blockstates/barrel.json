@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,active=false": {
+      "model": "cvera:block/barrel",
+      "y": 0
+    },
+    "facing=east,active=false": {
+      "model": "cvera:block/barrel",
+      "y": 90
+    },
+    "facing=south,active=false": {
+      "model": "cvera:block/barrel",
+      "y": 180
+    },
+    "facing=west,active=false": {
+      "model": "cvera:block/barrel",
+      "y": 270
+    },
+    "facing=north,active=true": {
+      "model": "cvera:block/barrel_active",
+      "y": 0
+    },
+    "facing=east,active=true": {
+      "model": "cvera:block/barrel_active",
+      "y": 90
+    },
+    "facing=south,active=true": {
+      "model": "cvera:block/barrel_active",
+      "y": 180
+    },
+    "facing=west,active=true": {
+      "model": "cvera:block/barrel_active",
+      "y": 270
+    }
+  }
+}

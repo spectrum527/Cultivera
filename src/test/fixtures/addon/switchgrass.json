@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "orchard:switchgrass",
+  "kind": "crop",
+  "requires": [
+    "orchard"
+  ],
+  "seed": "orchard:switchgrass_seed",
+  "block": "orchard:switchgrass_crop",
+  "produce": "orchard:switchgrass",
+  "profile": "cvera:annual",
+  "max_age": 7,
+  "harvest": {
+    "min": 1,
+    "max": 2,
+    "seed_min": 1,
+    "seed_max": 2
+  }
+}

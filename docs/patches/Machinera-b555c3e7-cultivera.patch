@@ -1,0 +1,642 @@
+diff --git a/src/common/src/main/java/com/machinera/mhera/industrial/WorkshopRecipe.java b/src/common/src/main/java/com/machinera/mhera/industrial/WorkshopRecipe.java
+index bd44b3c1..632d1e93 100644
+--- a/src/common/src/main/java/com/machinera/mhera/industrial/WorkshopRecipe.java
++++ b/src/common/src/main/java/com/machinera/mhera/industrial/WorkshopRecipe.java
+@@ -14,6 +14,13 @@ public record WorkshopRecipe(
+         List<WorkshopIngredient> inputs,
+         List<WorkshopOutput> outputs,
+         Map<String, Integer> requirements) {
++    /**
++     * Opt-in bit mask for solid canning recipes. Bit 0 requires a default container stack, bit 1 a
++     * default ingredient stack. Set both for fixed items that cannot preserve extra NBT,
++     * capabilities or components when converted. Counts are checked independently.
++     */
++    public static final String DEFAULT_CANNING_INPUTS = "defaultCanningInputs";
++
+     /** Defensively copies collections and validates recipe identity. */
+     public WorkshopRecipe {
+         if (id == null || id.isBlank()) {
+diff --git a/src/forge/1.20.1/src/main/resources/wthit_plugins.json b/src/forge/1.20.1/src/main/resources/wthit_plugins.json
+index 0806c354..6b4d399d 100644
+--- a/src/forge/1.20.1/src/main/resources/wthit_plugins.json
++++ b/src/forge/1.20.1/src/main/resources/wthit_plugins.json
+@@ -1,10 +1,10 @@
+ {
+-  "mhera:common": {
+-    "initializer": "com.machinera.mhera.compat.MheraWthitCommonPlugin",
+-    "side": "*"
+-  },
+-  "mhera:client": {
+-    "initializer": "com.machinera.mhera.compat.MheraWthitClientPlugin",
+-    "side": "client"
++  "mhera:devices": {
++    "entrypoints": {
++      "common": "com.machinera.mhera.compat.MheraWthitCommonPlugin",
++      "client": "com.machinera.mhera.compat.MheraWthitClientPlugin"
++    },
++    "side": "*",
++    "required": ["mhera"]
+   }
+ }
+diff --git a/src/forge/shared/src/main/java/com/machinera/mhera/compat/MheraRecipeCatalog.java b/src/forge/shared/src/main/java/com/machinera/mhera/compat/MheraRecipeCatalog.java
+index 980338ac..12da6b2b 100644
+--- a/src/forge/shared/src/main/java/com/machinera/mhera/compat/MheraRecipeCatalog.java
++++ b/src/forge/shared/src/main/java/com/machinera/mhera/compat/MheraRecipeCatalog.java
+@@ -9,6 +9,7 @@ import com.machinera.mhera.content.ProcessingMachine;
+ import com.machinera.mhera.content.RecyclerRules;
+ import com.machinera.mhera.content.ThermalProcessRegistry;
+ import com.machinera.mhera.content.UuValues;
++import com.machinera.mhera.industrial.ContainerFillingProvider;
+ import com.machinera.mhera.industrial.WorkshopPlatform;
+ import java.util.ArrayList;
+ import java.util.HashMap;
+@@ -30,6 +31,7 @@ final class MheraRecipeCatalog {
+         PROCESSING,
+         WORKSHOP,
+         CANNER_ENRICH,
++        FLUID_BOTTLER,
+         COKE_KILN,
+         RECYCLER,
+         ELECTROLYZER,
+@@ -138,6 +140,11 @@ final class MheraRecipeCatalog {
+                             "mhera:canner",
+                             List.of("mhera:canner"),
+                             SourceKind.CANNER_ENRICH),
++                    blockCategory(
++                            "fluid_bottler",
++                            "fluid_bottler",
++                            List.of("mhera:fluid_bottler", "mhera:canner"),
++                            SourceKind.FLUID_BOTTLER),
+                     blockCategory(
+                             "coke_kiln",
+                             "coke_kiln",
+@@ -234,6 +241,7 @@ final class MheraRecipeCatalog {
+             case PROCESSING -> processingRecipes(category.id(), tagCache);
+             case WORKSHOP -> workshopRecipes(category.id(), tagCache);
+             case CANNER_ENRICH -> cannerEnrichRecipes(tagCache);
++            case FLUID_BOTTLER -> bottlingRecipes();
+             case COKE_KILN -> cokeKilnRecipes(tagCache);
+             case RECYCLER -> recyclerRecipes(tagCache);
+             case ELECTROLYZER -> electrolyzerRecipes();
+@@ -329,6 +337,39 @@ final class MheraRecipeCatalog {
+         return result;
+     }
+ 
++    private static List<MachineRecipe> bottlingRecipes() {
++        var recipes = new ArrayList<MachineRecipe>();
++        for (var mapping : ContainerFillingProvider.mappings()) {
++            var empty = WorkshopPlatform.itemStack(mapping.empty(), 1);
++            var filled = WorkshopPlatform.itemStack(mapping.filled(), 1);
++            if (empty.isEmpty()
++                    || filled.isEmpty()
++                    || WorkshopPlatform.fluid(mapping.fluid(), mapping.amountMb()).isEmpty())
++                continue;
++            var fluid = List.of(new FluidAmount(mapping.fluid(), mapping.amountMb()));
++            var key = mapping.filled().replace(':', '/');
++            recipes.add(
++                    new MachineRecipe(
++                            "fill/" + key,
++                            List.of(new ItemInput(null, 1, List.of(empty))),
++                            fluid,
++                            List.of(filled),
++                            List.of(),
++                            ""));
++            if (mapping.reversible()) {
++                recipes.add(
++                        new MachineRecipe(
++                                "drain/" + key,
++                                List.of(new ItemInput(null, 1, List.of(filled))),
++                                List.of(),
++                                List.of(empty),
++                                fluid,
++                                ""));
++            }
++        }
++        return recipes;
++    }
++
+     private static List<MachineRecipe> cannerEnrichRecipes(Map<String, List<Item>> tagCache) {
+         var result = new ArrayList<MachineRecipe>();
+         int idx = 0;
+diff --git a/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopInventory.java b/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopInventory.java
+index c1b7ea5a..cad5a4f1 100644
+--- a/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopInventory.java
++++ b/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopInventory.java
+@@ -114,8 +114,13 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
+         if (node.kind == WorkshopKind.ELECTROLYZER) {
+             return acceptsElectrolyzerInput(slot, stack);
+         }
++        if (node.kind == WorkshopKind.CLASSIC_CANNER && slot < 2) {
++            return WorkshopPlans.acceptsClassicPair(stack, getItem(1 - slot));
++        }
+         if (node.kind == WorkshopKind.CANNER || node.kind == WorkshopKind.SOLID_CANNER) {
+-            return WorkshopPlans.acceptsCanningInput(node.kind, node.mode, slot, stack);
++            return slot < 2
++                    && WorkshopPlans.acceptsCanningInput(
++                            node.kind, node.mode, slot, stack, getItem(1 - slot));
+         }
+         if (slot < node.kind.inputs(node.mode)) {
+             String id = WorkshopPlatform.itemId(stack);
+@@ -178,15 +183,8 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
+     }
+ 
+     static boolean acceptsBottlerInput(int slot, ItemStack stack) {
+-        return slot == 0
+-                ? WorkshopPlatform.canSupplyContainer(stack, true)
+-                : WorkshopCells.canDrain(
+-                                stack, WorkshopKind.FLUID_BOTTLER.inputVolume(), ignored -> true)
+-                        || (stack.getMaxStackSize() == 1
+-                                && WorkshopCells.canDrainPartial(
+-                                        stack,
+-                                        WorkshopKind.FLUID_BOTTLER.inputVolume(),
+-                                        ignored -> true));
++        return WorkshopContainers.accepts(
++                stack, slot == 0, WorkshopKind.FLUID_BOTTLER.outputVolume());
+     }
+ 
+     static boolean acceptsFluidFuel(WorkshopKind kind, ItemStack stack) {
+diff --git a/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopMenu.java b/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopMenu.java
+index cde47042..e18a094c 100644
+--- a/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopMenu.java
++++ b/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopMenu.java
+@@ -180,9 +180,13 @@ public final class WorkshopMenu extends DeviceAccessMenu {
+             }
+             return slot == 0 && WorkshopInventory.acceptsSpreaderFluid(item);
+         }
++        if (kind == WorkshopKind.CLASSIC_CANNER && slot < 2) {
++            return WorkshopPlans.acceptsClassicPair(item, inventory.getItem(1 - slot));
++        }
+         return slot >= 2
+                 || (kind != WorkshopKind.CANNER && kind != WorkshopKind.SOLID_CANNER)
+-                || WorkshopPlans.acceptsCanningInput(kind, mode(), slot, item);
++                || WorkshopPlans.acceptsCanningInput(
++                        kind, mode(), slot, item, inventory.getItem(1 - slot));
+     }
+ 
+     WorkshopLayout layout() {
+diff --git a/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopPlans.java b/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopPlans.java
+index 04782b85..4d8b556b 100644
+--- a/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopPlans.java
++++ b/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopPlans.java
+@@ -429,7 +429,7 @@ final class WorkshopPlans {
+         int used = 0;
+         for (int index = start; index < recipe.inputs().size(); index++) {
+             var expected = recipe.inputs().get(index);
+-            int slot = matchingSlot(node, expected, used);
++            int slot = matchingSlot(node, recipe, index, used);
+             if (slot < 0) {
+                 return null;
+             }
+@@ -439,14 +439,15 @@ final class WorkshopPlans {
+         return List.copyOf(result);
+     }
+ 
+-    private static int matchingSlot(WorkshopNode node, Stack expected, int used) {
++    private static int matchingSlot(WorkshopNode node, Recipe recipe, int ingredient, int used) {
++        var expected = recipe.inputs().get(ingredient);
+         int slots = node.kind.inputs(node.mode);
+         for (int index = 0; index < slots; index++) {
+             // Enrichment accepts an old save with its additive in slot 0.
+             int slot = node.kind == WorkshopKind.CANNER && node.mode == 3 ? 1 - index : index;
+             var item = node.inventory.getItem(slot);
+             if ((used & (1 << slot)) == 0 && item.getCount() >= expected.count()) {
+-                if (matches(item, expected)) {
++                if (matches(item, expected) && acceptsStack(recipe, ingredient, item)) {
+                     return slot;
+                 }
+             }
+@@ -454,28 +455,56 @@ final class WorkshopPlans {
+         return -1;
+     }
+ 
+-    static boolean acceptsCanningInput(WorkshopKind kind, int mode, int slot, ItemStack item) {
+-        if (slot >= kind.inputs(mode) || item.isEmpty()) return false;
++    private static boolean acceptsStack(Recipe recipe, int ingredient, ItemStack item) {
++        return (recipe.value(WorkshopRecipe.DEFAULT_CANNING_INPUTS) & (1 << ingredient)) == 0
++                || WorkshopContainers.plain(item);
++    }
++
++    // Classic manual slots are intentionally unordered (including the coal-fuel path).
++    static boolean acceptsClassicPair(ItemStack item, ItemStack other) {
++        if (other.isEmpty()) return true;
++        boolean guarded = false;
++        for (var recipe : WorkshopRecipes.forType(WorkshopRecipeRegistry.CANNER_BOTTLE)) {
++            if (recipe.inputs().size() != 2) continue;
++            for (int index = 0; index < 2; index++) {
++                if (!matches(item, recipe.inputs().get(index))
++                        || !matches(other, recipe.inputs().get(1 - index))) continue;
++                if (acceptsStack(recipe, index, item) && acceptsStack(recipe, 1 - index, other))
++                    return true;
++                guarded = true;
++            }
++        }
++        return !guarded;
++    }
++
++    // The same food may still be a valid input to an unguarded tin-can recipe. Only narrow
++    // admission when the other slot selects a guarded pair, regardless of insertion order.
++    static boolean acceptsCanningInput(
++            WorkshopKind kind, int mode, int slot, ItemStack item, ItemStack other) {
++        if (slot < 0 || slot >= kind.inputs(mode) || item.isEmpty()) return false;
+         if (kind == WorkshopKind.CANNER) {
+-            if (mode == 1 || mode == 3 && slot == 0)
+-                return WorkshopPlatform.canSupplyContainer(item, true);
+-            if (mode == 2)
+-                return WorkshopCells.canDrain(item, kind.outputVolume(), ignored -> true)
+-                        || (item.getMaxStackSize() == 1
+-                                && WorkshopCells.canDrainPartial(
+-                                        item, kind.outputVolume(), ignored -> true));
++            if (mode == 1 || mode == 2)
++                return WorkshopContainers.accepts(item, mode == 1, kind.outputVolume());
++            if (mode == 3 && slot == 0) return WorkshopPlatform.canSupplyContainer(item, true);
+         }
+         int ingredient = kind == WorkshopKind.SOLID_CANNER ? 1 - slot : slot;
+-        if ("canner_bottle".equals(kind.recipes(mode))
+-                && ingredient == 1
+-                && cannedServings(item) > 0) {
+-            return true;
++        boolean canning = WorkshopRecipeRegistry.CANNER_BOTTLE.equals(kind.recipes(mode));
++        boolean fallback = canning && ingredient == 1 && cannedServings(item) > 0;
++        boolean guarded = false;
++        for (var recipe : WorkshopRecipes.forType(kind.recipes(mode))) {
++            if (ingredient >= recipe.inputs().size()
++                    || !matches(item, recipe.inputs().get(ingredient))) continue;
++            boolean valid = acceptsStack(recipe, ingredient, item);
++            if (canning
++                    && !other.isEmpty()
++                    && recipe.inputs().size() == 2
++                    && matches(other, recipe.inputs().get(1 - ingredient))) {
++                if (valid && acceptsStack(recipe, 1 - ingredient, other)) return true;
++                guarded = true;
++            }
++            fallback |= valid;
+         }
+-        return WorkshopRecipes.forType(kind.recipes(mode)).stream()
+-                .anyMatch(
+-                        recipe ->
+-                                ingredient < recipe.inputs().size()
+-                                        && matches(item, recipe.inputs().get(ingredient)));
++        return !guarded && fallback;
+     }
+ 
+     static boolean rejectsFilledEmptyCell(String itemId, String expectedId, boolean containsFluid) {
+@@ -530,7 +559,8 @@ final class WorkshopPlans {
+                 yield (slot == 0
+                                 ? id.equals("mhera:coalfuel_cell")
+                                 : id.equals("mhera:empty_fuel_can"))
+-                        || acceptsCanningInput(node.kind, node.mode, slot, item);
++                        || acceptsCanningInput(
++                                node.kind, node.mode, slot, item, node.inventory.getItem(1 - slot));
+             }
+             default -> storedInput(node.kind, node.mode, item);
+         };
+@@ -583,15 +613,7 @@ final class WorkshopPlans {
+         if (item.isEmpty()) {
+             return null;
+         }
+-        ContainerResult moved;
+-        if (filling) {
+-            moved = WorkshopPlatform.fillContainer(node.inlet, item);
+-        } else {
+-            moved = WorkshopPlatform.drainWholeContainer(node.outlet, item);
+-            if (moved == null && item.getMaxStackSize() == 1) {
+-                moved = WorkshopPlatform.drainPartialContainer(node.outlet, item);
+-            }
+-        }
++        var moved = WorkshopContainers.simulate(filling ? node.inlet : node.outlet, item, filling);
+         if (moved == null || moved.stack().isEmpty()) {
+             return null;
+         }
+diff --git a/src/neoforge/shared/src/main/java/com/machinera/mhera/compat/MheraRecipeCatalog.java b/src/neoforge/shared/src/main/java/com/machinera/mhera/compat/MheraRecipeCatalog.java
+index 57ff430d..9487f19c 100644
+--- a/src/neoforge/shared/src/main/java/com/machinera/mhera/compat/MheraRecipeCatalog.java
++++ b/src/neoforge/shared/src/main/java/com/machinera/mhera/compat/MheraRecipeCatalog.java
+@@ -9,6 +9,7 @@ import com.machinera.mhera.content.ProcessingMachine;
+ import com.machinera.mhera.content.RecyclerRules;
+ import com.machinera.mhera.content.ThermalProcessRegistry;
+ import com.machinera.mhera.content.UuValues;
++import com.machinera.mhera.industrial.ContainerFillingProvider;
+ import com.machinera.mhera.industrial.WorkshopPlatform;
+ import java.util.ArrayList;
+ import java.util.HashMap;
+@@ -30,6 +31,7 @@ final class MheraRecipeCatalog {
+         PROCESSING,
+         WORKSHOP,
+         CANNER_ENRICH,
++        FLUID_BOTTLER,
+         COKE_KILN,
+         RECYCLER,
+         ELECTROLYZER,
+@@ -138,6 +140,11 @@ final class MheraRecipeCatalog {
+                             "mhera:canner",
+                             List.of("mhera:canner"),
+                             SourceKind.CANNER_ENRICH),
++                    blockCategory(
++                            "fluid_bottler",
++                            "fluid_bottler",
++                            List.of("mhera:fluid_bottler", "mhera:canner"),
++                            SourceKind.FLUID_BOTTLER),
+                     blockCategory(
+                             "coke_kiln",
+                             "coke_kiln",
+@@ -234,6 +241,7 @@ final class MheraRecipeCatalog {
+             case PROCESSING -> processingRecipes(category.id(), tagCache);
+             case WORKSHOP -> workshopRecipes(category.id(), tagCache);
+             case CANNER_ENRICH -> cannerEnrichRecipes(tagCache);
++            case FLUID_BOTTLER -> bottlingRecipes();
+             case COKE_KILN -> cokeKilnRecipes(tagCache);
+             case RECYCLER -> recyclerRecipes(tagCache);
+             case ELECTROLYZER -> electrolyzerRecipes();
+@@ -329,6 +337,39 @@ final class MheraRecipeCatalog {
+         return result;
+     }
+ 
++    private static List<MachineRecipe> bottlingRecipes() {
++        var recipes = new ArrayList<MachineRecipe>();
++        for (var mapping : ContainerFillingProvider.mappings()) {
++            var empty = WorkshopPlatform.itemStack(mapping.empty(), 1);
++            var filled = WorkshopPlatform.itemStack(mapping.filled(), 1);
++            if (empty.isEmpty()
++                    || filled.isEmpty()
++                    || WorkshopPlatform.fluid(mapping.fluid(), mapping.amountMb()).isEmpty())
++                continue;
++            var fluid = List.of(new FluidAmount(mapping.fluid(), mapping.amountMb()));
++            var key = mapping.filled().replace(':', '/');
++            recipes.add(
++                    new MachineRecipe(
++                            "fill/" + key,
++                            List.of(new ItemInput(null, 1, List.of(empty))),
++                            fluid,
++                            List.of(filled),
++                            List.of(),
++                            ""));
++            if (mapping.reversible()) {
++                recipes.add(
++                        new MachineRecipe(
++                                "drain/" + key,
++                                List.of(new ItemInput(null, 1, List.of(filled))),
++                                List.of(),
++                                List.of(empty),
++                                fluid,
++                                ""));
++            }
++        }
++        return recipes;
++    }
++
+     private static List<MachineRecipe> cannerEnrichRecipes(Map<String, List<Item>> tagCache) {
+         var result = new ArrayList<MachineRecipe>();
+         int idx = 0;
+diff --git a/src/test/src/test/java/com/machinera/mhera/content/EcosystemAuditRegressionTest.java b/src/test/src/test/java/com/machinera/mhera/content/EcosystemAuditRegressionTest.java
+index 79860fad..de2e1873 100644
+--- a/src/test/src/test/java/com/machinera/mhera/content/EcosystemAuditRegressionTest.java
++++ b/src/test/src/test/java/com/machinera/mhera/content/EcosystemAuditRegressionTest.java
+@@ -773,6 +773,8 @@ class EcosystemAuditRegressionTest {
+                     assertNotNull(jar.getJarEntry(compat), target + ": missing " + compat);
+                 }
+                 String wthit = readEntry(jar, "wthit_plugins.json");
++                assertTrue(wthit.contains("\"entrypoints\""), target);
++                assertFalse(wthit.contains("\"initializer\""), target);
+                 assertTrue(wthit.contains("MheraWthitCommonPlugin"), target);
+                 assertTrue(wthit.contains("MheraWthitClientPlugin"), target);
+             }
+diff --git a/src/common/src/main/java/com/machinera/mhera/industrial/ContainerFillingProvider.java b/src/common/src/main/java/com/machinera/mhera/industrial/ContainerFillingProvider.java
+new file mode 100644
+index 00000000..90dee7e7
+--- /dev/null
++++ b/src/common/src/main/java/com/machinera/mhera/industrial/ContainerFillingProvider.java
+@@ -0,0 +1,101 @@
++package com.machinera.mhera.industrial;
++
++import java.util.HashMap;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.regex.Pattern;
++
++/**
++ * Fixed-volume packaging for the Fluid/Solid Canning Machine and Fluid Bottling Machine only. Never
++ * attaches capabilities to foreign items. Install a complete list per owner during setup and after
++ * each recipe reload, and pass an empty list to withdraw it.
++ */
++public final class ContainerFillingProvider {
++    private static final Pattern ID = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
++    private static final Map<String, List<Mapping>> OWNERS = new LinkedHashMap<>();
++    private static volatile Index active = new Index(List.of(), Map.of(), Map.of());
++
++    private ContainerFillingProvider() {}
++
++    /** One unmodified empty item plus exactly the specified mB makes one unmodified filled item. */
++    public record Mapping(
++            String empty, String filled, String fluid, int amountMb, boolean reversible) {
++        /** Requires exact registry names and a volume within the 8,000 mB workshop tank. */
++        public Mapping {
++            checkId(empty);
++            checkId(filled);
++            checkId(fluid);
++            if (empty.equals(filled) || amountMb <= 0 || amountMb > 8000) {
++                throw new IllegalArgumentException("Invalid packaging for " + filled);
++            }
++        }
++
++        /** Tests a simulated fill (available liquid) or drain (free space and current fluid). */
++        public boolean accepts(boolean filling, String tankFluid, int availableMb) {
++            return availableMb >= amountMb
++                    && (filling
++                            ? fluid.equals(tankFluid)
++                            : reversible && (tankFluid.isEmpty() || fluid.equals(tankFluid)));
++        }
++    }
++
++    private record Index(
++            List<Mapping> entries,
++            Map<String, Map<String, Mapping>> fills,
++            Map<String, Mapping> drains) {}
++
++    private static void checkId(String id) {
++        if (id == null
++                || !ID.matcher(id).matches()
++                || "minecraft:air".equals(id)
++                || "minecraft:empty".equals(id)) {
++            throw new IllegalArgumentException("Expected a registry identifier, got " + id);
++        }
++    }
++
++    /**
++     * Atomically replaces one owner's mappings, rejecting ambiguous pairs without changing the live
++     * table.
++     */
++    public static synchronized void replace(String owner, List<Mapping> mappings) {
++        checkId(owner);
++        var next = new LinkedHashMap<>(OWNERS);
++        if (mappings.isEmpty()) next.remove(owner);
++        else next.put(owner, List.copyOf(mappings));
++        var entries = next.values().stream().flatMap(List::stream).toList();
++        var fills = new HashMap<String, Map<String, Mapping>>();
++        var drains = new HashMap<String, Mapping>();
++        for (var mapping : entries) {
++            var fluids = fills.computeIfAbsent(mapping.empty(), ignored -> new HashMap<>());
++            if (fluids.putIfAbsent(mapping.fluid(), mapping) != null
++                    || drains.putIfAbsent(mapping.filled(), mapping) != null) {
++                throw new IllegalArgumentException("Ambiguous packaging for " + mapping);
++            }
++        }
++        OWNERS.clear();
++        OWNERS.putAll(next);
++        active = new Index(entries, fills, drains);
++    }
++
++    /** Returns the immutable recipe list used by machine execution and recipe viewers. */
++    public static List<Mapping> mappings() {
++        return active.entries();
++    }
++
++    /** Whether an item has any filling recipe, even before a tank receives fluid. */
++    public static boolean canFill(String item) {
++        return active.fills().containsKey(item);
++    }
++
++    /**
++     * Returns null only for native handling. A matching mapping with insufficient liquid, room or
++     * incompatible output fluid must wait instead of attempting a partial native transfer.
++     */
++    public static Mapping lookup(String item, boolean filling, String tankFluid) {
++        var index = active;
++        return filling
++                ? index.fills().getOrDefault(item, Map.of()).get(tankFluid)
++                : index.drains().get(item);
++    }
++}
+diff --git a/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopContainers.java b/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopContainers.java
+new file mode 100644
+index 00000000..c08c55ae
+--- /dev/null
++++ b/src/minecraft/shared/src/main/java/com/machinera/mhera/industrial/WorkshopContainers.java
+@@ -0,0 +1,48 @@
++package com.machinera.mhera.industrial;
++
++import net.minecraft.world.item.ItemStack;
++
++/** Container routing local to the two bottling machines. No global capability changes. */
++final class WorkshopContainers {
++    private WorkshopContainers() {}
++
++    static boolean plain(ItemStack item) {
++        return !item.isEmpty() && WorkshopPlatform.sameItem(item, new ItemStack(item.getItem()));
++    }
++
++    static boolean accepts(ItemStack item, boolean filling, int capacity) {
++        if (item.isEmpty()) return false;
++        String id = WorkshopPlatform.itemId(item);
++        if (filling) {
++            return ContainerFillingProvider.canFill(id) && plain(item)
++                    || WorkshopPlatform.canSupplyContainer(item, true);
++        }
++        var mapping = ContainerFillingProvider.lookup(id, false, "");
++        if (mapping != null) return mapping.accepts(false, "", capacity) && plain(item);
++        return WorkshopCells.canDrain(item, capacity, ignored -> true)
++                || item.getMaxStackSize() == 1
++                        && WorkshopCells.canDrainPartial(item, capacity, ignored -> true);
++    }
++
++    static WorkshopPlans.ContainerResult simulate(
++            WorkshopNode.Tank tank, ItemStack item, boolean filling) {
++        var mapping =
++                ContainerFillingProvider.lookup(WorkshopPlatform.itemId(item), filling, tank.id);
++        if (mapping != null) {
++            int available = filling ? tank.amount : tank.capacity - tank.amount;
++            if (!mapping.accepts(filling, tank.id, available)
++                    || !plain(item)
++                    || !WorkshopPlatform.fluidExists(mapping.fluid())) return null;
++            var result = WorkshopPlatform.stack(filling ? mapping.filled() : mapping.empty(), 1);
++            return result.isEmpty()
++                    ? null
++                    : new WorkshopPlans.ContainerResult(
++                            result, new WorkshopPlans.Liquid(mapping.fluid(), mapping.amountMb()));
++        }
++        if (filling) return WorkshopPlatform.fillContainer(tank, item);
++        var moved = WorkshopPlatform.drainWholeContainer(tank, item);
++        return moved == null && item.getMaxStackSize() == 1
++                ? WorkshopPlatform.drainPartialContainer(tank, item)
++                : moved;
++    }
++}
+diff --git a/src/test/src/test/java/com/machinera/mhera/industrial/ContainerFillingProviderTest.java b/src/test/src/test/java/com/machinera/mhera/industrial/ContainerFillingProviderTest.java
+new file mode 100644
+index 00000000..4b771afc
+--- /dev/null
++++ b/src/test/src/test/java/com/machinera/mhera/industrial/ContainerFillingProviderTest.java
+@@ -0,0 +1,73 @@
++package com.machinera.mhera.industrial;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++import com.machinera.mhera.industrial.ContainerFillingProvider.Mapping;
++import java.util.List;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.Test;
++
++class ContainerFillingProviderTest {
++    static final String OWNER = "orchard:bottles";
++    static final String EMPTY = "minecraft:glass_bottle";
++    static final String FULL = "orchard:juice_bottle";
++    static final String JUICE = "orchard:juice";
++    static final Mapping RECIPE = new Mapping(EMPTY, FULL, JUICE, 250, true);
++
++    @AfterEach
++    void clear() {
++        ContainerFillingProvider.replace(OWNER, List.of());
++        ContainerFillingProvider.replace("another:owner", List.of());
++    }
++
++    @Test
++    void fixedPortionsAreExactAndDoNotTakeOverOtherFluids() {
++        ContainerFillingProvider.replace(OWNER, List.of(RECIPE));
++        assertTrue(ContainerFillingProvider.canFill(EMPTY));
++        assertNull(ContainerFillingProvider.lookup(EMPTY, true, "minecraft:water"));
++        assertNull(ContainerFillingProvider.lookup("minecraft:bucket", true, JUICE));
++        var fill = ContainerFillingProvider.lookup(EMPTY, true, JUICE);
++        assertEquals(RECIPE, fill);
++        assertFalse(fill.accepts(true, JUICE, 249));
++        assertTrue(fill.accepts(true, JUICE, 250));
++        assertTrue(fill.accepts(true, JUICE, 500));
++        assertFalse(fill.accepts(true, "", 500));
++        var drain = ContainerFillingProvider.lookup(FULL, false, "");
++        assertEquals(RECIPE, drain);
++        assertFalse(drain.accepts(false, "", 249));
++        assertFalse(drain.accepts(false, "minecraft:water", 500));
++        assertTrue(drain.accepts(false, "", 250));
++        assertTrue(drain.accepts(false, JUICE, 250));
++    }
++
++    @Test
++    void collisionsAreAtomicAndOwnersCanBeRemovedIndependently() {
++        ContainerFillingProvider.replace(OWNER, List.of(RECIPE));
++        var other = new Mapping(EMPTY, "another:bottle", "another:juice", 250, false);
++        ContainerFillingProvider.replace("another:owner", List.of(other));
++        assertThrows(
++                IllegalArgumentException.class,
++                () ->
++                        ContainerFillingProvider.replace(
++                                OWNER,
++                                List.of(new Mapping(EMPTY, FULL, other.fluid(), 250, true))));
++        assertThrows(
++                IllegalArgumentException.class,
++                () ->
++                        ContainerFillingProvider.replace(
++                                OWNER,
++                                List.of(new Mapping(EMPTY, other.filled(), JUICE, 250, true))));
++        assertEquals(List.of(RECIPE, other), ContainerFillingProvider.mappings());
++        ContainerFillingProvider.replace(OWNER, List.of());
++        assertNull(ContainerFillingProvider.lookup(FULL, false, ""));
++        assertTrue(ContainerFillingProvider.canFill(EMPTY));
++        assertFalse(
++                ContainerFillingProvider.lookup(other.filled(), false, "")
++                        .accepts(false, "", 1000));
++        assertThrows(
++                IllegalArgumentException.class, () -> new Mapping(EMPTY, FULL, JUICE, 0, true));
++        assertThrows(
++                IllegalArgumentException.class,
++                () -> new Mapping("#tag:bottles", FULL, JUICE, 250, true));
++    }
++}

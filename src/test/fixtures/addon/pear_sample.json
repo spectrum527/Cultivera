@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "orchard:pear_sample",
+  "kind": "sample",
+  "requires": [
+    "orchard"
+  ],
+  "input": "orchard:pear",
+  "eu_per_tick_per_copy": 16,
+  "water_mb": 250,
+  "booster_mb": 100,
+  "ticks": 300,
+  "outputs": [
+    1,
+    3
+  ],
+  "preserve_sample": true
+}

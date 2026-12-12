@@ -1,0 +1,28 @@
+{
+  "id": "juicer",
+  "category": "production",
+  "order": 17,
+  "title": "榨汁机",
+  "summary": "每份鲜果、蔬菜或植物制品按表出汁。原料容器另行退回。",
+  "icon": "cvera:juicer",
+  "item_bindings": [
+    "cvera:juicer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "每份鲜果、蔬菜或植物制品按表出汁。原料容器另行退回。 耐压 32 EU/包。基础功耗 4 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。另支持与液槽方向相符的流体抽入或弹出升级。关联设备 §<link;mhera:canner#overview;装罐机>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:juicer",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "can_shaper",
+  "category": "production",
+  "order": 16,
+  "title": "Can Shaper",
+  "summary": "Forms one reusable empty can from a tin or iron casing. Use the empty can in a canner with one eligible food.",
+  "icon": "cvera:can_shaper",
+  "item_bindings": [
+    "cvera:can_shaper"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Forms one reusable empty can from a tin or iron casing. Use the empty can in a canner with one eligible food. Voltage limit 32 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;mhera:solid_canner#overview;Solid Canner>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:can_shaper",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "orchard:millet",
+  "requires": [
+    "orchard"
+  ],
+  "kind": "porridge",
+  "grain": {
+    "item": "orchard:millet",
+    "count": 2
+  },
+  "water_mb": 500,
+  "fluid": "orchard:millet_porridge",
+  "amount_mb": 500,
+  "bowl": "orchard:millet_bowl",
+  "nutrition": {
+    "hunger": 4,
+    "saturation_tenths": 48
+  },
+  "effect": "farmersdelight:comfort",
+  "duration": 600
+}

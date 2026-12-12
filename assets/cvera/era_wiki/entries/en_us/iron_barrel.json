@@ -1,0 +1,28 @@
+{
+  "id": "iron_barrel",
+  "category": "production",
+  "order": 21,
+  "title": "Iron Barrel",
+  "summary": "Seals up to four identical batches at once. Each round takes 4,500 ticks. Empty the last batch before refilling.",
+  "icon": "cvera:iron_barrel",
+  "item_bindings": [
+    "cvera:iron_barrel"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Seals up to four identical batches at once. Each round takes 4,500 ticks. Empty the last batch before refilling. No power or upgrades. Related equipment §<link;cvera:barrel#overview;Barrel>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:iron_barrel",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

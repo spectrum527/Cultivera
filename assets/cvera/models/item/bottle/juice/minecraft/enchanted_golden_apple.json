@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cvera:item/bottle/juice/minecraft/enchanted_golden_apple"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cvera:item/can/cvera/roasted_corn"
+  }
+}

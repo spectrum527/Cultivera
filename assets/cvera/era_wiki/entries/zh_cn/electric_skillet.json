@@ -1,0 +1,28 @@
+{
+  "id": "electric_skillet",
+  "category": "production",
+  "order": 15,
+  "title": "全自动电煎锅",
+  "summary": "逐件运行农夫乐事煎锅接受的营火配方。600 刻配方以普通热源为例需 120 刻。",
+  "icon": "cvera:electric_skillet",
+  "item_bindings": [
+    "cvera:electric_skillet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "逐件运行农夫乐事煎锅接受的营火配方。600 刻配方以普通热源为例需 120 刻。 电力和升级由下方的底座提供。耐压 32 EU/包。基础功耗 8 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;cvera:kitchen_base#overview;厨房机器供电底座>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:electric_skillet",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

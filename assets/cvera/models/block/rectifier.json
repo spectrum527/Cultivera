@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/rectifier",
+    "top": "cvera:block/rectifier_top",
+    "side": "cvera:block/rectifier_side"
+  }
+}

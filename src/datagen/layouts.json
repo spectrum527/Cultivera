@@ -1,0 +1,251 @@
+{
+  "organic_chamber": {
+    "size": [176, 192],
+    "status": "模式与本轮净产量",
+    "slots": [
+      {"role":"sample","x":74,"y":26,"cols":1,"rows":1},
+      {"role":"soil_kept","x":74,"y":54,"cols":1,"rows":1},
+      {"role":"output","x":124,"y":26,"cols":1,"rows":1},
+      {"role":"output","x":124,"y":54,"cols":1,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"water","x":28,"y":22,"w":14,"h":54},
+      {"role":"booster","x":50,"y":22,"w":14,"h":54},
+      {"role":"progress","x":94,"y":40,"w":24,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "soil_enricher": {
+    "size": [176, 192],
+    "status": "增效模式",
+    "slots": [
+      {"role":"dirt","x":58,"y":26,"cols":1,"rows":1},
+      {"role":"nutrient","x":58,"y":54,"cols":1,"rows":1},
+      {"role":"output","x":118,"y":40,"cols":1,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"booster","x":30,"y":22,"w":14,"h":54},
+      {"role":"progress","x":81,"y":42,"w":30,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "kitchen_base": {
+    "size": [176, 192],
+    "status": "底座状态与面配置",
+    "slots": [
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"dock","x":39,"y":26,"w":86,"h":44},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "electric_pot": {
+    "size": [176, 216],
+    "status": "锁定配方与餐具状态",
+    "slots": [
+      {"role":"ingredient","x":28,"y":22,"cols":3,"rows":2},
+      {"role":"holding","x":88,"y":22,"cols":1,"rows":1},
+      {"role":"dish","x":88,"y":46,"cols":1,"rows":1},
+      {"role":"output","x":122,"y":34,"cols":1,"rows":1},
+      {"role":"remainder","x":28,"y":80,"cols":6,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":134,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":192,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"progress","x":107,"y":36,"w":12,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":106,"w":110,"h":15}
+    ]
+  },
+  "electric_board": {
+    "size": [176, 192],
+    "status": "工具与配方",
+    "slots": [
+      {"role":"ingredient","x":32,"y":24,"cols":1,"rows":1},
+      {"role":"tool","x":32,"y":53,"cols":1,"rows":1},
+      {"role":"output","x":98,"y":22,"cols":2,"rows":2},
+      {"role":"remainder","x":69,"y":62,"cols":1,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"progress","x":54,"y":31,"w":30,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "electric_skillet": {
+    "size": [176, 192],
+    "status": "煎制配方",
+    "slots": [
+      {"role":"ingredient","x":32,"y":39,"cols":1,"rows":1},
+      {"role":"output","x":111,"y":24,"cols":1,"rows":1},
+      {"role":"remainder","x":111,"y":55,"cols":1,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"progress","x":60,"y":40,"w":28,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "can_shaper": {
+    "size": [176, 192],
+    "status": "外壳与出罐",
+    "slots": [
+      {"role":"casing","x":32,"y":40,"cols":1,"rows":1},
+      {"role":"output","x":112,"y":40,"cols":1,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"progress","x":60,"y":40,"w":28,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "juicer": {
+    "size": [176, 192],
+    "status": "榨汁与补水",
+    "slots": [
+      {"role":"ingredient","x":52,"y":38,"cols":1,"rows":1},
+      {"role":"remainder","x":96,"y":59,"cols":1,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"water","x":28,"y":22,"w":14,"h":54},
+      {"role":"juice","x":124,"y":22,"w":14,"h":54},
+      {"role":"progress","x":79,"y":36,"w":28,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "food_processor": {
+    "size": [176, 192],
+    "status": "干磨或制酱",
+    "slots": [
+      {"role":"ingredient","x":32,"y":38,"cols":1,"rows":1},
+      {"role":"powder","x":95,"y":24,"cols":1,"rows":1},
+      {"role":"remainder","x":95,"y":55,"cols":1,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"sauce","x":124,"y":22,"w":14,"h":54},
+      {"role":"progress","x":57,"y":40,"w":28,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "porridge_cooker": {
+    "size": [176, 192],
+    "status": "谷物与盛粥",
+    "slots": [
+      {"role":"grain","x":53,"y":38,"cols":1,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"water","x":28,"y":22,"w":14,"h":54},
+      {"role":"porridge","x":124,"y":22,"w":14,"h":54},
+      {"role":"progress","x":78,"y":40,"w":28,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "barrel": {
+    "size": [176, 192],
+    "status": "目标品质与开阀",
+    "slots": [
+      {"role":"ingredient","x":45,"y":26,"cols":1,"rows":2},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"water","x":18,"y":22,"w":14,"h":54},
+      {"role":"wine","x":134,"y":22,"w":14,"h":54},
+      {"role":"rounds","x":74,"y":30,"w":48,"h":28},
+      {"role":"status","x":18,"y":82,"w":140,"h":15}
+    ]
+  },
+  "iron_barrel": {
+    "size": [176, 192],
+    "status": "批量、目标品质与开阀",
+    "slots": [
+      {"role":"ingredient","x":45,"y":26,"cols":1,"rows":2},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"water","x":18,"y":22,"w":14,"h":54},
+      {"role":"wine","x":134,"y":22,"w":14,"h":54},
+      {"role":"rounds","x":74,"y":30,"w":48,"h":28},
+      {"role":"status","x":18,"y":82,"w":140,"h":15}
+    ]
+  },
+  "distiller": {
+    "size": [176, 192],
+    "status": "蒸馏与品质",
+    "slots": [
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"base_wine","x":40,"y":22,"w":14,"h":54},
+      {"role":"spirit","x":114,"y":22,"w":14,"h":54},
+      {"role":"progress","x":70,"y":40,"w":28,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  },
+  "rectifier": {
+    "size": [176, 192],
+    "status": "精馏与产量",
+    "slots": [
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"finished_wine","x":40,"y":22,"w":14,"h":54},
+      {"role":"ethanol","x":114,"y":22,"w":14,"h":54},
+      {"role":"progress","x":70,"y":40,"w":28,"h":12},
+      {"role":"energy","x":11,"y":22,"w":8,"h":48},
+      {"role":"status","x":28,"y":82,"w":110,"h":15}
+    ]
+  }
+}

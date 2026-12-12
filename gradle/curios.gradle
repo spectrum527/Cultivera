@@ -1,0 +1,41 @@
+// Curios remains optional at runtime. The compile-time API is pinned to the audited build.
+import java.security.MessageDigest
+
+def pins = [
+    '1.19.2': ['uUAY30IE', '8f0d645f03f5472a823597a1fe8369aedca89b67058f1cfa9786a0a04767afc6'],
+    '1.20.1': ['IPQlZkz1', '1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f'],
+    '1.21.1': ['KJsZIQrT', '5ae6703ac25a5cfb138ce34924799b642021c8109aacef578e899e8591d67a3e']
+][project.name]
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'CultiveraCuriosApi'
+                url = 'https://api.modrinth.com/maven'
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeModule('maven.modrinth', 'curios') }
+    }
+}
+configurations {
+    curiosApi {
+        canBeConsumed = false
+        canBeResolved = true
+        transitive = false
+    }
+}
+def provided = providers.gradleProperty('cvera.curios')
+if (!provided.isPresent()) {
+    dependencies.add('curiosApi', "maven.modrinth:curios:${pins[0]}")
+    configurations.compileOnly.extendsFrom(configurations.curiosApi)
+}
+tasks.named('verifyMods') {
+    doLast {
+        def jar = provided.isPresent() ? rootProject.file(provided.get()) : configurations.curiosApi.singleFile
+        def sha = MessageDigest.getInstance('SHA-256').digest(jar.bytes).encodeHex().toString()
+        if (sha != pins[1]) throw new GradleException("Expected Curios ${pins[0]} for ${project.name}, got ${jar.name} with SHA-256 $sha")
+        logger.lifecycle("${project.name} Curios ${pins[0]} ${provided.isPresent() ? 'enabled' : 'compile only'} $sha")
+    }
+}

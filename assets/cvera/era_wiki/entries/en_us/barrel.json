@@ -1,0 +1,28 @@
+{
+  "id": "barrel",
+  "category": "production",
+  "order": 20,
+  "title": "Barrel",
+  "summary": "Seal four grapes with 1,000 mB of water. Wait one to three rounds. Drawing any wine fixes the grade of the rest.",
+  "icon": "cvera:barrel",
+  "item_bindings": [
+    "cvera:barrel"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Seal four grapes with 1,000 mB of water. Wait one to three rounds. Drawing any wine fixes the grade of the rest. No power or upgrades. Related equipment §<link;cvera:distiller#overview;Distiller>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:barrel",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

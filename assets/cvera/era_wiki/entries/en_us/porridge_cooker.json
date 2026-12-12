@@ -1,0 +1,28 @@
+{
+  "id": "porridge_cooker",
+  "category": "production",
+  "order": 19,
+  "title": "Porridge Cooker",
+  "summary": "Cook two portions of the same grain in 500 mB of water. Draw a 250 mB serving from the output face with a bowl.",
+  "icon": "cvera:porridge_cooker",
+  "item_bindings": [
+    "cvera:porridge_cooker"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cook two portions of the same grain in 500 mB of water. Draw a 250 mB serving from the output face with a bowl. Voltage limit 32 EU per packet. Base draw 8 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;cvera:meal_flask#overview;Meal Flask>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:porridge_cooker",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "soil_enricher",
+  "category": "production",
+  "order": 11,
+  "title": "育肥机",
+  "summary": "消耗 1 泥土和 1 腐肉或骨粉，得到 1 块沃土。另投 100 mB 增效液得到 2 块。",
+  "icon": "cvera:soil_enricher",
+  "item_bindings": [
+    "cvera:soil_enricher"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "消耗 1 泥土和 1 腐肉或骨粉，得到 1 块沃土。另投 100 mB 增效液得到 2 块。 耐压 32 EU/包。基础功耗 4 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。另支持与液槽方向相符的流体抽入或弹出升级。关联设备 §<link;cvera:organic_chamber#overview;有机培育仓>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:soil_enricher",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

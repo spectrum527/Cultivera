@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "orchard:mulberry_bottle",
+  "requires": [
+    "orchard"
+  ],
+  "kind": "container",
+  "empty": "minecraft:glass_bottle",
+  "filled": "orchard:mulberry_juice_bottle",
+  "fluid": "orchard:mulberry_juice",
+  "amount_mb": 250,
+  "reversible": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "kitchen_base",
+  "category": "production",
+  "order": 12,
+  "title": "Kitchen Base",
+  "summary": "Powers a single appliance directly above it. Insert batteries and upgrades here. Removing the base pauses processing.",
+  "icon": "cvera:kitchen_base",
+  "item_bindings": [
+    "cvera:kitchen_base"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Powers a single appliance directly above it. Insert batteries and upgrades here. Removing the base pauses processing. Voltage limit 32 EU per packet. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;cvera:electric_pot#overview;Electric Pot>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:kitchen_base",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

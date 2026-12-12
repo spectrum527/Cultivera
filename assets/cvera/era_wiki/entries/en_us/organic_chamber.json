@@ -1,0 +1,28 @@
+{
+  "id": "organic_chamber",
+  "category": "production",
+  "order": 10,
+  "title": "Organic Chamber",
+  "summary": "Keep one dirt block and one plain sample. Every 300 ticks, 250 mB of water yields one copy. A full booster dose adds two copies at triple power.",
+  "icon": "cvera:organic_chamber",
+  "item_bindings": [
+    "cvera:organic_chamber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Keep one dirt block and one plain sample. Every 300 ticks, 250 mB of water yields one copy. A full booster dose adds two copies at triple power. Voltage limit 512 EU per packet. Base draw 16 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;cvera:juicer#overview;Juicer>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:organic_chamber",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

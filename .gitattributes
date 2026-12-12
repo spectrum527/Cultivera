@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.ogg binary
+*.jar binary
+*.nbt binary
+gradlew.bat text eol=crlf
+# Preserve the single space on empty context lines in unified diffs.
+docs/patches/*.patch text eol=lf whitespace=-blank-at-eol

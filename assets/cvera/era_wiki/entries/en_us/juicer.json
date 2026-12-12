@@ -1,0 +1,28 @@
+{
+  "id": "juicer",
+  "category": "production",
+  "order": 17,
+  "title": "Juicer",
+  "summary": "Press two grapes into 250 mB of juice. Some dry ingredients require water. Keep room for returned bowls and sticks.",
+  "icon": "cvera:juicer",
+  "item_bindings": [
+    "cvera:juicer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Press two grapes into 250 mB of juice. Some dry ingredients require water. Keep room for returned bowls and sticks. Voltage limit 32 EU per packet. Base draw 4 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;mhera:canner#overview;Canner>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:juicer",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

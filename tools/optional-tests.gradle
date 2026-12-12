@@ -1,0 +1,38 @@
+// Invoked with -I by test_optional.py. Avoid sharing classes, metadata and worlds with base runs.
+gradle.beforeProject { target ->
+    def scenario = target.providers.gradleProperty('cvera.scenario').get()
+    if (!(scenario ==~ /[a-z0-9_-]{1,64}/)) throw new GradleException('Invalid scenario')
+    def parent = new File(target.rootProject.projectDir, "build/optional-qa/$scenario")
+    def suffix = target.path == ':' ? 'root' : target.path.substring(1).replace(':','/')
+    target.layout.buildDirectory.set(new File(parent, suffix))
+}
+gradle.projectsEvaluated {
+    rootProject.subprojects.findAll { it.name in ['1.19.2', '1.20.1', '1.21.1'] }.each { target ->
+        if (!target.providers.gradleProperty('cvera.qa').get().toBoolean()) throw new GradleException('QA source set required')
+        target.sourceSets.main.java.srcDir rootProject.file("src/qa/optional/shared/src/main/java")
+        target.sourceSets.main.java.srcDir rootProject.file("src/qa/optional/${target.parent.name}/src/main/java")
+        target.sourceSets.main.java.exclude('**/qa/RouteTest.java','**/machine/MachineNetwork*.java')
+        def loader = target.parent.name == 'forge' ? target.legacyForge : target.neoForge
+        loader.runs.gameTestServer {
+            systemProperty 'cvera.migration', target.providers.gradleProperty('cvera.migration').getOrElse('')
+            ['curios','cookery','tavern','ecolera','jade','top','wthit'].each { key ->
+                systemProperty "cvera.expect.$key", target.providers.gradleProperty("cvera.$key").isPresent().toString()
+            }
+        }
+    }
+}
+
+gradle.projectsEvaluated {
+    def snapshot = rootProject.providers.gradleProperty('cvera.snapshot').orNull
+    if (snapshot == null) return
+    if (!(snapshot ==~ /[a-z0-9_-]{1,64}/)) throw new GradleException('Invalid fixture name')
+    def source = rootProject.file('src').toPath()
+    def copy = rootProject.file("build/optional-qa/$snapshot/sources").toPath()
+    rootProject.subprojects.findAll { it.name in ['common','1.19.2', '1.20.1', '1.21.1'] }.each { target ->
+        [target.sourceSets.main.java, target.sourceSets.main.resources].each { group ->
+            group.setSrcDirs(group.srcDirs.collect { dir ->
+                dir.toPath().startsWith(source) ? copy.resolve(source.relativize(dir.toPath())).toFile() : dir
+            })
+        }
+    }
+}

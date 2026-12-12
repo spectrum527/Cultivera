@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cvera:item/bottle/juice/kaleidoscope_cookery/candied_sweet_berry_skewer"
+  }
+}

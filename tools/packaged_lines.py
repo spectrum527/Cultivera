@@ -1,0 +1,162 @@
+"""Exercise the production JARs using only a new world's dedicated server console."""
+
+
+def fixtures(mc):
+    """Initial and expected block data, validated by the game's own NBT matcher."""
+
+    def stack(item, count=1, slot=None):
+        key = f"count:{count}" if mc == "1.21.1" else f"Count:{count}b"
+        position = "" if slot is None else f"Slot:{slot}b,"
+        return "{" + position + f'id:"{item}",' + key + "}"
+
+    def states(machine, energy, items, extra):
+        parts = ",".join(f'"{key}":{value}' for key, value in items.items())
+        return (
+            '{cvera:{version:1,machine:"'
+            + machine
+            + '",energy:'
+            + str(energy)
+            + "d,inventory:{"
+            + parts
+            + "}"
+            + ("," + extra if extra else "")
+            + "}}"
+        )
+
+    def machine(x, path, energy, inputs, outputs, first="", final="", height=295):
+        return (
+            f"{x} {height} 3",
+            "cvera:" + path,
+            states(path, energy, inputs, first),
+            states(path, 0, outputs, final),
+        )
+
+    def canner(x, items, product, mode=0, fluid=""):
+        suffix = ",mhera_input_fluid:" + fluid if fluid else ""
+        initial = (
+            "{mhera_energy:100d,mhera_mode:"
+            + str(mode)
+            + ",Items:["
+            + ",".join(items)
+            + "]"
+            + suffix
+            + "}"
+        )
+        final = "{mhera_energy:0d,Items:[" + product + "]}"
+        return f"{x} 295 3", "mhera:canner", initial, final
+
+    grapes = {0: stack("cvera:grape"), 1: stack("minecraft:dirt")}
+    tomato = stack("farmersdelight:tomato")
+    carrot = stack("minecraft:golden_carrot", slot=1)
+    water = 'fluid0:"minecraft:water",amount0:250'
+    return [
+        machine(
+            1,
+            "organic_chamber",
+            4800,
+            grapes,
+            {**grapes, 2: stack("cvera:grape")},
+            water,
+            "amount0:0",
+        ),
+        machine(
+            2,
+            "organic_chamber",
+            14400,
+            grapes,
+            {**grapes, 2: stack("cvera:grape", 3)},
+            water + ',fluid1:"mhera:fertilizer_slurry",amount1:100',
+            "amount0:0,amount1:0",
+        ),
+        machine(
+            3,
+            "can_shaper",
+            320,
+            {0: stack("mhera:tin_casing")},
+            {1: stack("cvera:empty_can")},
+        ),
+        machine(
+            4,
+            "juicer",
+            320,
+            {0: stack("cvera:grape", 2)},
+            {},
+            final='fluid1:"cvera:juice/cvera/grape",amount1:250',
+        ),
+        machine(5, "kitchen_base", 600, {}, {}),
+        machine(
+            5,
+            "electric_pot",
+            0,
+            {0: tomato, 1: tomato, 7: stack("minecraft:bowl")},
+            {8: stack("farmersdelight:tomato_sauce")},
+            height=296,
+        ),
+        machine(
+            6,
+            "food_processor",
+            600,
+            {0: stack("minecraft:wheat")},
+            {1: stack("cvera:wheat_flour")},
+            "mode:1",
+        ),
+        machine(
+            7,
+            "rectifier",
+            320,
+            {},
+            {},
+            'fluid0:"cvera:wine/red_wine/young",amount0:250',
+            'amount0:0,fluid1:"cvera:ethanol",amount1:40',
+        ),
+        canner(
+            8,
+            [stack("minecraft:glass_bottle", slot=0)],
+            stack("cvera:bottle/juice/cvera/grape", slot=9),
+            1,
+            '{FluidName:"cvera:juice/cvera/grape",Amount:250}',
+        ),
+        canner(
+            9,
+            [stack("cvera:empty_can", slot=0), carrot],
+            stack("cvera:can/minecraft/golden_carrot", slot=9),
+        ),
+        canner(
+            10,
+            [stack("mhera:tin_can", 6, 0), carrot],
+            stack("mhera:filled_tin_can", 6, 9),
+        ),
+    ]
+
+
+def install(mc, send):
+    for pos, block, initial, _ in fixtures(mc):
+        send(f"setblock {pos} {block}{initial}")
+    send("say CVERA_PRODUCTION_READY")
+
+
+def check(mc, send):
+    for i, (pos, block, _, expected) in enumerate(fixtures(mc)):
+        send(f"data get block {pos}")
+        conditions = f"if block {pos} {block}{expected}"
+        if block == "mhera:canner":
+            conditions += f" unless data block {pos} mhera_input_fluid unless data block {pos} Items[1]"
+        elif block not in ("cvera:organic_chamber", "cvera:kitchen_base"):
+            conditions += f' unless data block {pos} cvera.inventory."0"'
+            if block == "cvera:electric_pot":
+                for slot in (1, 6, 7):
+                    conditions += f' unless data block {pos} cvera.inventory."{slot}"'
+        send(f"execute {conditions} run say CVERA_PRODUCTION_OK_{i:02}")
+    send("say CVERA_PRODUCTION_FINISHED")
+
+
+def verify(mc, body):
+    missing = [
+        f"{pos} {block}"
+        for i, (pos, block, _, _) in enumerate(fixtures(mc))
+        if f"[Server] CVERA_PRODUCTION_OK_{i:02}" not in body
+    ]
+    if missing:
+        raise RuntimeError(
+            "Missing in-game production outputs for " + ", ".join(missing)
+        )

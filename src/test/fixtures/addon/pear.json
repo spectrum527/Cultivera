@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "orchard:pear",
+  "kind": "food",
+  "requires": [
+    "orchard"
+  ],
+  "input": "orchard:pear",
+  "nutrition": {
+    "hunger": 3,
+    "saturation_tenths": 24
+  },
+  "effect": "cvera:none",
+  "can": "orchard:pear_can",
+  "process": [
+    {
+      "machine": "cvera:juicer",
+      "count": 1,
+      "water_mb": 0,
+      "fluid": "orchard:pear_juice",
+      "amount_mb": 250,
+      "bottle": "orchard:pear_juice_bottle"
+    },
+    {
+      "machine": "cvera:food_processor",
+      "count": 1,
+      "water_mb": 0,
+      "fluid": "orchard:pear_sauce",
+      "amount_mb": 250,
+      "bottle": "orchard:pear_sauce_bottle"
+    }
+  ]
+}

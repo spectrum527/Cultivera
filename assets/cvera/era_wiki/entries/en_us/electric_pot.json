@@ -1,0 +1,28 @@
+{
+  "id": "electric_pot",
+  "category": "production",
+  "order": 13,
+  "title": "Electric Pot",
+  "summary": "Place two tomatoes in separate slots. One bowl serves one portion of tomato sauce. Without a bowl, the sauce stays in the pot.",
+  "icon": "cvera:electric_pot",
+  "item_bindings": [
+    "cvera:electric_pot"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place two tomatoes in separate slots. One bowl serves one portion of tomato sauce. Without a bowl, the sauce stays in the pot. The base below supplies power and upgrades. Voltage limit 32 EU per packet. Base draw 6 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;cvera:kitchen_base#overview;Kitchen Base>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:electric_pot",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

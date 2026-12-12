@@ -1,0 +1,23 @@
+.gradle/
+build/
+run/
+.deps/
+logs/
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+*.iml
+out/
+
+# Local plans, research, prototypes, task cards and workstation records.
+/DESIGN.md
+/Plan.md
+/design/
+/tasks/
+/docs/verification.md
+.ruff_cache/

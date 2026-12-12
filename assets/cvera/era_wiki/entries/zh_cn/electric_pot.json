@@ -1,0 +1,28 @@
+{
+  "id": "electric_pot",
+  "category": "production",
+  "order": 13,
+  "title": "全自动电厨锅",
+  "summary": "读取农夫乐事烹饪配方与原时长。锅中允许暂存，凑齐餐具后按份分装。",
+  "icon": "cvera:electric_pot",
+  "item_bindings": [
+    "cvera:electric_pot"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "读取农夫乐事烹饪配方与原时长。锅中允许暂存，凑齐餐具后按份分装。 电力和升级由下方的底座提供。耐压 32 EU/包。基础功耗 6 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;cvera:kitchen_base#overview;厨房机器供电底座>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:electric_pot",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

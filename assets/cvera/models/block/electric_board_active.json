@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/electric_board_active",
+    "top": "cvera:block/electric_board_top",
+    "side": "cvera:block/electric_board_side"
+  }
+}

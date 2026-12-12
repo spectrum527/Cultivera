@@ -1,0 +1,158 @@
+import java.security.MessageDigest
+def mc = project.name
+def platform = parent.name
+def forge = platform == 'forge'
+def suffix = mc.replace('.','')
+def loader = rootProject.property("${platform}_${suffix}")
+def fd = rootProject.property("fd_${suffix}")
+def mh = rootProject.property('mhera_version')
+def target = "${platform}-${mc}"
+java.toolchain.languageVersion = JavaLanguageVersion.of(forge ? 17 : 21)
+base.archivesName = "cvera-$target"
+['minecraft/shared', "${platform}/shared"].each { dir ->
+    sourceSets.main.java.srcDir(rootProject.file("src/$dir/src/main/java"))
+    sourceSets.main.resources.srcDir(rootProject.file("src/$dir/src/main/resources"))
+}
+def dev = forge ? legacyForge : neoForge
+dev.enable {
+    if (forge) {
+        forgeVersion = "${mc}-${loader}"
+        disableRecompilation = false
+    } else {
+        version = loader
+        disableRecompilation = true
+    }
+}
+dev.mods {
+    cvera {
+        sourceSet sourceSets.main
+        sourceSet project(':common').sourceSets.main
+    }
+}
+dev.runs {
+    configureEach {
+        gameDirectory = layout.buildDirectory.dir("run/$name")
+        systemProperty 'forge.logging.console.level','info'
+        loadedMods = [dev.mods.cvera]
+    }
+    client { client() }
+    server { server(); programArgument '--nogui' }
+    gameTestServer {
+        type = 'gameTestServer'
+        systemProperty(forge ? 'forge.enabledGameTestNamespaces' : 'neoforge.enabledGameTestNamespaces', 'cvera')
+    }
+}
+tasks.withType(JavaExec).matching { it.name == 'runServer' }.configureEach { standardInput = System.in }
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom(localRuntime)
+}
+if (forge) obfuscation.createRemappingConfiguration(configurations.localRuntime)
+dependencies { implementation project(':common') }
+
+def cache = rootProject.file('.deps')
+def libs = rootProject.file(providers.gradleProperty('mhera_libs_dir').getOrElse('.deps'))
+def required = [
+    mhera: new File(libs, "mhera-${target}-${mh}.jar"),
+    farmersdelight: new File(cache, "FarmersDelight-${mc}-${fd}.jar")
+]
+def optional = ['cookery','tavern','ecolera','curios','jei','emi','jade','wthit','badpackets','top','wikiera']
+def mods = [:] + required
+optional.each { key ->
+    def path = providers.gradleProperty("cvera.$key").orNull
+    if (path) mods[key] = rootProject.file(path)
+}
+def omitted = providers.gradleProperty('cvera.omit').getOrElse('')
+def digest = { file ->
+    MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString()
+}
+def lock = new Properties()
+rootProject.file('gradle/dependencies.properties').withInputStream { lock.load(it) }
+def verify = tasks.register('verifyMods') {
+    doLast {
+        mods.each { id, jar ->
+            if (!jar.isFile()) throw new GradleException("Missing $jar. See README.md for setup.")
+            def sha = digest(jar)
+            if (required.containsKey(id) && lock[jar.name] != sha)
+                throw new GradleException("Dependency hash mismatch: $jar ($sha)")
+            logger.lifecycle("${target} ${id == omitted ? 'omit' : 'load'} ${id} ${jar} ${sha}")
+        }
+    }
+}
+tasks.named('compileJava') { dependsOn verify }
+mods.each { id, jar ->
+    if (forge) {
+        // Include content hash in the module coordinate so a locally rebuilt mod cannot reuse stale mappings.
+        def rev = jar.exists() ? digest(jar).take(16) : 'missing'
+        def groupId = "local.cvera.${id}"
+        repositories {
+            exclusiveContent {
+                forRepository {
+                    ivy {
+                        name = "local${id}"
+                        url = jar.parentFile.toURI()
+                        patternLayout { artifact jar.name }
+                        metadataSources { artifact() }
+                    }
+                }
+                filter { includeGroup(groupId) }
+            }
+        }
+        dependencies.add('modCompileOnly', "${groupId}:${id}-${mc}:${rev}")
+        if (id != omitted) dependencies.add('modLocalRuntime', "${groupId}:${id}-${mc}:${rev}")
+    } else {
+        dependencies.add('compileOnly', files(jar))
+        if (id != omitted) dependencies.add('localRuntime', files(jar))
+    }
+}
+def generated = layout.buildDirectory.dir('generated/data')
+def dataTask = tasks.register('generateResources', Exec) {
+    inputs.files(rootProject.fileTree('src/datagen'), rootProject.file('tools/catalog_data.py'),
+                 rootProject.file('tools/guide.py'), rootProject.file('tools/generate_data.py'))
+    inputs.property('target',target)
+    outputs.dir generated
+    commandLine providers.gradleProperty('cvera.python').getOrElse('python3'), rootProject.file('tools/generate_data.py'),
+            mc, generated.get().asFile
+}
+tasks.named('processResources') {
+    dependsOn dataTask
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    filteringCharset = 'UTF-8'
+    includeEmptyDirs = false
+    def fields = [version:project.version,mc:mc,loader:loader,fd:fd,mh:mh,major:loader.tokenize('.')[0],pack:forge ? (mc == '1.19.2' ? 9 : 15) : 34]
+    inputs.properties(fields)
+    filesMatching(['META-INF/*mods.toml','pack.mcmeta']) { expand fields }
+    from(rootProject.file('assets/cvera')) { into 'assets/cvera'; exclude '**/.DS_Store' }
+    from(generated)
+}
+tasks.named('jar') {
+    from project(':common').sourceSets.main.output
+    from rootProject.files('LICENSE','COPYING','LICENSE-ASSETS','NOTICE.md')
+}
+
+// Test hooks are present only in explicitly requested development launches.
+if (providers.gradleProperty('cvera.qa').map { it.toBoolean() }.getOrElse(false)) {
+    ["shared", "${platform}/shared", "${platform}/${mc}"].each { path ->
+        sourceSets.main.java.srcDir rootProject.file("src/qa/$path/src/main/java")
+        sourceSets.main.resources.srcDir rootProject.file("src/qa/$path/src/main/resources")
+    }
+    sourceSets.main.resources.exclude('META-INF/services/com.cultivera.cvera.api.CultiveraExtensionProvider')
+    tasks.named('jar') {
+        doFirst { throw new GradleException('Refusing to package game test hooks. Build without -Pcvera.qa.') }
+    }
+}
+apply from: rootProject.file('gradle/curios.gradle')
+apply from: rootProject.file('gradle/viewers.gradle')
+apply from: rootProject.file('gradle/probes.gradle')
+
+
+// Empty fixtures must never count as successful gameplay verification.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst {
+        if (!providers.gradleProperty('cvera.qa').getOrElse('false').toBoolean())
+            throw new GradleException('Use -Pcvera.qa=true for game tests')
+        def props=layout.buildDirectory.file('run/gameTestServer/server.properties').get().asFile
+        props.parentFile.mkdirs()
+        if (!props.exists()) props.createNewFile()
+    }
+}

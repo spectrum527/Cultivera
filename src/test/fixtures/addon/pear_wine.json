@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "orchard:pear_wine",
+  "kind": "brew",
+  "requires": [
+    "orchard"
+  ],
+  "ingredients": [
+    {
+      "item": "orchard:pear",
+      "count": 4
+    }
+  ],
+  "water_mb": 1000,
+  "output_mb": 1000,
+  "grades": [
+    {
+      "fluid": "orchard:pear_wine/young",
+      "bottle": "orchard:pear_wine_bottle/young",
+      "duration": 600
+    },
+    {
+      "fluid": "orchard:pear_wine/aged",
+      "bottle": "orchard:pear_wine_bottle/aged",
+      "duration": 900
+    },
+    {
+      "fluid": "orchard:pear_wine/reserve",
+      "bottle": "orchard:pear_wine_bottle/reserve",
+      "duration": 1200
+    }
+  ],
+  "buff": "orchard:pear_swiftness",
+  "ethanol_mb_per_250": 25
+}

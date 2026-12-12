@@ -1,0 +1,23 @@
+{
+  "id": "empty_can",
+  "category": "production",
+  "order": 3,
+  "title": "Reusable cans",
+  "summary": "One ingredient per can. Eating returns the shell.",
+  "icon": "cvera:empty_can",
+  "item_bindings": [
+    "cvera:empty_can"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Form a shell in the §<link;cvera:can_shaper#overview;can shaper>. Use it with a golden carrot in a §<link;mhera:solid_canner#overview;solid canner>. You can eat a can at full hunger to replenish saturation for natural regeneration."
+        }
+      ]
+    }
+  ]
+}

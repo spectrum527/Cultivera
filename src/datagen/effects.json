@@ -1,0 +1,159 @@
+{
+  "minecraft:golden_apple": [
+    {
+      "effect": "minecraft:regeneration",
+      "amplifier": 1,
+      "ticks": 100,
+      "percent": 100
+    },
+    {
+      "effect": "minecraft:absorption",
+      "amplifier": 0,
+      "ticks": 2400,
+      "percent": 100
+    }
+  ],
+  "minecraft:enchanted_golden_apple": [
+    {
+      "effect": "minecraft:regeneration",
+      "amplifier": 1,
+      "ticks": 400,
+      "percent": 100
+    },
+    {
+      "effect": "minecraft:absorption",
+      "amplifier": 3,
+      "ticks": 2400,
+      "percent": 100
+    },
+    {
+      "effect": "minecraft:resistance",
+      "amplifier": 0,
+      "ticks": 6000,
+      "percent": 100
+    },
+    {
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "ticks": 6000,
+      "percent": 100
+    }
+  ],
+  "minecraft:poisonous_potato": [
+    {
+      "effect": "minecraft:poison",
+      "amplifier": 0,
+      "ticks": 100,
+      "percent": 60
+    }
+  ],
+  "minecraft:chorus_fruit": [
+    {
+      "handler": "cvera:chorus_teleport",
+      "shared_cooldown": "minecraft:chorus_fruit",
+      "cooldown_ticks": 20
+    }
+  ],
+  "farmersdelight:wheat_dough": [
+    {
+      "effect": "minecraft:hunger",
+      "amplifier": 0,
+      "ticks": 600,
+      "percent": 30
+    }
+  ],
+  "farmersdelight:raw_pasta": [
+    {
+      "effect": "minecraft:hunger",
+      "amplifier": 0,
+      "ticks": 600,
+      "percent": 30
+    }
+  ],
+  "farmersdelight:melon_popsicle": [
+    {
+      "handler": "cvera:extinguish"
+    }
+  ],
+  "farmersdelight:cooked_rice": [
+    {
+      "effect": "farmersdelight:comfort",
+      "amplifier": 0,
+      "ticks": 600,
+      "percent": 100,
+      "versions": [
+        "1.19.2"
+      ]
+    },
+    {
+      "effect": "farmersdelight:nourishment",
+      "amplifier": 0,
+      "ticks": 600,
+      "percent": 100,
+      "versions": [
+        "1.20.1",
+        "1.21.1"
+      ]
+    }
+  ],
+  "kaleidoscope_cookery:red_chili": [
+    {
+      "handler": "cvera:magic_damage",
+      "amount": 2
+    }
+  ],
+  "kaleidoscope_cookery:green_chili": [
+    {
+      "handler": "cvera:magic_damage",
+      "amount": 1
+    }
+  ],
+  "kaleidoscope_cookery:candied_glow_berry_skewer": [
+    {
+      "effect": "minecraft:night_vision",
+      "amplifier": 0,
+      "ticks": 400,
+      "percent": 100
+    }
+  ],
+  "kaleidoscope_cookery:zongzi": [
+    {
+      "effect": "minecraft:regeneration",
+      "amplifier": 0,
+      "ticks": 400,
+      "percent": 100
+    }
+  ],
+  "kaleidoscope_cookery:tea_egg": [
+    {
+      "effect": "kaleidoscope_cookery:sulfur",
+      "amplifier": 0,
+      "ticks": 1200,
+      "percent": 100
+    }
+  ],
+  "cvera:porridge/corn": [
+    {
+      "effect": "farmersdelight:comfort",
+      "amplifier": 0,
+      "ticks": 600,
+      "percent": 100
+    }
+  ],
+  "cvera:porridge/rice": [
+    {
+      "effect": "farmersdelight:comfort",
+      "amplifier": 0,
+      "ticks": 600,
+      "percent": 100
+    }
+  ],
+  "cvera:porridge/sorghum": [
+    {
+      "effect": "farmersdelight:comfort",
+      "amplifier": 0,
+      "ticks": 600,
+      "percent": 100
+    }
+  ]
+}

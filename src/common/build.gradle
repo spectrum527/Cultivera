@@ -1,0 +1,7 @@
+plugins { id 'java-library' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+dependencies { compileOnly 'org.slf4j:slf4j-api:2.0.17'; compileOnly 'com.google.code.gson:gson:2.10.1' }
+tasks.named('processResources') {
+    dependsOn rootProject.tasks.named('generateCatalog')
+    from rootProject.catalogDir
+}

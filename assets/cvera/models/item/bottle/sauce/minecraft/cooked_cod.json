@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cvera:item/bottle/sauce/minecraft/cooked_cod"
+  }
+}

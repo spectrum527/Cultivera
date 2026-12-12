@@ -1,0 +1,28 @@
+{
+  "id": "food_processor",
+  "category": "production",
+  "order": 18,
+  "title": "Food Processor",
+  "summary": "Use purée mode for plant ingredients or cooked meat. In milling mode, grind wheat or sorghum into flour.",
+  "icon": "cvera:food_processor",
+  "item_bindings": [
+    "cvera:food_processor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use purée mode for plant ingredients or cooked meat. In milling mode, grind wheat or sorghum into flour. Voltage limit 32 EU per packet. Base draw 6 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:food_processor",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

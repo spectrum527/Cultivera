@@ -1,0 +1,28 @@
+{
+  "required_mods": [
+    "cvera",
+    "farmersdelight"
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "cvera:sauce/farmersdelight/tomato",
+      "amount": 250
+    }
+  ],
+  "item_inputs": [
+    {
+      "item": "minecraft:bowl",
+      "count": 1
+    }
+  ],
+  "fluid_outputs": [],
+  "item_outputs": [
+    {
+      "item": "farmersdelight:tomato_sauce",
+      "count": 1
+    }
+  ],
+  "duration": 100,
+  "energy_per_tick": 6,
+  "heat_tier": "none"
+}

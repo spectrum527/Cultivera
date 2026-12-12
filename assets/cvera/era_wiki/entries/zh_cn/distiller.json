@@ -1,0 +1,28 @@
+{
+  "id": "distiller",
+  "category": "production",
+  "order": 22,
+  "title": "蒸馏机",
+  "summary": "每 1000 mB 原酒或酒醪提取 500 mB 蒸馏酒，继承品质。",
+  "icon": "cvera:distiller",
+  "item_bindings": [
+    "cvera:distiller"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "每 1000 mB 原酒或酒醪提取 500 mB 蒸馏酒，继承品质。 耐压 32 EU/包。基础功耗 8 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。另支持与液槽方向相符的流体抽入或弹出升级。关联设备 §<link;cvera:rectifier#overview;精馏机>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:distiller",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "electric_skillet",
+  "category": "production",
+  "order": 15,
+  "title": "Electric Skillet",
+  "summary": "Uses campfire recipes. A 600-tick recipe cooks in 120 ticks. Smoking recipes do not apply.",
+  "icon": "cvera:electric_skillet",
+  "item_bindings": [
+    "cvera:electric_skillet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Uses campfire recipes. A 600-tick recipe cooks in 120 ticks. Smoking recipes do not apply. The base below supplies power and upgrades. Voltage limit 32 EU per packet. Base draw 8 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Related equipment §<link;cvera:kitchen_base#overview;Kitchen Base>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:electric_skillet",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

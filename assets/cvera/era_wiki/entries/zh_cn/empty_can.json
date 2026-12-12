@@ -1,0 +1,23 @@
+{
+  "id": "empty_can",
+  "category": "production",
+  "order": 3,
+  "title": "可回收罐头",
+  "summary": "每罐封装一份原料，吃完回收空罐。",
+  "icon": "cvera:empty_can",
+  "item_bindings": [
+    "cvera:empty_can"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:can_shaper#overview;罐头塑形机>压出空罐，搭配一根金胡萝卜送入§<link;mhera:solid_canner#overview;固体装罐机>。饱食度已满也能吃，增加的饱和度可供自然恢复消耗。"
+        }
+      ]
+    }
+  ]
+}

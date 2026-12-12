@@ -1,0 +1,36 @@
+{
+  "id": "field",
+  "category": "production",
+  "order": 1,
+  "title": "从第一株葡萄开始",
+  "summary": "在森林找野葡萄，或向学徒农民购买种子。",
+  "icon": "cvera:grape_seeds",
+  "item_bindings": [
+    "cvera:corn",
+    "cvera:corn_kernels",
+    "cvera:flax",
+    "cvera:flax_seeds",
+    "cvera:grape",
+    "cvera:grape_seeds",
+    "cvera:hops",
+    "cvera:hops_rhizome",
+    "cvera:sorghum"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在耕地或沃土耕地上种植。葡萄和啤酒花长到第 3 期后，旁边需有木栅栏，或上方要有绳索。成熟时右击采摘，挖根才返种。玉米和高粱需要两格空间。把两串葡萄送进§<link;cvera:juicer#overview;榨汁机>，也可以留一串放入§<link;cvera:organic_chamber#overview;有机培育仓>。"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:grape_seeds",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/juicer_active",
+    "top": "cvera:block/juicer_top",
+    "side": "cvera:block/juicer_side"
+  }
+}

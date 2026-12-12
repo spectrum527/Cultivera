@@ -1,0 +1,28 @@
+{
+  "id": "electric_board",
+  "category": "production",
+  "order": 14,
+  "title": "全自动切割板",
+  "summary": "读取切割配方并校验工具。保留副产、概率、附魔与工具耐久。",
+  "icon": "cvera:electric_board",
+  "item_bindings": [
+    "cvera:electric_board"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "读取切割配方并校验工具。保留副产、概率、附魔与工具耐久。 电力和升级由下方的底座提供。耐压 32 EU/包。基础功耗 4 EU/t。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;cvera:kitchen_base#overview;厨房机器供电底座>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:electric_board",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

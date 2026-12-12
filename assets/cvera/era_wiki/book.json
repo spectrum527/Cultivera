@@ -1,0 +1,16 @@
+{
+  "id": "cvera",
+  "required_mod": "cvera",
+  "order": 60,
+  "icon": "cvera:grape",
+  "accent_color": "#7CB060",
+  "title": {
+    "zh_cn": "农厨纪元",
+    "en_us": "Cultivera"
+  },
+  "subtitle": {
+    "zh_cn": "作物、厨房与酒窖",
+    "en_us": "Field crops, kitchens and cellars"
+  },
+  "landing_entry": "cvera:field"
+}

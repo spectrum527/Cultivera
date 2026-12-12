@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/can_shaper",
+    "top": "cvera:block/can_shaper_top",
+    "side": "cvera:block/can_shaper_side"
+  }
+}

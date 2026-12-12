@@ -1,0 +1,16 @@
+// Independent single-machine network suite. The normal GameTest task still runs every fixture.
+gradle.beforeProject { target ->
+    def run = target.providers.gradleProperty("cvera.machineRun").get()
+    if (!(run ==~ /[a-z0-9_-]{1,64}/)) throw new GradleException("Invalid test run")
+    def folder = new File(target.rootProject.projectDir, "build/machine-qa/$run")
+    def suffix = target.path == ':' ? 'root' : target.path.substring(1).replace(':','/')
+    target.layout.buildDirectory.set(new File(folder, suffix))
+}
+gradle.projectsEvaluated {
+    rootProject.subprojects.findAll { it.name in ['1.19.2', '1.20.1', '1.21.1'] }.each { target ->
+        if (!target.providers.gradleProperty('cvera.qa').get().toBoolean()) throw new GradleException('QA source set required')
+        if (!target.providers.gradleProperty('cvera.capture').isPresent()) {
+            target.sourceSets.main.java.exclude('**/qa/RouteTest.java')
+        }
+    }
+}

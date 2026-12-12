@@ -1,0 +1,97 @@
+[
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/grape",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:grape_seeds",
+    "produce": "cvera:grape",
+    "block": "cvera:grape_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 2,
+      "max": 3,
+      "seed_min": 1,
+      "seed_max": 1
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/hops",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:hops_rhizome",
+    "produce": "cvera:hops",
+    "block": "cvera:hops_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 1,
+      "max": 3,
+      "seed_min": 1,
+      "seed_max": 2
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/flax",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:flax_seeds",
+    "produce": "cvera:flax",
+    "block": "cvera:flax_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 2,
+      "max": 3,
+      "seed_min": 1,
+      "seed_max": 2
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/sorghum",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:sorghum",
+    "produce": "cvera:sorghum",
+    "block": "cvera:sorghum_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 3,
+      "max": 5,
+      "seed_min": 0,
+      "seed_max": 0
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/corn",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:corn_kernels",
+    "produce": "cvera:corn",
+    "block": "cvera:corn_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 1,
+      "max": 2,
+      "seed_min": 1,
+      "seed_max": 2
+    }
+  }
+]

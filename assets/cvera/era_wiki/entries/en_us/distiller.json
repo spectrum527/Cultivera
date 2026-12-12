@@ -1,0 +1,28 @@
+{
+  "id": "distiller",
+  "category": "production",
+  "order": 22,
+  "title": "Distiller",
+  "summary": "Distill 1,000 mB of mash or red wine into 500 mB of spirits at the same grade.",
+  "icon": "cvera:distiller",
+  "item_bindings": [
+    "cvera:distiller"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Distill 1,000 mB of mash or red wine into 500 mB of spirits at the same grade. Voltage limit 32 EU per packet. Base draw 8 EU/t. Accepts §<link;mhera:overclocker_upgrade#overview;overclockers>, transformer, energy storage, redstone inverter, standard and advanced item pulling and ejector upgrades. Fluid pulling and ejector upgrades follow the tank directions. Related equipment §<link;cvera:rectifier#overview;Rectifier>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:distiller",
+          "title": "Crafting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "kitchen_base",
+  "category": "production",
+  "order": 12,
+  "title": "厨房机器供电底座",
+  "summary": "只驱动正上方一台厨具。电池和四个升级槽在底座，菜单随上方厨具切换。",
+  "icon": "cvera:kitchen_base",
+  "item_bindings": [
+    "cvera:kitchen_base"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "只驱动正上方一台厨具。电池和四个升级槽在底座，菜单随上方厨具切换。 耐压 32 EU/包。支持§<link;mhera:overclocker_upgrade#overview;超频升级>、高压、储能、红石反转，以及普通和高级物品抽入与弹出。关联设备 §<link;cvera:electric_pot#overview;全自动电厨锅>"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:kitchen_base",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

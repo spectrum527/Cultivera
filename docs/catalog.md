@@ -1,0 +1,67 @@
+# 附属与数据包
+
+## 调整一条配方
+
+服务器从 `data/<命名空间>/cvera_profiles/<类别>/*.json` 加载档案。按档案里的 `id` 覆盖同名内置条目。下面的例子保留原版苹果物品和苹果样本，单独关闭苹果的罐头、果汁和果酱。在数据包中保存为 `data/example/cvera_profiles/food/apple.json`，随后执行 `/reload`。
+
+```json
+{
+  "schema": 1,
+  "id": "cvera:food/minecraft/apple",
+  "enabled": false
+}
+```
+
+撤回这个文件并重载，内置条目会重新生效。需要只关一道工序时，从构建生成的 `cvera/catalog.json` 中取对应的完整档案，去掉目标工序后覆盖。物品和流体注册在游戏启动时冻结，新增 ID 需要由附属自身完成注册并重启两端。
+
+[字段规范](../src/datagen/profile.schema.json)和[九种示例](../src/test/fixtures/addon/)分别覆盖作物、培育样本、食品、酒品、增效液、粥、蒸馏、包装和通用加工。示例中的 `orchard` 为假想附属，默认安装不会注册梨子等示例内容。提供状态效果或酒品增益时还要在代码里登记可信处理器。
+
+## 标签与数量
+
+- 机器通用加工的 `inputs`、粥的 `grain` 和酿造的 `ingredients` 支持 `{"tag":"example:grains/millet","count":2}`。物品输入也可使用 `item`，同一输入不能同时指定两种匹配方式。一次用料必须从同一来源取足。
+- 需要扩展基础机器的等价材料时，向 `cvera:can_casings`、`cvera:soil_nutrients`、`cvera:milling/wheat` 和 `cvera:milling/sorghum` 添加已核算过的原料。Forge 的物品标签文件在 `tags/items`，NeoForge 1.21.1 在 `tags/item`。选装物品引用应允许缺失。
+- 模板复制的功耗、原料的罐头身份、食用效果、成品流体和酒品品质使用精确 ID。原料有附加成分、品质或储液时须供专用适配器校验。不要把所有种子、蔬菜或葡萄都加到同一复制名单。
+- 饱和度使用十分之一点。食用流体每份为 250 mB。机器配方记录整批数量。瓶、流体和空容器的映射必须能唯一确定结果。两种酒馆浆果汁只作为外来流体接收，不生成空输入配方。
+
+## Java 扩展
+
+在附属 JAR 的 `META-INF/services/com.cultivera.cvera.api.CultiveraExtensionProvider` 中逐行列出实现类。入口类须公开且具有无参构造器。下面展示如何注册一个供食品档案引用的效果。
+
+```java
+package org.example.orchard;
+
+import com.cultivera.cvera.api.CultiveraExtensionProvider;
+import com.cultivera.cvera.api.RegistrationContext;
+
+public final class OrchardExtension implements CultiveraExtensionProvider {
+    @Override public String ownerId() { return "orchard:food"; }
+
+    @Override public void register(RegistrationContext context) {
+        context.effect("orchard:pear_swiftness",
+            (eater, portions) -> eater.status("minecraft:speed", 600, 0));
+    }
+}
+```
+
+注册回调在模组构造阶段同步运行。此时可以调用 `context.environment()` 检查游戏端和可选版本。只能在当前回调线程提交定义，不能提前解引用尚未绑定的物品。公共 API 采用 Java 17，入口见 [api](../src/common/src/main/java/com/cultivera/cvera/api/)。
+
+| 阶段 | 可调用的接口 |
+| --- | --- |
+| 构造与注册 | `context.profile(json)`、`context.crop`、`context.effect`、`context.kitchen`、`context.container`、`context.machine` |
+| 物品和流体冻结后 | `Catalogs.registry()` 返回只读查询。标签在服务器完成绑定后参与配方选择 |
+| 游戏线程 | 用 `Catalogs.server()` 或 `Catalogs.client()` 分别取得逻辑端的不可变目录。单次结算使用同一份目录 |
+| 重载与断开 | `Catalogs.watch((side, snapshot) -> ...)` 返回可关闭的订阅，在对应的游戏线程通知。断开只重置相应逻辑端。进程共享的机电表通过 `Catalogs.active()` 优先读取集成服务器 |
+
+例如，`Catalogs.server().liquid("juice", "cvera:grape")` 返回葡萄的榨汁工序，`Catalogs.server().candidates(recipeId, ingredient)` 返回标签成员或受限替代品。查询 `cans()` 用成品 ID，查询 `foods()` 和 `samples()` 用原料 ID。附属想实现带组件的容器或厨具适配，可参考 [容器桥](../src/minecraft/shared/src/main/java/com/cultivera/cvera/integration/machinera/ContainerTransfers.java)、[测试提供者](../src/qa/shared/src/main/java/com/cultivera/cvera/qa/WorkshopExtension.java)和[厨具适配器](../src/minecraft/shared/src/main/java/com/cultivera/cvera/kitchen/ItemStackKitchenAdapter.java)。接入现有实体机器的专用工序时调用 [MachineRecipes.contribute](../src/minecraft/shared/src/main/java/com/cultivera/cvera/machine/MachineRecipes.java)，按实际机器声明槽组、进出料判断和提交回调。
+
+## 冲突与同步
+
+默认值、Java 提供者、服务器数据包依次生效。重复的同层档案 ID、没有输入或输出的加工、无效数量、冲突包装、循环蒸馏和未授权处理器都会导致对应候选失败。依赖不在场的档案会跳过。机器候选优先精确输入，再按优先级降序和 ID 排列。标签为空的附属默认配方不启用。数据包引用空标签时保留上一份有效目录。
+
+单条档案上限 16 KiB，最多 2,048 条。网络使用版本 1 的必需通道，名称包括有独立注册项的可选分支和注册摘要。首次加入下发有效目录，后续只发变动档案和当前引用的标签成员。单帧上限 768 KiB。客户端核对会话、代数、档案格式和注册项。数据文件与网络消息均不能指令加载任意 Java 类。
+
+## 修改内置内容
+
+游戏的基础配方与物品参数在 [catalog](../src/datagen/catalog/)，装配符号、效果、液槽和菜单布局在 [src/datagen](../src/datagen/)。食品的罐头准入由 `canning` 控制，`has_effect` 与效果表逐一核对。新增酒方需要检查精馏产能与培育成本。运行 `./gradlew checkCatalog` 可核对这些约束。
+
+内置扩展档案放在 `src/datagen/parts/<模块>/*.json`。同目录的 `services.json` 按接口全名映射到实现类列表。由 [生成器](../tools/generate_catalog.py) 和 Gradle 统一合并，开发态的测试提供者只在 `-Pcvera.qa=true` 时并入。重复资源根下的同名服务文件可能被加载器遮蔽。

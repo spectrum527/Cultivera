@@ -1,0 +1,14 @@
+{
+  "1.19.2": {
+    "url": "https://cdn.modrinth.com/data/ftdbN0KK/versions/VTOW8XR6/badpackets-forge-0.2.3.jar",
+    "sha512": "bb9be075a5f2f79ffb90844b16b8709c22014740f3e4fd36176cc7dbdfa580ea6311012555272c29b2a5d42751ea4926f68d9f8373eee422fc1f573a1e7ba110"
+  },
+  "1.20.1": {
+    "url": "https://cdn.modrinth.com/data/ftdbN0KK/versions/aXZqpNgH/badpackets-forge-0.4.3.jar",
+    "sha512": "c705b41b3d558073a3fe6275307a1f9bca6980939b32054aad38b29f31e46f683c57b8ea1f9692b3d73a7ca0d0dc2190976ec5dcd017f1a62cf6a9b4e4e63083"
+  },
+  "1.21.1": {
+    "url": "https://cdn.modrinth.com/data/ftdbN0KK/versions/RNyYl9M3/badpackets-neo-0.8.2.jar",
+    "sha512": "9f09fbb8fe9d98b3813bee81695f7eb36521deb94bd7804e6e96b130038425c7b2e1ae2072eeb8e8d70bf424a28468b63180dbf4136c0117d7cc607afc9ec421"
+  }
+}

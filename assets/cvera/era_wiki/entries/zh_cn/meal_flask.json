@@ -1,0 +1,28 @@
+{
+  "id": "meal_flask",
+  "category": "production",
+  "order": 2,
+  "title": "餐瓶",
+  "summary": "容量 8,000 mB，只装一种食品流体。",
+  "icon": "cvera:meal_flask",
+  "item_bindings": [
+    "cvera:meal_flask"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;mhera:canner#overview;装罐机>的灌装模式中加入果汁、酱或粥。饱食度低于 20 时长按使用，按两个缺口中较大的用量补满。液量不足不扣。安装 Curios 后可在头饰功能槽自动进食，潜行使用可关闭。"
+        },
+        {
+          "type": "recipe",
+          "item": "cvera:meal_flask",
+          "title": "合成"
+        }
+      ]
+    }
+  ]
+}

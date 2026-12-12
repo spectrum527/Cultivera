@@ -1,0 +1,10 @@
+{
+  "id": "production",
+  "parent": "",
+  "order": 10,
+  "icon": "cvera:organic_chamber",
+  "title": {
+    "zh_cn": "种植与加工",
+    "en_us": "Growing and processing"
+  }
+}
