@@ -1,6 +1,8 @@
-# 农厨纪元 · Cultivera
+<h1><img src="assets/brand/icon.png" width="56" height="56" align="absmiddle" alt=""> 农厨纪元 (Cultivera)</h1>
 
-[English](README.en.md)
+**简体中文** · [English](README.en.md)
+
+![农厨纪元 (Cultivera) 项目封面](assets/brand/cover.png)
 
 农厨纪元（`cvera`）把田间作物、自动厨房和酒窖接到机电纪元的电网与管道。当前工程版本为 **3.2.5**。基础玩法包含五种作物、九台机器和配套容器。安装农夫乐事后可使用全部十四台机器。
 

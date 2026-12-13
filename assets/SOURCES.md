@@ -1,5 +1,7 @@
 | Path | Origin | Author | License |
 | --- | --- | --- | --- |
+| brand/cover.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
+| brand/icon.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/blockstates/barrel.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/blockstates/can_shaper.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/blockstates/corn_crop.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |

@@ -9,7 +9,8 @@ assets = Path("assets")
 ledger = (assets / "SOURCES.md").read_text(encoding="utf-8").splitlines()
 entries = [line.split(" | ")[0][2:] for line in ledger if " | new | " in line]
 actual = []
-for file in sorted((assets / "cvera").rglob("*")):
+# Scan both brand/ and cvera/ without counting the top-level ledger itself.
+for file in sorted(assets.glob("*/**/*")):
     if not file.is_file() or file.name.startswith("."):
         continue
     actual.append(file.relative_to(assets).as_posix())

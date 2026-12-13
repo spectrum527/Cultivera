@@ -582,7 +582,7 @@ guide.generate(save, read, loc, zh, en)
 save("lang/zh_cn", zh)
 save("lang/en_us", en)
 lines = ["| Path | Origin | Author | License |", "| --- | --- | --- | --- |"]
-for f in sorted(assets.rglob("*")):
+for f in sorted(assets.parent.glob("*/**/*")):
     if f.is_file() and not f.name.startswith("."):
         lines.append(
             "| "

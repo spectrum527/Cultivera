@@ -1,6 +1,8 @@
-# Cultivera · 农厨纪元
+<h1><img src="assets/brand/icon.png" width="56" height="56" align="absmiddle" alt=""> Cultivera (农厨纪元)</h1>
 
-[中文](README.md)
+[简体中文](README.md) · **English**
+
+![Cultivera (农厨纪元) project cover](assets/brand/cover.png)
 
 Cultivera (`cvera`) connects crops, automated kitchens and brewing to Machinera’s power grid and pipes. Version **3.2.5** includes five crops, nine machines and their containers in the base mod. Installing Farmer’s Delight enables all fourteen machines.
 
