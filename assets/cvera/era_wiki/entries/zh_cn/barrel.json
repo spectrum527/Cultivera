@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 111,
   "title": "酒桶",
-  "summary": "一批酒用水 1,000 mB，按目标品质自动开阀。",
+  "summary": "不耗电的木质发酵桶，每批用 1,000 mB 水酿酒，酿到设定的目标品质后自动开阀出液。",
   "icon": "cvera:barrel",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "按配方放入精确数量的原料。例如 4 串§<link;cvera:grape#overview;葡萄>加水可酿 1,000 mB 红葡萄酒。每轮 6,000 刻，第一轮为标准，第二轮为佳品，第三轮为典藏。"
+          "text": "往酒桶里放入配方要求的精确原料数量和 1,000 mB 水就会自动密封发酵，比如 4 串§<link;cvera:grape#overview;葡萄>配水能酿出 1,000 mB 红葡萄酒。每轮发酵耗时 6,000 刻（5 分钟），最多可以连续发酵三轮，品质依次升为标准、佳品和典藏，到达你设定的目标品质后酒桶会自动开阀。"
         },
         {
           "type": "paragraph",
-          "text": "从同一批酒中取出一部分后，余酒品质固定。需要同时酿多批时改用§<link;cvera:iron_barrel#overview;铁皮酒桶>。酒醪要送进§<link;cvera:distiller#overview;蒸馏机>。"
+          "text": "同一批酒只要取走了一部分，桶里剩下的酒就会锁定在当前品质，不会再继续升级。想一次多酿几批可以改用§<link;cvera:iron_barrel#overview;铁皮酒桶>，而高粱和玉米酿出的酒醪不能直接饮用，需要送进§<link;cvera:distiller#overview;蒸馏机>继续蒸馏。"
         }
       ]
     },
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "发酵无需供电。酒桶没有电池槽或升级槽。"
+          "text": "酿酒发酵不需要用电，酒桶也没有电池槽和升级槽。"
         }
       ]
     },

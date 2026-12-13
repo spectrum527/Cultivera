@@ -3,7 +3,7 @@
   "category": "production",
   "order": 6,
   "title": "亚麻籽",
-  "summary": "在草甸和向日葵平原寻找野生亚麻，也可向学徒农民购买。",
+  "summary": "亚麻的种子，可以在草甸和向日葵平原采集野生亚麻获得，也能找学徒级农民村民购买。",
   "icon": "cvera:flax_seeds",
   "tags": [
     "种植与收获"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "种在耕地或沃土耕地上。亚麻无需搭架，成熟后收割可得 2 至 3 份§<link;cvera:flax#overview;亚麻茎>和 1 至 2 粒种子。留一粒复种。"
+          "text": "把亚麻籽种在普通耕地或沃土耕地上即可，它不需要搭架子。成熟后收割一株，可以得到 2 到 3 根§<link;cvera:flax#overview;亚麻茎>以及 1 到 2 粒亚麻籽，留出一粒接着种就行。"
         }
       ]
     }

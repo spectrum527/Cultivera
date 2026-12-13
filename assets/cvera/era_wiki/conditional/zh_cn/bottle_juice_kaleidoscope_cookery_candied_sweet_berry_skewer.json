@@ -3,7 +3,7 @@
   "category": "juice",
   "order": 541,
   "title": "瓶装裹糖甜浆果汁（森罗厨房）",
-  "summary": "每瓶 250 mB，恢复 10 点饱食度和 1.6 点饱和度。",
+  "summary": "每瓶 250 mB，饮用后恢复 10 点饱食度和 1.6 点饱和度。",
   "icon": "cvera:bottle/juice/kaleidoscope_cookery/candied_sweet_berry_skewer",
   "tags": [
     "果蔬汁",
@@ -21,15 +21,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:juicer#overview;榨汁机>中用 1 份裹糖甜浆果串榨汁，产出 250 mB，正好装一瓶。"
+          "text": "把 1 份裹糖甜浆果串放进§<link;cvera:juicer#overview;榨汁机>就能榨出 250 mB 裹糖甜浆果汁，正好够装一瓶，不需要加水。"
         },
         {
           "type": "paragraph",
-          "text": "加工时退回原料的木棍，请留出余物槽。"
+          "text": "原料自带的木棍会在加工后退到余物格，记得留出空位。"
         },
         {
           "type": "paragraph",
-          "text": "未安装升级时，每批加工 80 刻，耗电 320 EU。"
+          "text": "不装升级时，每批耗时 80 刻（4 秒），共消耗 320 EU。"
         }
       ]
     },
@@ -39,7 +39,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+          "text": "把原液送进§<link;mhera:fluid_bottler#overview;流体装罐机>（或§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式）即可灌装到玻璃瓶里，喝完会退回空玻璃瓶。也可以直接灌进§<link;cvera:meal_flask#overview;餐瓶>随身携带。"
         }
       ]
     },
@@ -49,7 +49,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "同一种原料还可制成§<link;cvera:can_kaleidoscope_cookery_candied_sweet_berry_skewer#overview;裹糖甜浆果串罐头（森罗厨房）>、§<link;cvera:bottle_sauce_kaleidoscope_cookery_candied_sweet_berry_skewer#overview;瓶装裹糖甜浆果酱（森罗厨房）>。"
+          "text": "用同一种原料还可以制作§<link;cvera:can_kaleidoscope_cookery_candied_sweet_berry_skewer#overview;裹糖甜浆果串罐头（森罗厨房）>和§<link;cvera:bottle_sauce_kaleidoscope_cookery_candied_sweet_berry_skewer#overview;瓶装裹糖甜浆果酱（森罗厨房）>。"
         }
       ]
     }

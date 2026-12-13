@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 112,
   "title": "铁皮酒桶",
-  "summary": "每轮 4,500 刻，一次可酿 1 至 4 批同种酒液。",
+  "summary": "比普通酒桶更快、容量更大的铁皮酒桶，每轮只需 4,500 刻（3 分 45 秒），一次最多同时酿 4 批同种酒。",
   "icon": "cvera:iron_barrel",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "先选批数，再按倍数供料。四批红葡萄酒需要 16 串§<link;cvera:grape#overview;葡萄>和 4,000 mB 水。四批同时发酵，时间只由目标品质决定。"
+          "text": "使用前先在界面选好 1 到 4 批，再按对应倍数投入原料和水。比如一次酿 4 批红葡萄酒，就需要 16 串§<link;cvera:grape#overview;葡萄>和 4,000 mB 水。多批酒会同步发酵，总耗时只取决于目标品质，不会因为批数增加而变慢。"
         },
         {
           "type": "paragraph",
-          "text": "与§<link;cvera:barrel#overview;酒桶>一样，取液会锁定余酒的品质。先排空上一批再换料。"
+          "text": "和§<link;cvera:barrel#overview;酒桶>一样，只要开始取液，剩余酒液的品质就会立刻锁定；想换别的配方酿造前，也必须先把上一批完全排空。"
         }
       ]
     },
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "发酵无需供电。酒桶没有电池槽或升级槽。"
+          "text": "酿酒发酵不需要用电，酒桶也没有电池槽和升级槽。"
         }
       ]
     },

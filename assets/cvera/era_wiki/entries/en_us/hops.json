@@ -3,7 +3,7 @@
   "category": "production",
   "order": 5,
   "title": "Hops",
-  "summary": "One portion of hops flavours a whole batch of wheat beer.",
+  "summary": "The flavoring ingredient for wheat beer, with one portion covering a full batch.",
   "icon": "cvera:hops",
   "tags": [
     "Growing and harvesting"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Plant a §<link;cvera:hops_rhizome#overview;Hops Rhizome>. Pick one to three portions from a ripe vine. It returns to stage 4 after picking."
+          "text": "Grow a vine from a §<link;cvera:hops_rhizome#overview;Hops Rhizome> and right-click it when ripe to harvest 1 to 3 hops. The vine drops back to stage 4 afterward and grows back on its own."
         },
         {
           "type": "paragraph",
-          "text": "Seal one portion with three wheat and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel>. The first round yields the beer for §<link;cvera:bottle_wine_wheat_beer_young#overview;Standard Wheat Beer>."
+          "text": "Seal 1 hops, 3 wheat, and 1,000 mB of water inside a §<link;cvera:barrel#overview;Barrel>. After the first round of fermentation, you can draw out §<link;cvera:bottle_wine_wheat_beer_young#overview;Standard Wheat Beer>."
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "production",
   "order": 9,
   "title": "Corn",
-  "summary": "Eat corn fresh, roast it, cook porridge or ferment it into mash.",
+  "summary": "Eat corn raw, roast it over a campfire, cook porridge, mix patty filling, or ferment mash for whiskey.",
   "icon": "cvera:corn",
   "tags": [
     "Growing and harvesting"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Grow ears from §<link;cvera:corn_kernels#overview;Corn Kernels>. A fresh ear restores 2 hunger and 1.2 saturation. Cooking it on a campfire makes more filling §<link;cvera:roasted_corn#overview;Roasted Corn>."
+          "text": "Grow corn from §<link;cvera:corn_kernels#overview;Corn Kernels>. Eating a fresh ear restores 2 hunger and 1.2 saturation, while roasting it over a campfire turns it into much more filling §<link;cvera:roasted_corn#overview;Roasted Corn>."
         },
         {
           "type": "paragraph",
-          "text": "Two ears make two servings of §<link;cvera:bowl_corn_porridge#overview;Corn Porridge>. Four supply the mash for §<link;cvera:bottle_wine_corn_whiskey_young#overview;Standard Corn Whiskey>. One ear goes into a batch of two §<link;cvera:corn_beef_patty_mix#overview;Corn Beef Patty Mix>."
+          "text": "Two ears cook into two bowls of §<link;cvera:bowl_corn_porridge#overview;corn porridge> in a §<link;cvera:porridge_cooker#overview;Porridge Cooker>, and one ear goes into a batch of two §<link;cvera:corn_beef_patty_mix#overview;corn beef patty mixes>. Four ears ferment into mash in a §<link;cvera:barrel#overview;Barrel> so a §<link;cvera:distiller#overview;Distiller> can turn it into §<link;cvera:bottle_wine_corn_whiskey_young#overview;Corn Whiskey>."
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "materials",
   "order": 206,
   "title": "乙醇桶",
-  "summary": "一桶装 1,000 mB 乙醇。",
+  "summary": "装有 1,000 mB 乙醇的铁桶，和乙醇单元的容量与发电量相同。",
   "icon": "cvera:ethanol_bucket",
   "tags": [
     "材料与容器"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "等§<link;cvera:rectifier#overview;精馏机>的输出槽积攒至少 1,000 mB 乙醇，手持空铁桶右键机器。一个§<link;cvera:ethanol_cell#overview;乙醇单元>也能装下同样多的乙醇。"
+          "text": "等§<link;cvera:rectifier#overview;精馏机>的输出储罐攒够至少 1,000 mB 乙醇后，拿空铁桶右键机器就能打出一桶乙醇。它装的液量和 1 个§<link;cvera:ethanol_cell#overview;乙醇单元>完全一样。"
         },
         {
           "type": "paragraph",
-          "text": "手持乙醇桶右键§<link;mhera:semifluid_generator#overview;半流质发电机>，注入乙醇后收回空铁桶。一桶乙醇可发出 24,000 EU。"
+          "text": "手持乙醇桶右键§<link;mhera:semifluid_generator#overview;半流质发电机>，就能把乙醇倒进去并收回空铁桶，烧完同样可以发出 24,000 EU。"
         }
       ]
     }

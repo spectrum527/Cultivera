@@ -3,7 +3,7 @@
   "category": "wine",
   "order": 804,
   "title": "红葡萄酒（标准）",
-  "summary": "饮用后攻击伤害 +1，持续 30 秒。",
+  "summary": "饮用后获得攻击伤害 +1，持续 30 秒。",
   "icon": "cvera:bottle/wine/red_wine/young",
   "tags": [
     "酿造酒与烈酒",
@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "每批用 4 × §<link;cvera:grape#overview;葡萄> 和 1,000 mB 水。选择「标准」，发酵 1 轮。§<link;cvera:barrel#overview;酒桶>共需 6,000 刻，§<link;cvera:iron_barrel#overview;铁皮酒桶>共需 4,500 刻。"
+          "text": "每批需要 4 串§<link;cvera:grape#overview;葡萄>和 1,000 mB 水。把目标品质设为「标准」并发酵 1 轮，用§<link;cvera:barrel#overview;酒桶>一共需要 6,000 刻（5 分钟），改用§<link;cvera:iron_barrel#overview;铁皮酒桶>则只需 4,500 刻（3 分 45 秒）。"
         },
         {
           "type": "paragraph",
-          "text": "每批得到 1,000 mB 成酒，可装 4 瓶。也可将整批送入§<link;cvera:distiller#overview;蒸馏机>制成 500 mB 同品质的§<link;cvera:bottle_wine_brandy_young#overview;葡萄白兰地（标准）>。森罗酒馆的普通葡萄也能用，同一批请勿混用两种葡萄。"
+          "text": "酿完一批可以得到 1,000 mB 酒液，正好够灌装 4 瓶。也可以把整批送进§<link;cvera:distiller#overview;蒸馏机>，蒸馏成 500 mB 同品质的§<link;cvera:bottle_wine_brandy_young#overview;葡萄白兰地（标准）>。森罗酒馆的普通葡萄也能用来酿造，不过同一批里不要把两种葡萄混在一起。"
         }
       ]
     },
@@ -34,15 +34,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>每瓶灌装 250 mB，喝完退回玻璃瓶。所有酒品共享 5 秒冷却，后喝的酒会替换上一次的增益。"
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>（或§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式）每瓶灌装 250 mB，喝完会退回空玻璃瓶。所有酒类共享 5 秒饮用冷却，而且身上同时只能保留一种酒类增益，喝下另一种酒会替换掉之前的增益。"
         },
         {
           "type": "paragraph",
-          "text": "每 250 mB 成酒在§<link;cvera:rectifier#overview;精馏机>中产出 40 mB 乙醇。升品延长增益时间，不增加乙醇产量。"
+          "text": "送进§<link;cvera:rectifier#overview;精馏机>后，每 250 mB 能提炼出 40 mB 乙醇。提高品质只会让饮用增益持续更久，不会多产乙醇。"
         },
         {
           "type": "paragraph",
-          "text": "同酒种的其他品质有§<link;cvera:bottle_wine_red_wine_aged#overview;红葡萄酒（佳品）>、§<link;cvera:bottle_wine_red_wine_reserve#overview;红葡萄酒（典藏）>。"
+          "text": "同种酒还可以酿成§<link;cvera:bottle_wine_red_wine_aged#overview;红葡萄酒（佳品）>和§<link;cvera:bottle_wine_red_wine_reserve#overview;红葡萄酒（典藏）>。"
         }
       ]
     }

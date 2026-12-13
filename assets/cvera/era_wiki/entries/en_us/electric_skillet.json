@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 106,
   "title": "Electric Skillet",
-  "summary": "Cook one ingredient at a time using the campfire recipes accepted by Farmer’s Delight skillets.",
+  "summary": "Cooks one ingredient at a time using the campfire recipes supported by Farmer's Delight skillets.",
   "icon": "cvera:electric_skillet",
   "tags": [
     "Machines and appliances"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Turning §<link;cvera:corn#overview;Corn> into §<link;cvera:roasted_corn#overview;Roasted Corn> takes 120 ticks here instead of 600 over a campfire. Smoking-only recipes cannot run in this skillet."
+          "text": "Place it on a §<link;cvera:kitchen_base#overview;Kitchen Base> to run. It cooks much faster than a campfire, turning §<link;cvera:corn#overview;Corn> into §<link;cvera:roasted_corn#overview;Roasted Corn> in 120 ticks (6 seconds) instead of 600 ticks (30 seconds). Recipes limited to smokers do not work in this skillet."
         }
       ]
     },
@@ -28,11 +28,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Base voltage tier 1, max voltage 32 EU/p. Base draw is 8 EU/t."
+          "text": "Powered through the base below at voltage tier 1 (low voltage), accepting up to 32 EU/packet with a base draw of 8 EU/t."
         },
         {
           "type": "paragraph",
-          "text": "Install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> below. Connect the cable to that base."
+          "text": "Do not wire cables directly to the appliance; install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> underneath."
         }
       ]
     },

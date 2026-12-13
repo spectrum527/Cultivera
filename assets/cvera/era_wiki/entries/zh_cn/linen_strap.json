@@ -3,7 +3,7 @@
   "category": "materials",
   "order": 202,
   "title": "亚麻带",
-  "summary": "将三份亚麻纤维横排，编成一条餐瓶用的背带。",
+  "summary": "用 3 份亚麻纤维横向合成的背带，用来装配餐瓶。",
   "icon": "cvera:linen_strap",
   "tags": [
     "材料与容器"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用三份§<link;cvera:flax_fiber#overview;亚麻纤维>合成。制作§<link;cvera:meal_flask#overview;餐瓶>时把背带放在顶行中央，正下方是排空的§<link;mhera:fluid_cell#overview;通用流体单元>。"
+          "text": "在工作台把 3 份§<link;cvera:flax_fiber#overview;亚麻纤维>横排成一行就能合成亚麻带。制作§<link;cvera:meal_flask#overview;餐瓶>时，把亚麻带放在工作台第一行正中间，正下方放一只完全清空的§<link;mhera:fluid_cell#overview;通用流体单元>。"
         }
       ]
     },

@@ -3,12 +3,12 @@
   "category": "cans",
   "order": 440,
   "title": "Canned Cooked Mutton Chops (Farmer's Delight)",
-  "summary": "Restores 3 hunger and 4.8 saturation.",
+  "summary": "Restores 3 hunger and 4.8 saturation, and can still be eaten at full hunger.",
   "icon": "cvera:can/farmersdelight/cooked_mutton_chops",
   "tags": [
     "Canned food",
     "Cooked Mutton Chops",
-    "Farmer’s Delight"
+    "Farmer's Delight"
   ],
   "item_bindings": [
     "cvera:can/farmersdelight/cooked_mutton_chops"
@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Combine 1 × Cooked Mutton Chops and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+          "text": "Put 1 portion of Cooked Mutton Chops and 1 §<link;cvera:empty_can#overview;Empty Can> into a §<link;mhera:solid_canner#overview;Solid Canner>, or use solid canning mode in a §<link;mhera:canner#overview;Canning Machine>, to seal this can."
         },
         {
           "type": "paragraph",
-          "text": "Other products from this ingredient include §<link;cvera:bottle_sauce_farmersdelight_cooked_mutton_chops#overview;Cooked Mutton Chops Purée (Farmer's Delight)>."
+          "text": "You can also turn the same ingredient into §<link;cvera:bottle_sauce_farmersdelight_cooked_mutton_chops#overview;Cooked Mutton Chops Purée (Farmer's Delight)>."
         }
       ]
     },
@@ -34,7 +34,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+          "text": "You can eat this even at full hunger to top up your saturation. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
         }
       ]
     }

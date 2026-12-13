@@ -3,7 +3,7 @@
   "category": "materials",
   "order": 203,
   "title": "Empty Can",
-  "summary": "Seal one ingredient in a reusable can and recover the shell after eating.",
+  "summary": "A reusable food can that seals one ingredient and returns to your inventory after you eat it.",
   "icon": "cvera:empty_can",
   "tags": [
     "Materials and containers"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Form a tin or iron casing in the §<link;cvera:can_shaper#overview;Can Shaper>. Load the can and food into a §<link;mhera:solid_canner#overview;Solid Canner>, or select solid canning in the §<link;mhera:canner#overview;Canning Machine>."
+          "text": "Press a tin casing or an iron casing in the §<link;cvera:can_shaper#overview;Can Shaper> to make an empty can. Put the can and a supported food item into a §<link;mhera:solid_canner#overview;Solid Canner>, or use solid canning mode in a §<link;mhera:canner#overview;Canning Machine>, to seal it."
         },
         {
           "type": "paragraph",
-          "text": "One golden carrot yields one §<link;cvera:can_minecraft_golden_carrot#overview;Canned Golden Carrot>. Machinera tin cans use a separate recipe that fills six tin cans from one golden carrot."
+          "text": "This can is separate from Machinera's tin cans. One golden carrot with one Cultivera empty can makes one §<link;cvera:can_minecraft_golden_carrot#overview;Canned Golden Carrot>, while using Machinera tin cans runs Machinera's original recipe and fills 6 tin cans from a single golden carrot."
         }
       ]
     }

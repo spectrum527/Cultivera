@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 309,
   "title": "番茄汤面",
-  "summary": "一碗番茄汤面恢复 8 点饱食度和 6 点饱和度，吃完返还碗。",
+  "summary": "一碗恢复 8 点饱食度和 6 点饱和度的面条，吃完会退回空碗。",
   "icon": "cvera:tomato_noodles",
   "tags": [
     "面点与备料"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在农夫乐事厨锅或§<link;cvera:electric_pot#overview;全自动电厨锅>中煮 1 份§<link;cvera:tomato_noodle_mix#overview;番茄面料包>，烹饪时间为 200 刻。若锅中有面却取不出来，检查餐具格是否有空碗。"
+          "text": "把 1 份§<link;cvera:tomato_noodle_mix#overview;番茄面料包>放进农夫乐事厨锅或§<link;cvera:electric_pot#overview;全自动电厨锅>，煮 200 刻（10 秒）就能做好。如果界面显示面已经煮熟却取不出来，检查一下餐具格里有没有放空碗。"
         }
       ]
     }

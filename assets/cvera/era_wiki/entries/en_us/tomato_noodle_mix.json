@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 304,
   "title": "Tomato Noodle Mix",
-  "summary": "Combine tomato juice, onion and raw pasta for one portion of noodles ready to cook.",
+  "summary": "A prepared mix of tomato juice, onion, and raw pasta, ready to cook into tomato noodles.",
   "icon": "cvera:tomato_noodle_mix",
   "tags": [
     "Ingredients and meals"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "With Farmer’s Delight, add one raw pasta, one onion and 250 mB of juice pressed from its tomatoes to the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>. Use juice rather than tomato sauce."
+          "text": "Requires Farmer's Delight. Combine 1 raw pasta, 1 onion, and 250 mB of fresh juice pressed from Farmer's Delight tomatoes in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>. Tomato sauce will not substitute for the juice."
         },
         {
           "type": "paragraph",
-          "text": "Cook the mix in a cooking pot or §<link;cvera:electric_pot#overview;Electric Pot> and provide one bowl for §<link;cvera:tomato_noodles#overview;Tomato Noodles>."
+          "text": "Cook the mix in a cooking pot or an §<link;cvera:electric_pot#overview;Electric Pot> with an empty bowl ready to serve §<link;cvera:tomato_noodles#overview;Tomato Noodles>."
         }
       ]
     }

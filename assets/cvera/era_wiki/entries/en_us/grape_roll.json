@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 311,
   "title": "Grape Roll",
-  "summary": "A grape roll restores 5 hunger and 4 saturation.",
+  "summary": "A baked roll that restores 5 hunger and 4 saturation.",
   "icon": "cvera:grape_roll",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bake §<link;cvera:grape_roll_dough#overview;Grape Roll Dough> over a campfire for 600 ticks or use an §<link;cvera:electric_skillet#overview;Electric Skillet>. One batch makes two rolls from the 250 mB of purée supplied by two grapes."
+          "text": "Bake §<link;cvera:grape_roll_dough#overview;Grape Roll Dough> over a campfire for 600 ticks (30 seconds) or cook it in an §<link;cvera:electric_skillet#overview;Electric Skillet>. One batch produces two rolls from the 250 mB of purée made by two grapes."
         }
       ]
     }

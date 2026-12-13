@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 303,
   "title": "Sorghum Dough",
-  "summary": "Mix two portions of sorghum flour and 250 mB of water for two portions of dough.",
+  "summary": "Dough mixed from sorghum flour and water, ready to bake into flatbread.",
   "icon": "cvera:sorghum_dough",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Hydrate §<link;cvera:sorghum_flour#overview;Sorghum Flour> in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>. Bake each portion over a campfire for one §<link;cvera:sorghum_flatbread#overview;Sorghum Flatbread>."
+          "text": "Combine 2 §<link;cvera:sorghum_flour#overview;Sorghum Flour> and 250 mB of water in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to make 2 portions of dough. Bake each portion over a campfire to get a §<link;cvera:sorghum_flatbread#overview;Sorghum Flatbread>."
         }
       ]
     }

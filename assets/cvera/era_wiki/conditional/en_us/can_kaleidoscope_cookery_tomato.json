@@ -3,7 +3,7 @@
   "category": "cans",
   "order": 446,
   "title": "Canned Tomato (Kaleidoscope Cookery)",
-  "summary": "Restores 2 hunger and 2 saturation.",
+  "summary": "Restores 2 hunger and 2 saturation, and can still be eaten at full hunger.",
   "icon": "cvera:can/kaleidoscope_cookery/tomato",
   "tags": [
     "Canned food",
@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Combine 1 × Tomato and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+          "text": "Put 1 Tomato and 1 §<link;cvera:empty_can#overview;Empty Can> into a §<link;mhera:solid_canner#overview;Solid Canner>, or use solid canning mode in a §<link;mhera:canner#overview;Canning Machine>, to seal this can."
         },
         {
           "type": "paragraph",
-          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_kaleidoscope_cookery_tomato#overview;Tomato Juice (Kaleidoscope Cookery)>, §<link;cvera:bottle_sauce_kaleidoscope_cookery_tomato#overview;Tomato Purée (Kaleidoscope Cookery)>."
+          "text": "You can also turn the same ingredient into §<link;cvera:bottle_juice_kaleidoscope_cookery_tomato#overview;Tomato Juice (Kaleidoscope Cookery)> and §<link;cvera:bottle_sauce_kaleidoscope_cookery_tomato#overview;Tomato Purée (Kaleidoscope Cookery)>."
         }
       ]
     },
@@ -34,7 +34,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+          "text": "You can eat this even at full hunger to top up your saturation. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
         }
       ]
     }

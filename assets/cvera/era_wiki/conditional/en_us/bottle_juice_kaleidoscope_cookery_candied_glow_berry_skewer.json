@@ -3,7 +3,7 @@
   "category": "juice",
   "order": 540,
   "title": "Candied Glow Berry Skewer Juice (Kaleidoscope Cookery)",
-  "summary": "A 250 mB bottle. Restores 10 hunger and 1.6 saturation.",
+  "summary": "Each 250 mB bottle restores 10 hunger and 1.6 saturation.",
   "icon": "cvera:bottle/juice/kaleidoscope_cookery/candied_glow_berry_skewer",
   "tags": [
     "Juices",
@@ -21,15 +21,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Press 1 × Candied Glow Berry Skewer in the §<link;cvera:juicer#overview;Juicer> to make 250 mB, enough for one bottle."
+          "text": "Load 1 Candied Glow Berry Skewer into a §<link;cvera:juicer#overview;Juicer> to press 250 mB of juice, enough for one bottle, with no water needed."
         },
         {
           "type": "paragraph",
-          "text": "Leave room in the byproduct slot for the original stick."
+          "text": "The original stick goes to the remainder slot when processing finishes, so leave space for it."
         },
         {
           "type": "paragraph",
-          "text": "Without upgrades, each batch takes 80 ticks and uses 320 EU."
+          "text": "Without upgrades, each batch takes 80 ticks (4 seconds) and uses 320 EU."
         }
       ]
     },
@@ -39,11 +39,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+          "text": "Bottle the liquid in a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or using the filling mode of a §<link;mhera:canner#overview;Canning Machine>; drinking it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
         },
         {
           "type": "paragraph",
-          "text": "Grants Night Vision for 20 seconds."
+          "text": "Drinking this grants Night Vision for 20 seconds."
         }
       ]
     },
@@ -53,7 +53,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Other products from this ingredient include §<link;cvera:can_kaleidoscope_cookery_candied_glow_berry_skewer#overview;Canned Candied Glow Berry Skewer (Kaleidoscope Cookery)>, §<link;cvera:bottle_sauce_kaleidoscope_cookery_candied_glow_berry_skewer#overview;Candied Glow Berry Skewer Purée (Kaleidoscope Cookery)>."
+          "text": "You can also turn the same ingredient into §<link;cvera:can_kaleidoscope_cookery_candied_glow_berry_skewer#overview;Canned Candied Glow Berry Skewer (Kaleidoscope Cookery)> and §<link;cvera:bottle_sauce_kaleidoscope_cookery_candied_glow_berry_skewer#overview;Candied Glow Berry Skewer Purée (Kaleidoscope Cookery)>."
         }
       ]
     }

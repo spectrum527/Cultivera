@@ -3,7 +3,7 @@
   "category": "wine",
   "order": 817,
   "title": "Premium Sorghum Spirit",
-  "summary": "Grants +2 attack damage for 45 seconds.",
+  "summary": "Drinking this grants +2 attack damage for 45 seconds.",
   "icon": "cvera:bottle/wine/sorghum_spirit/aged",
   "tags": [
     "Wines and spirits",
@@ -16,15 +16,15 @@
   "sections": [
     {
       "id": "overview",
-      "title": "One batch",
+      "title": "Brewing one batch",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use 4 × §<link;cvera:sorghum#overview;Sorghum> and 1,000 mB of water per batch. Select Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks."
+          "text": "First ferment 4 §<link;cvera:sorghum#overview;Sorghum> and 1,000 mB of water for 2 rounds at the Premium grade to make 1,000 mB of mash. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks (10 minutes), and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks (7 minutes 30 seconds)."
         },
         {
           "type": "paragraph",
-          "text": "Feed all 1,000 mB of mash into the §<link;cvera:distiller#overview;Distiller> to produce 500 mB of spirits of the same grade, enough for two bottles."
+          "text": "Mash cannot be drunk directly. Feed all 1,000 mB into a §<link;cvera:distiller#overview;Distiller> to produce 500 mB of spirits at the same grade, enough for 2 bottles."
         }
       ]
     },
@@ -34,15 +34,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<link;mhera:fluid_bottler#overview;Fluid Bottler> fills 250 mB per bottle. Drinking returns the bottle. Alcoholic drinks share a 5-second cooldown. A new drink replaces the previous effect."
+          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff."
         },
         {
           "type": "paragraph",
-          "text": "The §<link;cvera:rectifier#overview;Rectifier> yields 100 mB of ethanol per 250 mB of this drink. Aging extends its effect without increasing ethanol yield."
+          "text": "In a §<link;cvera:rectifier#overview;Rectifier>, every 250 mB yields 100 mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output."
         },
         {
           "type": "paragraph",
-          "text": "Other grades include §<link;cvera:bottle_wine_sorghum_spirit_young#overview;Standard Sorghum Spirit>, §<link;cvera:bottle_wine_sorghum_spirit_reserve#overview;Reserve Sorghum Spirit>."
+          "text": "This drink also comes in §<link;cvera:bottle_wine_sorghum_spirit_young#overview;Standard Sorghum Spirit> and §<link;cvera:bottle_wine_sorghum_spirit_reserve#overview;Reserve Sorghum Spirit>."
         }
       ]
     }

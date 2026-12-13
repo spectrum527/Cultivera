@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 307,
   "title": "烤玉米",
-  "summary": "用营火烤熟玉米，恢复 5 点饱食度和 6 点饱和度。",
+  "summary": "烤熟的玉米，每根恢复 5 点饱食度和 6 点饱和度。",
   "icon": "cvera:roasted_corn",
   "tags": [
     "面点与备料"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "每根§<link;cvera:corn#overview;玉米>烤 600 刻。装有农夫乐事时，也可在§<link;cvera:electric_skillet#overview;全自动电煎锅>上煎熟。烤好的玉米可做成§<link;cvera:can_cvera_roasted_corn#overview;烤玉米罐头>。若要榨汁，每份还需 125 mB 水。"
+          "text": "把§<link;cvera:corn#overview;玉米>架在营火上烤 600 刻（30 秒）就能得到烤玉米；如果装了农夫乐事，也可以放进§<link;cvera:electric_skillet#overview;全自动电煎锅>里快速煎熟。烤玉米还能封装成§<link;cvera:can_cvera_roasted_corn#overview;烤玉米罐头>，要是拿去榨汁，由于食材偏干，每份需要额外补 125 mB 水。"
         }
       ]
     }

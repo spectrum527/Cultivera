@@ -3,7 +3,7 @@
   "category": "production",
   "order": 7,
   "title": "亚麻茎",
-  "summary": "亚麻茎可手剥，也可以用刀切出双份纤维。",
+  "summary": "收割成熟亚麻得到的茎秆，手工能剥出 1 份纤维，用刀切则能得到双倍。",
   "icon": "cvera:flax",
   "tags": [
     "种植与收获"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "播种§<link;cvera:flax_seeds#overview;亚麻籽>并收割成熟植株。合成栏里每份茎可剥出 1 份§<link;cvera:flax_fiber#overview;亚麻纤维>。使用农夫乐事的砧板或配刀的§<link;cvera:electric_board#overview;全自动切割板>，每份可得 2 份纤维。"
+          "text": "种下§<link;cvera:flax_seeds#overview;亚麻籽>并收割成熟植株，就能得到亚麻茎。把 1 根亚麻茎放进合成栏可以直接剥出 1 份§<link;cvera:flax_fiber#overview;亚麻纤维>。如果装了农夫乐事，用刀在砧板上切，或者交给装了刀的§<link;cvera:electric_board#overview;全自动切割板>处理，每根亚麻茎能切出 2 份纤维。"
         }
       ]
     }

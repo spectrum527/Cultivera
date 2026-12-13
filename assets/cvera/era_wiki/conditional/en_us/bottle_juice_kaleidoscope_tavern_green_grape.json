@@ -3,7 +3,7 @@
   "category": "juice",
   "order": 550,
   "title": "Green Grape Juice (Kaleidoscope Tavern)",
-  "summary": "A 250 mB bottle. Restores 4 hunger and 4 saturation.",
+  "summary": "Each 250 mB bottle restores 4 hunger and 4 saturation.",
   "icon": "cvera:bottle/juice/kaleidoscope_tavern/green_grape",
   "tags": [
     "Juices",
@@ -21,11 +21,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Press 2 × Green Grape in the §<link;cvera:juicer#overview;Juicer> to make 250 mB, enough for one bottle."
+          "text": "Load 2 Green Grapes into a §<link;cvera:juicer#overview;Juicer> to press 250 mB of juice, enough for one bottle, with no water needed."
         },
         {
           "type": "paragraph",
-          "text": "Without upgrades, each batch takes 80 ticks and uses 320 EU."
+          "text": "Without upgrades, each batch takes 80 ticks (4 seconds) and uses 320 EU."
         }
       ]
     },
@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+          "text": "Bottle the liquid in a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or using the filling mode of a §<link;mhera:canner#overview;Canning Machine>; drinking it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
         }
       ]
     },
@@ -45,7 +45,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Other products from this ingredient include §<link;cvera:can_kaleidoscope_tavern_green_grape#overview;Canned Green Grape (Kaleidoscope Tavern)>, §<link;cvera:bottle_sauce_kaleidoscope_tavern_green_grape#overview;Green Grape Purée (Kaleidoscope Tavern)>."
+          "text": "You can also turn the same ingredient into §<link;cvera:can_kaleidoscope_tavern_green_grape#overview;Canned Green Grape (Kaleidoscope Tavern)> and §<link;cvera:bottle_sauce_kaleidoscope_tavern_green_grape#overview;Green Grape Purée (Kaleidoscope Tavern)>."
         }
       ]
     }

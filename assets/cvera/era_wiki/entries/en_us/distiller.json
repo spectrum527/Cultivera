@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 113,
   "title": "Distiller",
-  "summary": "Turn 1,000 mB of mash or red wine into 500 mB of spirits of the same grade.",
+  "summary": "Distills 1,000 mB of grain mash or red wine into 500 mB of spirits at the same grade.",
   "icon": "cvera:distiller",
   "tags": [
     "Machines and appliances"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Sorghum mash gives sorghum spirit, corn mash gives whiskey and red wine gives brandy. To make §<link;cvera:bottle_wine_brandy_reserve#overview;Reserve Brandy>, age red wine for three rounds in a §<link;cvera:barrel#overview;Barrel> first."
+          "text": "Sorghum mash distills into sorghum spirit, corn mash into corn whiskey, and red wine into brandy. Spirits inherit the grade of the input, so to make §<link;cvera:bottle_wine_brandy_reserve#overview;Reserve Brandy>, age red wine to Reserve in a §<link;cvera:barrel#overview;Barrel> before distilling it."
         },
         {
           "type": "paragraph",
-          "text": "Each batch fills two bottles. Feed finished spirits to a §<link;cvera:rectifier#overview;Rectifier> to recover ethanol."
+          "text": "Each batch yields 500 mB, enough for two bottles. To turn finished wine or spirits into fuel ethanol, feed them into a §<link;cvera:rectifier#overview;Rectifier>."
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Voltage tier 1, max voltage 32 EU/p. Base draw is 8 EU/t."
+          "text": "Runs at voltage tier 1 (low voltage), accepting up to 32 EU/packet with a base draw of 8 EU/t."
         },
         {
           "type": "paragraph",
-          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>, §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>, §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling>, §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector>."
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, and §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>. For automation, you can install item transfer upgrades (§<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, and §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>), plus §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling> and §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector>."
         }
       ]
     },

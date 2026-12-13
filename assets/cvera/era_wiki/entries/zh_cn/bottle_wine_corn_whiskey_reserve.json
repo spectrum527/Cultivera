@@ -3,7 +3,7 @@
   "category": "wine",
   "order": 821,
   "title": "玉米威士忌（典藏）",
-  "summary": "饮用后攻击速度 +15%，持续 60 秒。",
+  "summary": "饮用后获得攻击速度 +15%，持续 60 秒。",
   "icon": "cvera:bottle/wine/corn_whiskey/reserve",
   "tags": [
     "酿造酒与烈酒",
@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "每批用 4 × §<link;cvera:corn#overview;玉米> 和 1,000 mB 水。选择「典藏」，发酵 3 轮。§<link;cvera:barrel#overview;酒桶>共需 18,000 刻，§<link;cvera:iron_barrel#overview;铁皮酒桶>共需 13,500 刻。"
+          "text": "先在酒桶里放入 4 根§<link;cvera:corn#overview;玉米>和 1,000 mB 水，把目标品质设为「典藏」并发酵 3 轮，酿出 1,000 mB 酒醪。用§<link;cvera:barrel#overview;酒桶>一共需要 18,000 刻（15 分钟），改用§<link;cvera:iron_barrel#overview;铁皮酒桶>则只需 13,500 刻（11 分 15 秒）。"
         },
         {
           "type": "paragraph",
-          "text": "将酿出的 1,000 mB 酒醪送入§<link;cvera:distiller#overview;蒸馏机>，产出 500 mB 同品质成酒，够装两瓶。"
+          "text": "酒醪不能直接喝，把这 1,000 mB 酒醪送进§<link;cvera:distiller#overview;蒸馏机>后，会蒸馏出 500 mB 同品质烈酒，够灌装 2 瓶。"
         }
       ]
     },
@@ -34,15 +34,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>每瓶灌装 250 mB，喝完退回玻璃瓶。所有酒品共享 5 秒冷却，后喝的酒会替换上一次的增益。"
+          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>（或§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式）每瓶灌装 250 mB，喝完会退回空玻璃瓶。所有酒类共享 5 秒饮用冷却，而且身上同时只能保留一种酒类增益，喝下另一种酒会替换掉之前的增益。"
         },
         {
           "type": "paragraph",
-          "text": "每 250 mB 成酒在§<link;cvera:rectifier#overview;精馏机>中产出 90 mB 乙醇。升品延长增益时间，不增加乙醇产量。"
+          "text": "送进§<link;cvera:rectifier#overview;精馏机>后，每 250 mB 能提炼出 90 mB 乙醇。提高品质只会让饮用增益持续更久，不会多产乙醇。"
         },
         {
           "type": "paragraph",
-          "text": "同酒种的其他品质有§<link;cvera:bottle_wine_corn_whiskey_young#overview;玉米威士忌（标准）>、§<link;cvera:bottle_wine_corn_whiskey_aged#overview;玉米威士忌（佳品）>。"
+          "text": "同种酒还可以酿成§<link;cvera:bottle_wine_corn_whiskey_young#overview;玉米威士忌（标准）>和§<link;cvera:bottle_wine_corn_whiskey_aged#overview;玉米威士忌（佳品）>。"
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 305,
   "title": "Corn Beef Patty Mix",
-  "summary": "One ear of corn, one wheat dough and 250 mB of beef purée make two patties ready to cook.",
+  "summary": "A filling mixed from corn, wheat dough, and beef purée, making two patties per batch.",
   "icon": "cvera:corn_beef_patty_mix",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Process cooked beef into §<link;cvera:bottle_sauce_minecraft_cooked_beef#overview;Cooked Beef Purée> in the §<link;cvera:food_processor#overview;Food Processor>. Feed the liquid, §<link;cvera:corn#overview;Corn> and Farmer’s Delight wheat dough into the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>. Cook each portion on a campfire for a §<link;cvera:corn_beef_patty#overview;Corn Beef Patty>."
+          "text": "Blend steak into §<link;cvera:bottle_sauce_minecraft_cooked_beef#overview;beef purée> in a §<link;cvera:food_processor#overview;Food Processor>. Combine 250 mB of that purée, 1 ear of §<link;cvera:corn#overview;Corn>, and 1 Farmer's Delight wheat dough in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> for two portions of mix. Cook each portion over a campfire to make a §<link;cvera:corn_beef_patty#overview;Corn Beef Patty>."
         }
       ]
     }

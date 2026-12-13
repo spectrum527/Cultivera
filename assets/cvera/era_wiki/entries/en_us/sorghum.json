@@ -3,7 +3,7 @@
   "category": "production",
   "order": 10,
   "title": "Sorghum",
-  "summary": "Sow the grain itself. Each mature stalk yields three to five grains.",
+  "summary": "Plant sorghum directly without separate seeds; each mature stalk yields 3 to 5 grains.",
   "icon": "cvera:sorghum",
   "tags": [
     "Growing and harvesting"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Gather wild sorghum in a savanna or trade with an apprentice farmer. Plant on farmland with one clear block above. Save one grain for replanting."
+          "text": "Gather wild sorghum in savannas or buy it from an apprentice farmer villager. Like corn, sorghum grows two blocks tall, so leave one empty block above the farmland and keep one grain after harvest to replant."
         },
         {
           "type": "paragraph",
-          "text": "Mill the grain into §<link;cvera:sorghum_flour#overview;Sorghum Flour> in the §<link;cvera:food_processor#overview;Food Processor>. Two grains make two servings of §<link;cvera:bowl_sorghum_porridge#overview;Sorghum Porridge>. Four can be fermented into mash for §<link;cvera:bottle_wine_sorghum_spirit_young#overview;Standard Sorghum Spirit>."
+          "text": "Mill sorghum in a §<link;cvera:food_processor#overview;Food Processor> to make §<link;cvera:sorghum_flour#overview;Sorghum Flour>, or cook 2 grains in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> for two bowls of §<link;cvera:bowl_sorghum_porridge#overview;sorghum porridge>. Four grains ferment into mash in a §<link;cvera:barrel#overview;Barrel>, which a §<link;cvera:distiller#overview;Distiller> turns into §<link;cvera:bottle_wine_sorghum_spirit_young#overview;Sorghum Spirit>."
         }
       ]
     }

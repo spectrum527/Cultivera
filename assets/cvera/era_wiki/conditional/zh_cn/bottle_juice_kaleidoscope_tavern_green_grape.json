@@ -3,7 +3,7 @@
   "category": "juice",
   "order": 550,
   "title": "瓶装青提葡萄汁（森罗酒馆）",
-  "summary": "每瓶 250 mB，恢复 4 点饱食度和 4 点饱和度。",
+  "summary": "每瓶 250 mB，饮用后恢复 4 点饱食度和 4 点饱和度。",
   "icon": "cvera:bottle/juice/kaleidoscope_tavern/green_grape",
   "tags": [
     "果蔬汁",
@@ -21,11 +21,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:juicer#overview;榨汁机>中用 2 份青提葡萄榨汁，产出 250 mB，正好装一瓶。"
+          "text": "把 2 串青提葡萄放进§<link;cvera:juicer#overview;榨汁机>就能榨出 250 mB 青提葡萄汁，正好够装一瓶，不需要加水。"
         },
         {
           "type": "paragraph",
-          "text": "未安装升级时，每批加工 80 刻，耗电 320 EU。"
+          "text": "不装升级时，每批耗时 80 刻（4 秒），共消耗 320 EU。"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+          "text": "把原液送进§<link;mhera:fluid_bottler#overview;流体装罐机>（或§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式）即可灌装到玻璃瓶里，喝完会退回空玻璃瓶。也可以直接灌进§<link;cvera:meal_flask#overview;餐瓶>随身携带。"
         }
       ]
     },
@@ -45,7 +45,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "同一种原料还可制成§<link;cvera:can_kaleidoscope_tavern_green_grape#overview;青提葡萄罐头（森罗酒馆）>、§<link;cvera:bottle_sauce_kaleidoscope_tavern_green_grape#overview;瓶装青提葡萄酱（森罗酒馆）>。"
+          "text": "用同一种原料还可以制作§<link;cvera:can_kaleidoscope_tavern_green_grape#overview;青提葡萄罐头（森罗酒馆）>和§<link;cvera:bottle_sauce_kaleidoscope_tavern_green_grape#overview;瓶装青提葡萄酱（森罗酒馆）>。"
         }
       ]
     }

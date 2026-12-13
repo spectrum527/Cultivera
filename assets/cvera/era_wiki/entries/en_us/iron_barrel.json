@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 112,
   "title": "Iron Barrel",
-  "summary": "Ferment one to four identical batches together in 4,500 ticks per round.",
+  "summary": "Ferments one to four identical batches at once in 4,500 ticks (3 minutes 45 seconds) per round.",
   "icon": "cvera:iron_barrel",
   "tags": [
     "Machines and appliances"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Select the batch count before loading. Four batches of red wine require 16 × §<link;cvera:grape#overview;Grape> and 4,000 mB of water. The batches ferment together, so only the chosen grade changes the time."
+          "text": "Choose a batch count from 1 to 4 before loading, then supply that multiple of the ingredients and water. Four batches of red wine take 16 §<link;cvera:grape#overview;grapes> and 4,000 mB of water. Because all batches ferment together, only your target grade changes the total wait time."
         },
         {
           "type": "paragraph",
-          "text": "As with a §<link;cvera:barrel#overview;Barrel>, drawing liquid locks the grade. Empty the previous batch before changing ingredients."
+          "text": "Just like a §<link;cvera:barrel#overview;Barrel>, drawing any liquid locks the grade of the rest, and you need to drain the barrel completely before switching to another recipe."
         }
       ]
     },
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Fermentation needs no EU. Barrels have no battery or upgrade slots."
+          "text": "Fermentation uses no electricity, and barrels have no battery or upgrade slots."
         }
       ]
     },

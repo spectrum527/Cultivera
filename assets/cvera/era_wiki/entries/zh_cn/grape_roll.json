@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 311,
   "title": "葡萄面包卷",
-  "summary": "一个葡萄面包卷恢复 5 点饱食度和 4 点饱和度。",
+  "summary": "烤熟的葡萄面包卷，每个恢复 5 点饱食度和 4 点饱和度。",
   "icon": "cvera:grape_roll",
   "tags": [
     "面点与备料"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "把§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>在营火上烤 600 刻，或交给§<link;cvera:electric_skillet#overview;全自动电煎锅>。一批生坯能烤出两个面包卷，共用两串葡萄制成的 250 mB 果酱。"
+          "text": "把§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>放上营火烤 600 刻（30 秒），或者放进§<link;cvera:electric_skillet#overview;全自动电煎锅>加热，就能烤出葡萄面包卷。一批生坯能烤 2 个，正好用掉两串葡萄打出的 250 mB 果酱。"
         }
       ]
     }

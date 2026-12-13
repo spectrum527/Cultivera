@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 304,
   "title": "番茄面料包",
-  "summary": "用番茄汁、洋葱和生意面配成一份待煮的面料包。",
+  "summary": "用番茄汁、洋葱和生意面配好的半成品料包，下锅煮熟就是番茄汤面。",
   "icon": "cvera:tomato_noodle_mix",
   "tags": [
     "面点与备料"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "需要农夫乐事。在§<link;mhera:chemical_reaction_pool#overview;化学反应池>里放入 1 份生意面、1 个洋葱和 250 mB 农夫乐事番茄榨出的汁。这里用的是鲜汁，不能用番茄酱代替。"
+          "text": "需要安装农夫乐事。在§<link;mhera:chemical_reaction_pool#overview;化学反应池>里放入 1 份生意面、1 个洋葱和 250 mB 用农夫乐事番茄榨出的番茄汁，就能配出 1 份番茄面料包。这里必须用榨出来的番茄汁，不能拿番茄酱顶替。"
         },
         {
           "type": "paragraph",
-          "text": "将料包放进厨锅或§<link;cvera:electric_pot#overview;全自动电厨锅>，另备 1 只碗盛出§<link;cvera:tomato_noodles#overview;番茄汤面>。"
+          "text": "把料包放进农夫乐事厨锅或§<link;cvera:electric_pot#overview;全自动电厨锅>里煮，同时准备 1 只空碗，煮好就能盛出§<link;cvera:tomato_noodles#overview;番茄汤面>。"
         }
       ]
     }

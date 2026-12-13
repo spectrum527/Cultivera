@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 103,
   "title": "厨房机器供电底座",
-  "summary": "为正上方的一台厨具供电，并集中管理电池、升级和自动进出料。",
+  "summary": "用来给正上方的一台电动厨具供电，并统一管理电池、升级和物品进出料。",
   "icon": "cvera:kitchen_base",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在底座上放一台§<link;cvera:electric_pot#overview;全自动电厨锅>、§<link;cvera:electric_board#overview;全自动切割板>或§<link;cvera:electric_skillet#overview;全自动电煎锅>。底座接入电网，厨具决定用电量和配方。移走底座后，厨具暂停工作。"
+          "text": "把§<link;cvera:electric_pot#overview;全自动电厨锅>、§<link;cvera:electric_board#overview;全自动切割板>或§<link;cvera:electric_skillet#overview;全自动电煎锅>直接放在供电底座正上方，再把电网电缆接到供电底座的侧面或底面就能开工。实际配方和耗电量由上方厨具决定，拆掉底座后厨具会立刻暂停。"
         },
         {
           "type": "paragraph",
-          "text": "将电池和升级装进底座。在下方接入物流，通过底座访问上方厨具的物品槽。"
+          "text": "电池槽和升级槽都集中在底座里。做自动化时，把漏斗或管道接在底座的底面或侧面，就能穿过底座读写上方厨具的物品槽。"
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电压等级1，最大电压32 EU/p。用电量取决于上方厨具。"
+          "text": "电压等级为 1 级（低压），单包最大输入 32 EU。底座本身不耗电，实际功耗取决于正上方放置的电动厨具。"
         },
         {
           "type": "paragraph",
-          "text": "四个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;高压升级>、§<link;mhera:energy_storage_upgrade#overview;储能升级>、§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>、§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>、§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>。"
+          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和§<link;mhera:transformer_upgrade#overview;高压升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>）。"
         }
       ]
     },

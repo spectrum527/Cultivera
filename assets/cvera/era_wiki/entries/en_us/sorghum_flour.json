@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 302,
   "title": "Sorghum Flour",
-  "summary": "Mill one grain of sorghum into one portion of flour for flatbread.",
+  "summary": "Milled from sorghum grain as the first step toward sorghum flatbread.",
   "icon": "cvera:sorghum_flour",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use milling mode on the §<link;cvera:food_processor#overview;Food Processor> with §<link;cvera:sorghum#overview;Sorghum>. Mix two flour and 250 mB of water in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> for two portions of §<link;cvera:sorghum_dough#overview;Sorghum Dough>."
+          "text": "Mill §<link;cvera:sorghum#overview;Sorghum> in a §<link;cvera:food_processor#overview;Food Processor> at one grain per portion of flour. Combine 2 flour and 250 mB of water in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to make 2 §<link;cvera:sorghum_dough#overview;Sorghum Dough>."
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "production",
   "order": 8,
   "title": "Corn Kernels",
-  "summary": "Split one ear into two kernels and leave room above each planting.",
+  "summary": "Seeds for growing corn, gathered from wild plants, traded from farmers, or split from an ear of corn.",
   "icon": "cvera:corn_kernels",
   "tags": [
     "Growing and harvesting"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Find wild corn in plains or sunflower plains, or trade with an apprentice farmer. From stage 4 corn takes two blocks of height. A blocked plant stops at stage 3."
+          "text": "Look for wild corn in plains and sunflower plains, trade with an apprentice farmer, or place one ear of §<link;cvera:corn#overview;Corn> in a crafting grid to get 2 kernels."
         },
         {
           "type": "paragraph",
-          "text": "A mature plant yields one or two ears of §<link;cvera:corn#overview;Corn> and one or two kernels."
+          "text": "Plant kernels on farmland with at least one empty block above them. Starting at stage 4, corn grows two blocks tall, and anything overhead will stall it at stage 3. A mature plant yields 1 to 2 ears of §<link;cvera:corn#overview;Corn> and 1 to 2 kernels."
         }
       ]
     },

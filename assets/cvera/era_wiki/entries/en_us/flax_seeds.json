@@ -3,7 +3,7 @@
   "category": "production",
   "order": 6,
   "title": "Flax Seeds",
-  "summary": "Look for wild flax in meadows or sunflower plains, or buy seeds from an apprentice farmer.",
+  "summary": "Find wild flax in meadows and sunflower plains, or buy flax seeds from an apprentice farmer.",
   "icon": "cvera:flax_seeds",
   "tags": [
     "Growing and harvesting"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Plant on farmland or rich soil farmland. Flax needs no support. Harvest a mature plant for two or three §<link;cvera:flax#overview;Flax> stalks and one or two seeds. Save a seed for replanting."
+          "text": "Plant flax seeds on regular farmland or rich soil farmland. Flax grows without any trellis or fence. Harvesting a mature plant drops 2 to 3 §<link;cvera:flax#overview;flax stalks> and 1 to 2 seeds, so save one seed to replant."
         }
       ]
     }

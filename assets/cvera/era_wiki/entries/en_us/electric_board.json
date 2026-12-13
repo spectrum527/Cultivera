@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 105,
   "title": "Electric Board",
-  "summary": "Run Farmer’s Delight cutting recipes with their tools, enchantments and chance drops.",
+  "summary": "Automates Farmer's Delight cutting board recipes while keeping tool requirements, enchantments, and chance drops.",
   "icon": "cvera:electric_board",
   "tags": [
     "Machines and appliances"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Mount it on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Supply the ingredient and matching tool. Durability is spent when the cut finishes. A knife yields two §<link;cvera:flax_fiber#overview;Flax Fiber> from one §<link;cvera:flax#overview;Flax>. Leave space for straw when cutting rice panicles."
+          "text": "Mount the board on a §<link;cvera:kitchen_base#overview;Kitchen Base> and load an ingredient along with the matching tool. Tool durability is spent only when a cut finishes, and enchantments such as Fortune plus chance-based drops work just as they do by hand. Cutting §<link;cvera:flax#overview;Flax> with a knife yields 2 §<link;cvera:flax_fiber#overview;flax fibers>, and cutting rice panicles needs extra output space for straw."
         }
       ]
     },
@@ -28,11 +28,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Base voltage tier 1, max voltage 32 EU/p. Base draw is 4 EU/t."
+          "text": "Powered through the base below at voltage tier 1 (low voltage), accepting up to 32 EU/packet with a base draw of 4 EU/t."
         },
         {
           "type": "paragraph",
-          "text": "Install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> below. Connect the cable to that base."
+          "text": "Do not wire cables directly to the appliance; install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> underneath."
         }
       ]
     },

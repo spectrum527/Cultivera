@@ -3,7 +3,7 @@
   "category": "materials",
   "order": 206,
   "title": "Ethanol Bucket",
-  "summary": "Holds 1,000 mB of ethanol.",
+  "summary": "Holds 1,000 mB of ethanol, matching the capacity and energy output of an ethanol cell.",
   "icon": "cvera:ethanol_bucket",
   "tags": [
     "Materials and containers"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use an empty bucket on a §<link;cvera:rectifier#overview;Rectifier> once its output tank contains at least 1,000 mB of ethanol. An §<link;cvera:ethanol_cell#overview;Ethanol Cell> holds the same amount."
+          "text": "Wait until the output tank of a §<link;cvera:rectifier#overview;Rectifier> holds at least 1,000 mB of ethanol, then right-click the machine with an empty bucket. One bucket holds the same amount as an §<link;cvera:ethanol_cell#overview;Ethanol Cell>."
         },
         {
           "type": "paragraph",
-          "text": "Use the filled bucket on a §<link;mhera:semifluid_generator#overview;Semifluid Generator> to transfer the fuel and recover the empty bucket. One bucket of ethanol generates 24,000 EU."
+          "text": "Right-click a §<link;mhera:semifluid_generator#overview;Semifluid Generator> with the ethanol bucket to pour the fuel in and keep the empty bucket. Burning a full bucket generates 24,000 EU."
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "porridge",
   "order": 701,
   "title": "碗装玉米粥",
-  "summary": "每碗 250 mB，恢复 4 点饱食度和 4 点饱和度。",
+  "summary": "每碗 250 mB，喝完恢复 4 点饱食度和 4 点饱和度。",
   "icon": "cvera:bowl/corn_porridge",
   "tags": [
     "粥",
@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:porridge_cooker#overview;电粥锅>中加入 2 份§<link;cvera:corn#overview;玉米>和 500 mB 水，得到 500 mB 粥。用空碗右击出液面，每次盛出 250 mB。"
+          "text": "在§<link;cvera:porridge_cooker#overview;电粥锅>里放入 2 根§<link;cvera:corn#overview;玉米>并通入 500 mB 水，就能煮出 500 mB 粥。拿空碗右键出液面，每次可以盛出 250 mB。"
         },
         {
           "type": "paragraph",
-          "text": "未安装升级时，每批加工 200 刻，耗电 1,600 EU。"
+          "text": "不装升级时，每批耗时 200 刻（10 秒），共消耗 1,600 EU。"
         }
       ]
     },
@@ -34,11 +34,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "吃完返还空碗。也可以直接用粥液灌装§<link;cvera:meal_flask#overview;餐瓶>。"
+          "text": "喝完会退回空碗。不想占背包格子的话，也可以用管道把粥直接灌进§<link;cvera:meal_flask#overview;餐瓶>。"
         },
         {
           "type": "paragraph",
-          "text": "装有农夫乐事时，获得舒适，持续 30 秒。"
+          "text": "如果安装了农夫乐事，喝完还会获得 30 秒舒适效果。"
         }
       ]
     }

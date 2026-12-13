@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 106,
   "title": "全自动电煎锅",
-  "summary": "逐件处理农夫乐事煎锅接受的营火配方。",
+  "summary": "一次煎烤一件食材，支持所有能在农夫乐事原版煎锅上使用的营火配方。",
   "icon": "cvera:electric_skillet",
   "tags": [
     "机器与厨具"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>上方。以§<link;cvera:corn#overview;玉米>为例，营火上需 600 刻，电煎锅只需 120 刻即可得到§<link;cvera:roasted_corn#overview;烤玉米>。只有烟熏配方的食材无法在此加工。"
+          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>正上方就能供电运行。它比直接架营火快得多，比如把§<link;cvera:corn#overview;玉米>烤成§<link;cvera:roasted_corn#overview;烤玉米>，在营火上要等 600 刻（30 秒），用电煎锅只要 120 刻（6 秒）。只有烟熏炉才有的专属配方没法在这里加工。"
         }
       ]
     },
@@ -28,11 +28,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "底座电压等级1，最大电压32 EU/p。基础功耗 8 EU/t。"
+          "text": "这台厨具由下方的供电底座供电，底座电压等级为 1 级（低压），单包最大输入 32 EU，本机基础功耗为 8 EU/t。"
         },
         {
           "type": "paragraph",
-          "text": "在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>安装电池及升级，厨具本身不接电缆。"
+          "text": "厨具本体不能直接接电线，电池和各类升级都要装在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>里。"
         }
       ]
     },

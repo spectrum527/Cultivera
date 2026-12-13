@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 104,
   "title": "全自动电厨锅",
-  "summary": "自动执行农夫乐事厨锅配方，按份分装并保留余物。",
+  "summary": "接在供电底座上使用的自动厨锅，按农夫乐事原配方炖菜、自动盛碗并退回原料残留容器。",
   "icon": "cvera:electric_pot",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>上方。六个原料格按配方分别放料，烹饪时间沿用原配方。例如两个番茄要分开放，再放入一只碗盛番茄酱。"
+          "text": "需要放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>正上方才能通电工作。它有 6 个原料格，烹饪时长沿用农夫乐事原本的配方。如果配方需要多份同种食材，要把它们分开放进不同格子，比如做番茄酱时，2 个番茄要分占两格，同时在餐具格里放入空碗。"
         },
         {
           "type": "paragraph",
-          "text": "缺餐具时成品留在锅内，补齐后自动分装。用§<link;cvera:tomato_noodle_mix#overview;番茄面料包>做§<link;cvera:tomato_noodles#overview;番茄汤面>时记得备碗。"
+          "text": "如果菜已经煮好但餐具格里没碗，成品会先留在锅内暂存，等你补齐餐具后自动盛出来。用§<link;cvera:tomato_noodle_mix#overview;番茄面料包>煮§<link;cvera:tomato_noodles#overview;番茄汤面>时，也别忘了在餐具格放碗。"
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "底座电压等级1，最大电压32 EU/p。基础功耗 6 EU/t。"
+          "text": "这台厨具由下方的供电底座供电，底座电压等级为 1 级（低压），单包最大输入 32 EU，本机基础功耗为 6 EU/t。"
         },
         {
           "type": "paragraph",
-          "text": "在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>安装电池及升级，厨具本身不接电缆。"
+          "text": "厨具本体不能直接接电线，电池和各类升级都要装在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>里。"
         }
       ]
     },

@@ -3,7 +3,7 @@
   "category": "cans",
   "order": 413,
   "title": "Canned Chorus Fruit",
-  "summary": "Restores 4 hunger and 2.4 saturation.",
+  "summary": "Restores 4 hunger and 2.4 saturation, and can still be eaten at full hunger.",
   "icon": "cvera:can/minecraft/chorus_fruit",
   "tags": [
     "Canned food",
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Combine 1 × Chorus Fruit and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+          "text": "Put 1 Chorus Fruit and 1 §<link;cvera:empty_can#overview;Empty Can> into a §<link;mhera:solid_canner#overview;Solid Canner>, or use solid canning mode in a §<link;mhera:canner#overview;Canning Machine>, to seal this can."
         },
         {
           "type": "paragraph",
-          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_minecraft_chorus_fruit#overview;Chorus Fruit Juice>, §<link;cvera:bottle_sauce_minecraft_chorus_fruit#overview;Chorus Fruit Purée>."
+          "text": "You can also turn the same ingredient into §<link;cvera:bottle_juice_minecraft_chorus_fruit#overview;Chorus Fruit Juice> and §<link;cvera:bottle_sauce_minecraft_chorus_fruit#overview;Chorus Fruit Purée>."
         }
       ]
     },
@@ -33,11 +33,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Attempts a random teleport and shares a one-second cooldown with chorus fruit."
+          "text": "Eating this randomly teleports you nearby and shares a 1-second cooldown with chorus fruit."
         },
         {
           "type": "paragraph",
-          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can>."
+          "text": "You can eat this even at full hunger to top up saturation or trigger its effect. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
         }
       ]
     }

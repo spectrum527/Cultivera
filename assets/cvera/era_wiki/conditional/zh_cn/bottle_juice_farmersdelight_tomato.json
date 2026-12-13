@@ -3,7 +3,7 @@
   "category": "juice",
   "order": 518,
   "title": "瓶装番茄汁（农夫乐事）",
-  "summary": "每瓶 250 mB，恢复 2 点饱食度和 1.2 点饱和度。",
+  "summary": "每瓶 250 mB，饮用后恢复 2 点饱食度和 1.2 点饱和度。",
   "icon": "cvera:bottle/juice/farmersdelight/tomato",
   "tags": [
     "果蔬汁",
@@ -21,11 +21,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:juicer#overview;榨汁机>中用 2 份番茄榨汁，产出 250 mB，正好装一瓶。"
+          "text": "把 2 个番茄放进§<link;cvera:juicer#overview;榨汁机>就能榨出 250 mB 番茄汁，正好够装一瓶，不需要加水。"
         },
         {
           "type": "paragraph",
-          "text": "未安装升级时，每批加工 80 刻，耗电 320 EU。"
+          "text": "不装升级时，每批耗时 80 刻（4 秒），共消耗 320 EU。"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+          "text": "把原液送进§<link;mhera:fluid_bottler#overview;流体装罐机>（或§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式）即可灌装到玻璃瓶里，喝完会退回空玻璃瓶。也可以直接灌进§<link;cvera:meal_flask#overview;餐瓶>随身携带。"
         }
       ]
     },
@@ -45,11 +45,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "250 mB 鲜汁可制备一份§<link;cvera:tomato_noodle_mix#overview;番茄面料包>。"
+          "text": "把 250 mB 番茄汁、1 份生意面和 1 个洋葱送进§<link;mhera:chemical_reaction_pool#overview;化学反应池>，就能配出 1 份§<link;cvera:tomato_noodle_mix#overview;番茄面料包>。"
         },
         {
           "type": "paragraph",
-          "text": "同一种原料还可制成§<link;cvera:can_farmersdelight_tomato#overview;番茄罐头（农夫乐事）>、§<link;cvera:bottle_sauce_farmersdelight_tomato#overview;瓶装鲜番茄酱（农夫乐事）>。"
+          "text": "用同一种原料还可以制作§<link;cvera:can_farmersdelight_tomato#overview;番茄罐头（农夫乐事）>和§<link;cvera:bottle_sauce_farmersdelight_tomato#overview;瓶装鲜番茄酱（农夫乐事）>。"
         }
       ]
     }

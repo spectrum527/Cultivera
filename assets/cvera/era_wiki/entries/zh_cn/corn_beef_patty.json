@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 310,
   "title": "玉米牛肉饼",
-  "summary": "每块恢复 6 点饱食度和 7 点饱和度。",
+  "summary": "煎烤熟的玉米牛肉饼，每块恢复 6 点饱食度和 7 点饱和度。",
   "icon": "cvera:corn_beef_patty",
   "tags": [
     "面点与备料"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "把§<link;cvera:corn_beef_patty_mix#overview;玉米牛肉饼馅>放在营火上加热 600 刻，或用§<link;cvera:electric_skillet#overview;全自动电煎锅>加工。每份馅烤出一块肉饼，一批馅可烤两块。"
+          "text": "把§<link;cvera:corn_beef_patty_mix#overview;玉米牛肉饼馅>放在营火上加热 600 刻（30 秒），或者交给§<link;cvera:electric_skillet#overview;全自动电煎锅>煎熟，就能得到玉米牛肉饼。每份馅烤出 1 块，拌一次馅一共能做 2 块。"
         }
       ]
     }

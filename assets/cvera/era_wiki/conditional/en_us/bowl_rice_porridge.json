@@ -3,11 +3,11 @@
   "category": "porridge",
   "order": 702,
   "title": "Rice Porridge",
-  "summary": "A 250 mB bowl. Restores 5 hunger and 6 saturation.",
+  "summary": "Each 250 mB bowl restores 5 hunger and 6 saturation.",
   "icon": "cvera:bowl/rice_porridge",
   "tags": [
     "Porridge",
-    "Farmer’s Delight",
+    "Farmer's Delight",
     "Rice",
     "Porridge Cooker"
   ],
@@ -21,15 +21,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Combine 2 × Rice with 500 mB of water in the §<link;cvera:porridge_cooker#overview;Porridge Cooker> for 500 mB of porridge. Use an empty bowl on the outlet to draw 250 mB."
+          "text": "Cook 2 Rice with 500 mB of water in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> to make 500 mB of porridge. Right-click the fluid outlet with an empty bowl to scoop out 250 mB."
         },
         {
           "type": "paragraph",
-          "text": "Kaleidoscope Cookery rice also works. Both portions must come from the same source."
+          "text": "Rice from Kaleidoscope Cookery works here too, as long as both portions in the batch come from the same mod."
         },
         {
           "type": "paragraph",
-          "text": "Without upgrades, each batch takes 200 ticks and uses 1,600 EU."
+          "text": "Without upgrades, each batch takes 200 ticks (10 seconds) and uses 1,600 EU."
         }
       ]
     },
@@ -39,11 +39,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Eating returns an empty bowl. You can also fill a §<link;cvera:meal_flask#overview;Meal Flask> directly with porridge."
+          "text": "Eating a bowl returns the empty bowl. You can also pipe the porridge into a §<link;cvera:meal_flask#overview;Meal Flask> to carry it with you."
         },
         {
           "type": "paragraph",
-          "text": "With Farmer’s Delight, this also grants Comfort for 30 seconds."
+          "text": "When Farmer's Delight is installed, eating a bowl also grants Comfort for 30 seconds."
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "production",
   "order": 5,
   "title": "啤酒花",
-  "summary": "啤酒花给麦香啤酒提供香味，每批只需一份。",
+  "summary": "酿造麦香啤酒的必备原料，每一批只需要 1 份。",
   "icon": "cvera:hops",
   "tags": [
     "种植与收获"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;cvera:hops_rhizome#overview;啤酒花根茎>种植。每次从成熟藤蔓上采得 1 至 3 份，采后回到第 4 期。"
+          "text": "用§<link;cvera:hops_rhizome#overview;啤酒花根茎>种出藤蔓后，成熟时右键能摘到 1 到 3 份啤酒花。采完后植株会退回第 4 阶段，等它再次成熟又能继续采收。"
         },
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:barrel#overview;酒桶>中放入 1 份啤酒花、3 份小麦和 1,000 mB 水。第一轮完成即可取出§<link;cvera:bottle_wine_wheat_beer_young#overview;麦香啤酒（标准）>所需的酒液。"
+          "text": "在§<link;cvera:barrel#overview;酒桶>里放入 1 份啤酒花、3 份小麦和 1,000 mB 水，就能开始酿造。完成第一轮发酵后，就可以取出§<link;cvera:bottle_wine_wheat_beer_young#overview;标准品质的麦香啤酒>。"
         }
       ]
     }

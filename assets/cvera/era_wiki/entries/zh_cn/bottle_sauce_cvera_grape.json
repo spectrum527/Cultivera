@@ -3,7 +3,7 @@
   "category": "sauce",
   "order": 643,
   "title": "瓶装葡萄酱",
-  "summary": "每瓶 250 mB，恢复 4 点饱食度和 2.4 点饱和度。",
+  "summary": "每瓶 250 mB，食用后恢复 4 点饱食度和 2.4 点饱和度。",
   "icon": "cvera:bottle/sauce/cvera/grape",
   "tags": [
     "酱料",
@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:food_processor#overview;料理机>中用 2 份§<link;cvera:grape#overview;葡萄>打酱，产出 250 mB，正好装一瓶。"
+          "text": "把§<link;cvera:food_processor#overview;料理机>切到「制酱」模式，放入 2 串§<link;cvera:grape#overview;葡萄>就能打出 250 mB 葡萄酱，正好够装一瓶。"
         },
         {
           "type": "paragraph",
-          "text": "未安装升级时，每批加工 100 刻，耗电 600 EU。"
+          "text": "不装升级时，每批耗时 100 刻（5 秒），共消耗 600 EU。"
         }
       ]
     },
@@ -34,7 +34,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+          "text": "把原液送进§<link;mhera:fluid_bottler#overview;流体装罐机>（或§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式）即可灌装到玻璃瓶里，食用后会退回空玻璃瓶。也可以直接灌进§<link;cvera:meal_flask#overview;餐瓶>随身携带。"
         }
       ]
     },
@@ -44,11 +44,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用 250 mB 酱液和两份面团制作两个§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。"
+          "text": "装有农夫乐事时，把 250 mB 葡萄酱和 2 份面团送进§<link;mhera:chemical_reaction_pool#overview;化学反应池>，就能做出 2 个§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。"
         },
         {
           "type": "paragraph",
-          "text": "同一种原料还可制成§<link;cvera:can_cvera_grape#overview;葡萄罐头>、§<link;cvera:bottle_juice_cvera_grape#overview;瓶装葡萄汁>。"
+          "text": "用同一种原料还可以制作§<link;cvera:can_cvera_grape#overview;葡萄罐头>和§<link;cvera:bottle_juice_cvera_grape#overview;瓶装葡萄汁>。"
         }
       ]
     }

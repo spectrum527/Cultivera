@@ -3,12 +3,12 @@
   "category": "cans",
   "order": 434,
   "title": "Canned Cooked Rice (Farmer's Delight)",
-  "summary": "Restores 6 hunger and 4.8 saturation.",
+  "summary": "Restores 6 hunger and 4.8 saturation, and can still be eaten at full hunger.",
   "icon": "cvera:can/farmersdelight/cooked_rice",
   "tags": [
     "Canned food",
     "Cooked Rice",
-    "Farmer’s Delight"
+    "Farmer's Delight"
   ],
   "item_bindings": [
     "cvera:can/farmersdelight/cooked_rice"
@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Combine 1 × Cooked Rice and 1 × §<link;cvera:empty_can#overview;Empty Can> in a §<link;mhera:solid_canner#overview;Solid Canner> or select solid canning in a §<link;mhera:canner#overview;Canning Machine>."
+          "text": "Put 1 Cooked Rice and 1 §<link;cvera:empty_can#overview;Empty Can> into a §<link;mhera:solid_canner#overview;Solid Canner>, or use solid canning mode in a §<link;mhera:canner#overview;Canning Machine>, to seal this can."
         },
         {
           "type": "paragraph",
-          "text": "Other products from this ingredient include §<link;cvera:bottle_juice_farmersdelight_cooked_rice#overview;Cooked Rice Juice (Farmer's Delight)>, §<link;cvera:bottle_sauce_farmersdelight_cooked_rice#overview;Cooked Rice Purée (Farmer's Delight)>."
+          "text": "You can also turn the same ingredient into §<link;cvera:bottle_juice_farmersdelight_cooked_rice#overview;Cooked Rice Juice (Farmer's Delight)> and §<link;cvera:bottle_sauce_farmersdelight_cooked_rice#overview;Cooked Rice Purée (Farmer's Delight)>."
         }
       ]
     },
@@ -34,11 +34,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "1.19.2 · Grants Comfort for 30 seconds. 1.20.1 / 1.21.1 · Grants Nourishment for 30 seconds."
+          "text": "In 1.19.2, eating this grants Comfort for 30 seconds. In 1.20.1 and 1.21.1, it grants Nourishment for 30 seconds."
         },
         {
           "type": "paragraph",
-          "text": "Can be eaten at full hunger. Returns the §<link;cvera:empty_can#overview;Empty Can> and the original bowl."
+          "text": "You can eat this even at full hunger to top up saturation or trigger its effect. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can> and the original bowl."
         }
       ]
     }

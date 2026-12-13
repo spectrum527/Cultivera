@@ -3,7 +3,7 @@
   "category": "production",
   "order": 1,
   "title": "从第一株葡萄开始",
-  "summary": "从野株取种，沿着葡萄的种植、榨汁和酿造路线认识农厨纪元。",
+  "summary": "先在野外找到野生作物或向村民换取种子，再从种葡萄、榨汁和酿酒开始上手农厨纪元。",
   "icon": "cvera:grape_seeds",
   "tags": [
     "种植与收获"
@@ -16,15 +16,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在森林寻找野葡萄，或找学徒农民购买§<link;cvera:grape_seeds#overview;葡萄籽>。旁边立一段木栅栏，让藤蔓继续生长。成熟后右击采摘，留下根部等待下一茬。"
+          "text": "你可以去森林里找野生葡萄，或者直接向学徒级农民村民购买§<link;cvera:grape_seeds#overview;葡萄籽>。把种子种在耕地上后，记得在旁边紧挨着立一格木栅栏，藤蔓才能继续往上长。成熟后右键采摘就能收果，根部会留在原地，不用重种就能等下一茬。"
         },
         {
           "type": "paragraph",
-          "text": "第一串§<link;cvera:grape#overview;葡萄>可以留给§<link;cvera:organic_chamber#overview;有机培育仓>作样本。用两串榨一瓶§<link;cvera:bottle_juice_cvera_grape#overview;瓶装葡萄汁>，或攒四串酿一批§<link;cvera:bottle_wine_red_wine_young#overview;红葡萄酒（标准）>。"
+          "text": "摘到的第一批§<link;cvera:grape#overview;葡萄>建议先留一串，放进§<link;cvera:organic_chamber#overview;有机培育仓>当样本来复制。凑够两串就可以放进§<link;cvera:juicer#overview;榨汁机>榨出§<link;cvera:bottle_juice_cvera_grape#overview;葡萄汁>，攒到四串则能在§<link;cvera:barrel#overview;酒桶>里酿出一桶§<link;cvera:bottle_wine_red_wine_young#overview;标准红葡萄酒>。"
         },
         {
           "type": "paragraph",
-          "text": "在河边和沼泽寻找§<link;cvera:hops_rhizome#overview;啤酒花根茎>，草甸和向日葵平原有§<link;cvera:flax_seeds#overview;亚麻籽>。平原适合寻找§<link;cvera:corn_kernels#overview;玉米粒>，热带草原有可直接播种的§<link;cvera:sorghum#overview;高粱>。"
+          "text": "其余四种作物也能在野外采到。河边和沼泽附近长着野生啤酒花，挖采就能拿到§<link;cvera:hops_rhizome#overview;啤酒花根茎>，草甸和向日葵平原则分布着带§<link;cvera:flax_seeds#overview;亚麻籽>的野生亚麻。平原上可以找到野生玉米来获取§<link;cvera:corn_kernels#overview;玉米粒>，热带草原上的§<link;cvera:sorghum#overview;高粱>采下来后不用再拆种子，直接就能种。"
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "materials",
   "order": 203,
   "title": "空罐头",
-  "summary": "每个空罐封装一件食材，吃完还能再次使用。",
+  "summary": "可以重复使用的食品空罐，装入一件食材做成罐头，吃完后空罐会退回背包。",
   "icon": "cvera:empty_can",
   "tags": [
     "材料与容器"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:can_shaper#overview;罐头塑形机>中压制锡质或铁质外壳。把空罐和食材放进§<link;mhera:solid_canner#overview;固体装罐机>，或在§<link;mhera:canner#overview;流体/固体装罐机>中选择固体装罐。"
+          "text": "在§<link;cvera:can_shaper#overview;罐头塑形机>中放入锡质外壳或铁质外壳，就能压出空罐头。把空罐头和一件支持的食材一起放进§<link;mhera:solid_canner#overview;固体装罐机>，或者使用§<link;mhera:canner#overview;流体/固体装罐机>的固体装罐模式，就能封装成对应的罐头。"
         },
         {
           "type": "paragraph",
-          "text": "例如，一根金胡萝卜得到一份§<link;cvera:can_minecraft_golden_carrot#overview;金胡萝卜罐头>。改用机电纪元的空锡罐时走另一条配方，需要 6 个空锡罐，产出 6 个满锡罐。"
+          "text": "这种空罐头和机电纪元原有的空锡罐各自走不同的配方。以金胡萝卜为例，用农厨纪元的空罐头时，1 根金胡萝卜配 1 个空罐头，产出 1 份§<link;cvera:can_minecraft_golden_carrot#overview;金胡萝卜罐头>；如果改用机电纪元的空锡罐，机器则会走机电纪元原本的配方，消耗 6 个空锡罐，产出 6 个满锡罐。"
         }
       ]
     }

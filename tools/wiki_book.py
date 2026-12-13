@@ -20,7 +20,14 @@ CATEGORIES = {
     "porridge": ("粥", "Porridge", "bowl/corn_porridge"),
     "wine": ("酿造酒与烈酒", "Wines and spirits", "bottle/wine/red_wine/young"),
 }
-MATERIALS = {"empty_can", "flax_fiber", "linen_strap", "meal_flask", "ethanol_cell", "ethanol_bucket"}
+MATERIALS = {
+    "empty_can",
+    "flax_fiber",
+    "linen_strap",
+    "meal_flask",
+    "ethanol_cell",
+    "ethanol_bucket",
+}
 CRAFT = {"grape_seeds", "corn_kernels", "flax_fiber", "linen_strap", "meal_flask"}
 MACHINERA = {
     "solid_canner": ("固体装罐机", "Solid Canner"),
@@ -42,7 +49,7 @@ MACHINERA = {
     "fluid_ejector_upgrade": ("流体弹出升级", "Fluid Ejector"),
 }
 MODULES = {
-    "farmersdelight": ("农夫乐事", "Farmer’s Delight"),
+    "farmersdelight": ("农夫乐事", "Farmer's Delight"),
     "kaleidoscope_tavern": ("森罗酒馆", "Kaleidoscope Tavern"),
     "kaleidoscope_cookery": ("森罗厨房", "Kaleidoscope Cookery"),
 }
@@ -58,24 +65,28 @@ EFFECTS = {
     "farmersdelight:comfort": ("舒适", "Comfort"),
     "kaleidoscope_cookery:sulfur": ("硫磺", "Sulfur"),
 }
+NEGATIVE_EFFECTS = {"minecraft:poison", "minecraft:hunger"}
 BUFFS = {
     "wheat_beer": ("攻击速度 +10%", "+10% attack speed"),
     "red_wine": ("攻击伤害 +1", "+1 attack damage"),
-    "dry_cider": ("攻击速度和移动速度各 +6%", "+6% attack speed and movement speed"),
+    "dry_cider": ("攻击速度和移动速度各 +6%", "+6% attack speed and +6% movement speed"),
     "berry_wine": ("移动速度 +10%", "+10% movement speed"),
     "rice_wine": (
-        "攻击伤害 +1，击退抗性 +0.05",
+        "攻击伤害 +1、击退抗性 +0.05",
         "+1 attack damage and +0.05 knockback resistance",
     ),
     "sorghum_spirit": ("攻击伤害 +2", "+2 attack damage"),
     "corn_whiskey": ("攻击速度 +15%", "+15% attack speed"),
-    "brandy": ("攻击伤害 +1，攻击速度 +10%", "+1 attack damage and +10% attack speed"),
+    "brandy": (
+        "攻击伤害 +1、攻击速度 +10%",
+        "+1 attack damage and +10% attack speed",
+    ),
     "tea_rice_wine": (
-        "攻击速度 +8%，击退抗性 +0.05",
+        "攻击速度 +8%、击退抗性 +0.05",
         "+8% attack speed and +0.05 knockback resistance",
     ),
     "ice_wine": (
-        "攻击伤害 +1，移动速度 +8%",
+        "攻击伤害 +1、移动速度 +8%",
         "+1 attack damage and +8% movement speed",
     ),
 }
@@ -96,6 +107,89 @@ INGREDIENTS = {
     "farmersdelight:rice": ("大米", "Rice"),
     "kaleidoscope_cookery:dried_tea_leaves": ("干茶叶", "Dried Tea Leaves"),
     "kaleidoscope_tavern:ice_grape": ("冰葡萄", "Ice Grape"),
+}
+ZH_UNITS = {
+    "minecraft:apple": "个",
+    "minecraft:bread": "个",
+    "minecraft:golden_apple": "个",
+    "minecraft:enchanted_golden_apple": "个",
+    "minecraft:cookie": "块",
+    "minecraft:dried_kelp": "片",
+    "minecraft:carrot": "根",
+    "minecraft:potato": "个",
+    "minecraft:baked_potato": "个",
+    "minecraft:poisonous_potato": "个",
+    "minecraft:golden_carrot": "根",
+    "minecraft:chorus_fruit": "个",
+    "minecraft:beetroot": "个",
+    "minecraft:sweet_berries": "颗",
+    "minecraft:glow_berries": "颗",
+    "minecraft:cooked_beef": "块",
+    "minecraft:cooked_porkchop": "块",
+    "minecraft:cooked_mutton": "块",
+    "minecraft:cooked_cod": "条",
+    "minecraft:cooked_salmon": "条",
+    "farmersdelight:cabbage": "颗",
+    "farmersdelight:tomato": "个",
+    "farmersdelight:onion": "个",
+    "farmersdelight:tomato_sauce": "碗",
+    "farmersdelight:cabbage_leaf": "片",
+    "farmersdelight:sweet_berry_cookie": "块",
+    "farmersdelight:melon_popsicle": "根",
+    "farmersdelight:cooked_rice": "碗",
+    "farmersdelight:beef_patty": "块",
+    "cvera:grape": "串",
+    "cvera:corn": "根",
+    "cvera:roasted_corn": "根",
+    "cvera:sorghum": "粒",
+    "cvera:sorghum_flatbread": "块",
+    "kaleidoscope_cookery:tomato": "个",
+    "kaleidoscope_cookery:lettuce": "颗",
+    "kaleidoscope_cookery:red_chili": "根",
+    "kaleidoscope_cookery:green_chili": "根",
+    "kaleidoscope_cookery:mantou": "个",
+    "kaleidoscope_cookery:sticky_rice_cake": "块",
+    "kaleidoscope_cookery:zongzi": "个",
+    "kaleidoscope_cookery:cooked_rice": "碗",
+    "kaleidoscope_cookery:cooked_pork_belly": "块",
+    "farmersdelight:fried_egg": "个",
+    "kaleidoscope_cookery:fried_egg": "个",
+    "kaleidoscope_cookery:tea_egg": "个",
+    "kaleidoscope_tavern:grape": "串",
+    "kaleidoscope_tavern:ice_grape": "串",
+    "kaleidoscope_tavern:green_grape": "串",
+    "kaleidoscope_tavern:gold_grape": "串",
+}
+EN_PLURALS = {
+    "minecraft:apple": "Apples",
+    "minecraft:cookie": "Cookies",
+    "minecraft:melon_slice": "Melon Slices",
+    "minecraft:potato": "Potatoes",
+    "minecraft:beetroot": "Beetroots",
+    "farmersdelight:tomato": "Tomatoes",
+    "farmersdelight:pumpkin_slice": "Pumpkin Slices",
+    "farmersdelight:cabbage_leaf": "Cabbage Leaves",
+    "farmersdelight:sweet_berry_cookie": "Sweet Berry Cookies",
+    "cvera:grape": "Grapes",
+    "kaleidoscope_cookery:tomato": "Tomatoes",
+    "kaleidoscope_tavern:grape": "Grapes",
+    "kaleidoscope_tavern:ice_grape": "Ice Grapes",
+    "kaleidoscope_tavern:green_grape": "Green Grapes",
+    "kaleidoscope_tavern:gold_grape": "Gold Grapes",
+}
+EN_PLURAL_ONLY = {
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "farmersdelight:cooked_chicken_cuts",
+    "farmersdelight:cooked_mutton_chops",
+    "kaleidoscope_cookery:cooked_lamb_chops",
+    "kaleidoscope_cookery:cooked_cut_small_meats",
+    "kaleidoscope_cookery:dried_tea_leaves",
+}
+TIER_LABELS = {
+    1: ("1 级（低压）", "tier 1 (low voltage)"),
+    2: ("2 级（中压）", "tier 2 (medium voltage)"),
+    3: ("3 级（高压）", "tier 3 (high voltage)"),
 }
 
 
@@ -140,15 +234,69 @@ class Book:
         prefix = "block" if key in self.machines else "item"
         return self.strings[prefix + ".cvera." + key.replace("/", ".")]
 
-    def link(self, key):
+    def link(self, key, label=None):
         anchor = key if key.startswith("mhera:") else "cvera:" + entry_id(key)
-        return f"§<link;{anchor}#overview;{self.name(key)}>"
+        return f"§<link;{anchor}#overview;{label or self.name(key)}>"
 
     def links(self, text):
-        return re.sub(r"\{([a-z0-9_:/]+)\}", lambda m: self.link(m[1]), text)
+        return re.sub(
+            r"\{([a-z0-9_:/]+)(?:\|([^}]+))?\}",
+            lambda m: self.link(m[1], m[2]),
+            text,
+        )
 
     def join(self, elements):
-        return self.t("、", ", ").join(elements)
+        items = list(elements)
+        if not items:
+            return ""
+        if len(items) == 1:
+            return items[0]
+        if self.i == 0:
+            left = "、".join(items[:-1])
+            right = items[-1]
+            left_plain = re.sub(r"§<link;[^;]+;([^>]+)>", r"\1", left)
+            right_plain = re.sub(r"§<link;[^;]+;([^>]+)>", r"\1", right)
+            pre = " " if left_plain and left_plain[-1].isascii() and left_plain[-1].isalnum() else ""
+            post = " " if right_plain and right_plain[0].isascii() and right_plain[0].isalnum() else ""
+            return f"{left}{pre}和{post}{right}"
+        if len(items) == 2:
+            return f"{items[0]} and {items[1]}"
+        return f"{', '.join(items[:-1])}, and {items[-1]}"
+
+    def duration(self, ticks):
+        total_seconds = ticks // 20
+        if total_seconds < 60:
+            unit = "second" if total_seconds == 1 else "seconds"
+            return self.t(
+                f"{ticks:,} 刻（{total_seconds} 秒）",
+                f"{ticks:,} ticks ({total_seconds} {unit})",
+            )
+        mins, secs = divmod(total_seconds, 60)
+        if secs == 0:
+            unit = "minute" if mins == 1 else "minutes"
+            return self.t(
+                f"{ticks:,} 刻（{mins} 分钟）",
+                f"{ticks:,} ticks ({mins} {unit})",
+            )
+        min_unit = "minute" if mins == 1 else "minutes"
+        sec_unit = "second" if secs == 1 else "seconds"
+        return self.t(
+            f"{ticks:,} 刻（{mins} 分 {secs} 秒）",
+            f"{ticks:,} ticks ({mins} {min_unit} {secs} {sec_unit})",
+        )
+
+    def quantity(self, source, count):
+        count = int(count)
+        if self.i == 0:
+            unit = ZH_UNITS.get(source, "份")
+            return f"{count} {unit}{self.ingredient(source)}"
+        if count == 1 and source in EN_PLURAL_ONLY:
+            return f"1 portion of {self.ingredient(source)}"
+        if count != 1 and source in EN_PLURALS:
+            label = EN_PLURALS[source]
+            display = self.link(source, label) if source.startswith("cvera:") else label
+            return f"{count} {display}"
+        return f"{count} {self.ingredient(source)}"
 
     def page(
         self, key, category, summary, sections, tags=(), craft=False, optional=False
@@ -221,8 +369,8 @@ class Book:
             tier = row["tier"]
             if tier == "无":
                 note = self.t(
-                    "发酵无需供电。酒桶没有电池槽或升级槽。",
-                    "Fermentation needs no EU. Barrels have no battery or upgrade slots.",
+                    "酿酒发酵不需要用电，酒桶也没有电池槽和升级槽。",
+                    "Fermentation uses no electricity, and barrels have no battery or upgrade slots.",
                 )
                 blocks.append(
                     section("power", self.t("供电与升级", "Power and upgrades"), note)
@@ -230,63 +378,102 @@ class Book:
             else:
                 level = {"LV": 1, "MV": 2, "HV": 3, "底座": 1}[tier]
                 max_eu = 32 * 4 ** (level - 1)
-                supply = (
-                    self.t("底座电压等级", "Base voltage tier ")
-                    if tier == "底座"
-                    else self.t("电压等级", "Voltage tier ")
-                )
-                limit = self.t(
-                    f"{supply}{level}，最大电压{max_eu} EU/p。",
-                    f"{supply}{level}, max voltage {max_eu} EU/p. ",
-                )
+                tier_label = TIER_LABELS[level][self.i]
                 draw = int(row["eu_per_tick"])
-                if key == "organic_chamber":
-                    limit += self.t(
-                        "功耗按样本和产量计算，普通葡萄为 16 EU/t，增效时为 48 EU/t。",
-                        "Power scales with sample and yield. Grapes draw 16 EU/t or 48 EU/t with a booster.",
-                    )
-                elif draw:
-                    limit += self.t(
-                        f"基础功耗 {draw} EU/t。", f"Base draw is {draw} EU/t."
-                    )
-                else:
-                    limit += self.t(
-                        "用电量取决于上方厨具。",
-                        "Power draw depends on the appliance above.",
-                    )
                 if tier == "底座":
-                    upgrades = self.t(
-                        "在下方的{kitchen_base}安装电池及升级，厨具本身不接电缆。",
-                        "Install batteries and upgrades in the {kitchen_base} below. Connect the cable to that base.",
+                    limit = self.t(
+                        f"这台厨具由下方的供电底座供电，底座电压等级为 {tier_label}，单包最大输入 {max_eu} EU，本机基础功耗为 {draw} EU/t。",
+                        f"Powered through the base below at voltage {tier_label}, accepting up to {max_eu} EU/packet with a base draw of {draw} EU/t.",
                     )
-                    upgrades = self.links(upgrades)
+                    upgrades = self.t(
+                        "厨具本体不能直接接电线，电池和各类升级都要装在下方的{kitchen_base}里。",
+                        "Do not wire cables directly to the appliance; install batteries and upgrades in the {kitchen_base} underneath.",
+                    )
                 else:
-                    ids = [
-                        "overclocker",
-                        "transformer",
-                        "energy_storage",
-                        "redstone_inverter",
-                        "pulling",
-                        "advanced_pulling",
-                        "ejector",
-                        "advanced_ejector",
-                    ]
+                    if key == "organic_chamber":
+                        limit = self.t(
+                            f"电压等级为 {tier_label}，单包最大输入 {max_eu} EU。耗电会随样本种类和产量变化，培育普通葡萄时为 16 EU/t，开启增效时为 48 EU/t。",
+                            f"Runs at voltage {tier_label}, accepting up to {max_eu} EU/packet. Power draw scales with the sample and yield; grapes use 16 EU/t normally and 48 EU/t when boosted.",
+                        )
+                    elif draw:
+                        limit = self.t(
+                            f"电压等级为 {tier_label}，单包最大输入 {max_eu} EU，基础功耗为 {draw} EU/t。",
+                            f"Runs at voltage {tier_label}, accepting up to {max_eu} EU/packet with a base draw of {draw} EU/t.",
+                        )
+                    else:
+                        limit = self.t(
+                            f"电压等级为 {tier_label}，单包最大输入 {max_eu} EU。底座本身不耗电，实际功耗取决于正上方放置的电动厨具。",
+                            f"Runs at voltage {tier_label}, accepting up to {max_eu} EU/packet. The base uses no power on its own; total draw depends on the appliance placed on top.",
+                        )
                     gauges = {g["role"] for g in self.layouts[key]["gauges"]}
-                    if gauges & {"water", "booster", "base_wine", "finished_wine"}:
-                        ids.append("fluid_pulling")
-                    if gauges & {"juice", "sauce", "porridge", "spirit", "ethanol"}:
-                        ids.append("fluid_ejector")
-                    names = self.join(self.link("mhera:" + u + "_upgrade") for u in ids)
-                    upgrades = self.t(
-                        f"四个升级槽可安装{names}。",
-                        f"The four upgrade slots accept {names}.",
+                    has_fluid_in = bool(
+                        gauges & {"water", "booster", "base_wine", "finished_wine"}
                     )
+                    has_fluid_out = bool(
+                        gauges & {"juice", "sauce", "porridge", "spirit", "ethanol"}
+                    )
+                    core_cn = (
+                        "四个升级槽支持{mhera:overclocker_upgrade}和{mhera:transformer_upgrade}，"
+                        "也可以安装{mhera:energy_storage_upgrade}或{mhera:redstone_inverter_upgrade}。"
+                    )
+                    core_en = (
+                        "The four upgrade slots accept {mhera:overclocker_upgrade}, "
+                        "{mhera:transformer_upgrade}, {mhera:energy_storage_upgrade}, "
+                        "and {mhera:redstone_inverter_upgrade}."
+                    )
+                    item_cn = (
+                        "做自动化时兼容物品抽入（{mhera:pulling_upgrade}、{mhera:advanced_pulling_upgrade}）"
+                        "与弹出（{mhera:ejector_upgrade}、{mhera:advanced_ejector_upgrade}）"
+                    )
+                    item_en = (
+                        "For automation, you can install item transfer upgrades "
+                        "({mhera:pulling_upgrade}, {mhera:advanced_pulling_upgrade}, "
+                        "{mhera:ejector_upgrade}, and {mhera:advanced_ejector_upgrade})"
+                    )
+                    if has_fluid_in and has_fluid_out:
+                        upgrades = self.t(
+                            core_cn
+                            + item_cn
+                            + "，流体接口也能装{mhera:fluid_pulling_upgrade}与{mhera:fluid_ejector_upgrade}。",
+                            core_en
+                            + " "
+                            + item_en
+                            + ", plus {mhera:fluid_pulling_upgrade} and {mhera:fluid_ejector_upgrade}.",
+                        )
+                    elif has_fluid_in:
+                        upgrades = self.t(
+                            core_cn
+                            + item_cn
+                            + "，进液还能装{mhera:fluid_pulling_upgrade}。",
+                            core_en
+                            + " "
+                            + item_en
+                            + " along with {mhera:fluid_pulling_upgrade}.",
+                        )
+                    elif has_fluid_out:
+                        upgrades = self.t(
+                            core_cn
+                            + item_cn
+                            + "，排液还能装{mhera:fluid_ejector_upgrade}。",
+                            core_en
+                            + " "
+                            + item_en
+                            + " along with {mhera:fluid_ejector_upgrade}.",
+                        )
+                    else:
+                        upgrades = self.t(
+                            core_cn + item_cn + "。",
+                            core_en
+                            + " For item automation, you can install {mhera:pulling_upgrade}, "
+                            "{mhera:advanced_pulling_upgrade}, {mhera:ejector_upgrade}, "
+                            "and {mhera:advanced_ejector_upgrade}.",
+                        )
                 blocks.append(
                     section(
                         "power",
                         self.t("供电与升级", "Power and upgrades"),
-                        limit.strip(),
-                        upgrades,
+                        limit,
+                        self.links(upgrades),
                     )
                 )
             self.page(key, "machines", summary, blocks, craft=True)
@@ -301,64 +488,135 @@ class Book:
             row["zh"], NAMES.get(source, source.split(":")[1].replace("_", " ").title())
         )
 
-    def effects_for(self, key):
+    def effect_label(self, entry):
+        name = EFFECTS[entry["effect"]][self.i]
+        if entry["amplifier"]:
+            name += " " + ("I", "II", "III", "IV")[entry["amplifier"]]
+        return name
+
+    def effects_for(self, key, verb="eat"):
+        entries = self.effects.get(key, [])
+        if not entries:
+            return ""
+        act_zh = "饮用" if verb == "drink" else "食用"
+        direct_zh = "喝下去" if verb == "drink" else "吃下去"
+        gerund_en = "Drinking" if verb == "drink" else "Eating"
+        gerund_low_en = gerund_en.lower()
+
         lines = []
-        for e in self.effects.get(key, []):
+        guaranteed = []
+        versioned = []
+        for e in entries:
             action = e.get("handler")
             if action == "cvera:extinguish":
                 lines.append(
                     self.t(
-                        "食用时会扑灭身上的火。", "Extinguishes you if you are on fire."
+                        f"如果你正着火，{direct_zh}会立刻把身上的火扑灭。",
+                        f"If you are on fire, {gerund_low_en} this puts the flames out right away.",
                     )
                 )
             elif action == "cvera:chorus_teleport":
                 lines.append(
                     self.t(
-                        "食用后会尝试随机传送，与紫颂果共享 1 秒冷却。",
-                        "Attempts a random teleport and shares a one-second cooldown with chorus fruit.",
+                        f"{act_zh}后会随机把你传送到附近位置，并与紫颂果共享 1 秒冷却时间。",
+                        f"{gerund_en} this randomly teleports you nearby and shares a 1-second cooldown with chorus fruit.",
                     )
                 )
             elif action == "cvera:magic_damage":
                 n = e["amount"]
                 lines.append(
                     self.t(
-                        f"食用时受到 {n} 点魔法伤害。",
-                        f"Deals {n} magic damage when eaten.",
+                        f"{direct_zh}会让你立刻受到 {n} 点魔法伤害，{act_zh}前留意血量。",
+                        f"{gerund_en} this deals {n} magic damage right away, so watch your health.",
+                    )
+                )
+            elif e.get("versions"):
+                versioned.append(e)
+            elif e["percent"] < 100:
+                name = self.effect_label(e)
+                duration = e["ticks"] // 20
+                chance = e["percent"]
+                negative = e["effect"] in NEGATIVE_EFFECTS
+                lines.append(
+                    self.t(
+                        f"{act_zh}后有 {chance}% 的概率{'触发' if negative else '获得'} {duration} 秒{name}效果。",
+                        f"{gerund_en} this has a {chance}% chance to {'inflict' if negative else 'grant'} {name} for {duration} seconds.",
                     )
                 )
             else:
-                name = EFFECTS[e["effect"]][self.i]
-                if e["amplifier"]:
-                    name += " " + ("I", "II", "III", "IV")[e["amplifier"]]
+                guaranteed.append(e)
+
+        if guaranteed:
+            if len(guaranteed) == 1:
+                e = guaranteed[0]
+                name = self.effect_label(e)
                 duration = e["ticks"] // 20
-                chance = e["percent"]
-                version = " / ".join(e.get("versions", []))
-                prefix = (
-                    self.t(f"在 {version} 中，", f"{version} · ") if version else ""
+                lines.append(
+                    self.t(
+                        f"{act_zh}后会获得 {duration} 秒{name}效果。",
+                        f"{gerund_en} this grants {name} for {duration} seconds.",
+                    )
                 )
-                if chance < 100:
-                    lines.append(
-                        prefix
-                        + self.t(
-                            f"有 {chance}% 的概率获得{name}，持续 {duration} 秒。",
-                            f"{chance}% chance of {name} for {duration} seconds.",
-                        )
+            elif len(guaranteed) == 2:
+                parts_zh = [
+                    f"{e['ticks'] // 20} 秒{self.effect_label(e)}" for e in guaranteed
+                ]
+                parts_en = [
+                    f"{self.effect_label(e)} for {e['ticks'] // 20} seconds"
+                    for e in guaranteed
+                ]
+                lines.append(
+                    self.t(
+                        f"{act_zh}后会获得 {self.join(parts_zh)}效果。",
+                        f"{gerund_en} this grants {self.join(parts_en)}.",
+                    )
+                )
+            else:
+                first_zh = [
+                    f"{e['ticks'] // 20} 秒{self.effect_label(e)}"
+                    for e in guaranteed[:2]
+                ]
+                rest_zh = [
+                    f"{e['ticks'] // 20} 秒{self.effect_label(e)}"
+                    for e in guaranteed[2:]
+                ]
+                first_en = [
+                    f"{self.effect_label(e)} for {e['ticks'] // 20} seconds"
+                    for e in guaranteed[:2]
+                ]
+                rest_en = [
+                    f"{self.effect_label(e)} for {e['ticks'] // 20} seconds"
+                    for e in guaranteed[2:]
+                ]
+                lines.append(
+                    self.t(
+                        f"{act_zh}后会获得 {self.join(first_zh)}，同时附加 {self.join(rest_zh)}效果。",
+                        f"{gerund_en} this grants {self.join(first_en)}, along with {self.join(rest_en)}.",
+                    )
+                )
+
+        if versioned:
+            clauses_zh = []
+            clauses_en = []
+            for idx, e in enumerate(versioned):
+                vers = self.join(e["versions"])
+                name = self.effect_label(e)
+                duration = e["ticks"] // 20
+                if idx == 0:
+                    clauses_zh.append(
+                        f"在 {vers} 中{act_zh}会获得 {duration} 秒{name}效果"
+                    )
+                    clauses_en.append(
+                        f"In {vers}, {gerund_low_en} this grants {name} for {duration} seconds."
                     )
                 else:
-                    lines.append(
-                        prefix
-                        + self.t(
-                            f"获得{name}，持续 {duration} 秒。",
-                            f"Grants {name} for {duration} seconds.",
-                        )
+                    clauses_zh.append(f"在 {vers} 中则会获得 {duration} 秒{name}效果")
+                    clauses_en.append(
+                        f"In {vers}, it grants {name} for {duration} seconds."
                     )
-        return self.t("", " ").join(lines)
+            lines.append(self.t("，".join(clauses_zh) + "。", " ".join(clauses_en)))
 
-    def food_stats(self, hunger, sat):
-        return self.t(
-            f"恢复 {hunger} 点饱食度和 {float(sat):g} 点饱和度。",
-            f"Restores {hunger} hunger and {float(sat):g} saturation.",
-        )
+        return self.t("", " ").join(lines)
 
     def related(self, source, current):
         if not source:
@@ -368,8 +626,8 @@ class Book:
             return ""
         others = self.join(links)
         return self.t(
-            f"同一种原料还可制成{others}。",
-            f"Other products from this ingredient include {others}.",
+            f"用同一种原料还可以制作{others}。",
+            f"You can also turn the same ingredient into {others}.",
         )
 
     def supplier(self, key):
@@ -378,27 +636,38 @@ class Book:
     def canned(self, row):
         source = row["source"]
         food = self.foods[source]
-        original = self.ingredient(source)
         module = self.supplier(source)
-        serving = self.food_stats(food["hunger"], float(food["saturation"]) or 0.6)
+        hunger = food["hunger"]
+        sat = f"{(float(food['saturation']) or 0.6):g}"
+        summary = self.t(
+            f"食用后恢复 {hunger} 点饱食度和 {sat} 点饱和度，饱食度已满时也能吃。",
+            f"Restores {hunger} hunger and {sat} saturation, and can still be eaten at full hunger.",
+        )
+        qty = self.quantity(source, 1)
         prep = self.t(
-            f"把 1 份{original}和 1 个{{empty_can}}放入{{mhera:solid_canner}}，也可用{{mhera:canner}}的固体装罐模式。",
-            f"Combine 1 × {original} and 1 × {{empty_can}} in a {{mhera:solid_canner}} or select solid canning in a {{mhera:canner}}.",
+            f"把 {qty}和 1 个{{empty_can}}放进{{mhera:solid_canner}}就能装成罐头，也可以在{{mhera:canner}}里切到固体装罐模式来封装。",
+            f"Put {qty} and 1 {{empty_can}} into a {{mhera:solid_canner}}, or use solid canning mode in a {{mhera:canner}}, to seal this can.",
         )
         returned = {
-            "minecraft:bowl": ("和原来的碗", " and the original bowl"),
-            "minecraft:stick": ("和原来的木棍", " and the original stick"),
+            "minecraft:bowl": ("和原料原本带的碗", " and the original bowl"),
+            "minecraft:stick": ("和原料原本带的木棍", " and the original stick"),
             "": ("", ""),
         }[food["return_item"]][self.i]
-        use = self.t(
-            f"饱食度已满时仍能吃。吃完返还{{empty_can}}{returned}。",
-            f"Can be eaten at full hunger. Returns the {{empty_can}}{returned}.",
-        )
-        effect = self.effects_for(source)
+        effect = self.effects_for(source, verb="eat")
+        if effect:
+            use = self.t(
+                f"即使饱食度已经满到 20 也能吃下去，方便补足饱和度或触发上面的效果。吃完后会退回{{empty_can}}{returned}。",
+                f"You can eat this even at full hunger to top up saturation or trigger its effect. Finishing it returns the {{empty_can}}{returned}.",
+            )
+        else:
+            use = self.t(
+                f"即使饱食度已经满到 20 也能吃下去，方便把饱和度补满。吃完后会退回{{empty_can}}{returned}。",
+                f"You can eat this even at full hunger to top up your saturation. Finishing it returns the {{empty_can}}{returned}.",
+            )
         self.page(
             row["id"],
             "cans",
-            serving,
+            summary,
             [
                 section(
                     "overview",
@@ -421,7 +690,8 @@ class Book:
         source = row["source"]
         key = row["package"]
         kind = row["type"]
-        stats = self.food_stats(row["hunger"], row["saturation"])
+        hunger = row["hunger"]
+        sat = f"{float(row['saturation']):g}"
         module = self.supplier(source or row["id"])
         tags = [module]
         count = row["count"]
@@ -431,46 +701,57 @@ class Book:
         machine = None
         if kind == "porridge":
             machine = "porridge_cooker"
-            grain = self.ingredient(source)
+            qty = self.quantity(source, count)
             source_text = self.ingredient_name(source)
-            summary = self.t("每碗 250 mB，", "A 250 mB bowl. ") + stats
+            summary = self.t(
+                f"每碗 250 mB，喝完恢复 {hunger} 点饱食度和 {sat} 点饱和度。",
+                f"Each 250 mB bowl restores {hunger} hunger and {sat} saturation.",
+            )
             prep = self.t(
-                f"在{{porridge_cooker}}中加入 {count} 份{grain}和 {water} mB 水，得到 {amount} mB 粥。用空碗右击出液面，每次盛出 250 mB。",
-                f"Combine {count} × {grain} with {water} mB of water in the {{porridge_cooker}} for {amount} mB of porridge. Use an empty bowl on the outlet to draw 250 mB.",
+                f"在{{porridge_cooker}}里放入 {qty}并通入 {water} mB 水，就能煮出 {amount} mB 粥。拿空碗右键出液面，每次可以盛出 250 mB。",
+                f"Cook {qty} with {water} mB of water in a {{porridge_cooker}} to make {amount} mB of porridge. Right-click the fluid outlet with an empty bowl to scoop out 250 mB.",
             )
             if source == "farmersdelight:rice":
                 side = self.t(
-                    "也接受森罗厨房的大米。每锅需使用同一来源的两份大米。",
-                    "Kaleidoscope Cookery rice also works. Both portions must come from the same source.",
+                    "森罗厨房的大米也能煮出这种大米粥，但同一锅里的两份大米必须来自同一个模组。",
+                    "Rice from Kaleidoscope Cookery works here too, as long as both portions in the batch come from the same mod.",
                 )
             use = self.t(
-                "吃完返还空碗。也可以直接用粥液灌装{meal_flask}。",
-                "Eating returns an empty bowl. You can also fill a {meal_flask} directly with porridge.",
+                "喝完会退回空碗。不想占背包格子的话，也可以用管道把粥直接灌进{meal_flask}。",
+                "Eating a bowl returns the empty bowl. You can also pipe the porridge into a {meal_flask} to carry it with you.",
             )
             effect = self.t(
-                "装有农夫乐事时，", "With Farmer’s Delight, this also "
-            ) + self.effects_for(row["id"]).replace("Grants", "grants")
+                "如果安装了农夫乐事，喝完还会获得 30 秒舒适效果。",
+                "When Farmer's Delight is installed, eating a bowl also grants Comfort for 30 seconds.",
+            )
             tags += [source_text, self.name("porridge_cooker")]
         else:
-            summary = self.t(f"每瓶 250 mB，{stats}", "A 250 mB bottle. " + stats)
+            is_juice = kind == "juice"
+            verb_zh = "饮用" if is_juice else "食用"
+            summary = self.t(
+                f"每瓶 250 mB，{verb_zh}后恢复 {hunger} 点饱食度和 {sat} 点饱和度。",
+                f"Each 250 mB bottle restores {hunger} hunger and {sat} saturation.",
+            )
             if source:
-                original = self.ingredient(source)
-                machine = "juicer" if kind == "juice" else "food_processor"
+                qty = self.quantity(source, count)
+                fluid_zh = row["zh"]
+                machine = "juicer" if is_juice else "food_processor"
                 process = self.link(machine)
-                action = (
-                    self.t("榨汁", "Press")
-                    if kind == "juice"
-                    else self.t("打酱", "Purée")
-                )
-                extra = (
-                    self.t(f"和 {water} mB 水", f" with {water} mB of water")
-                    if water
-                    else ""
-                )
-                prep = self.t(
-                    f"在{process}中用 {count} 份{original}{extra}{action}，产出 {amount} mB，正好装一瓶。",
-                    f"{action} {count} × {original}{extra} in the {process} to make {amount} mB, enough for one bottle.",
-                )
+                if is_juice and water:
+                    prep = self.t(
+                        f"把 {qty}放进{process}，再通入 {water} mB 水，就能榨出 {amount} mB {fluid_zh}，正好够装一瓶。",
+                        f"Load {qty} and {water} mB of water into a {process} to press {amount} mB of juice, enough for one bottle.",
+                    )
+                elif is_juice:
+                    prep = self.t(
+                        f"把 {qty}放进{process}就能榨出 {amount} mB {fluid_zh}，正好够装一瓶，不需要加水。",
+                        f"Load {qty} into a {process} to press {amount} mB of juice, enough for one bottle, with no water needed.",
+                    )
+                else:
+                    prep = self.t(
+                        f"把{process}切到「制酱」模式，放入 {qty}就能打出 {amount} mB {fluid_zh}，正好够装一瓶。",
+                        f"Set a {process} to Purée mode and load {qty} to make {amount} mB of purée, enough for one bottle.",
+                    )
                 remainder = self.foods[source]["return_item"]
                 if remainder:
                     shell = {
@@ -478,8 +759,8 @@ class Book:
                         "minecraft:stick": ("木棍", "stick"),
                     }[remainder][self.i]
                     side = self.t(
-                        f"加工时退回原料的{shell}，请留出余物槽。",
-                        f"Leave room in the byproduct slot for the original {shell}.",
+                        f"原料自带的{shell}会在加工后退到余物格，记得留出空位。",
+                        f"The original {shell} goes to the remainder slot when processing finishes, so leave space for it.",
                     )
                 tags += [self.ingredient_name(source), self.name(machine)]
             else:
@@ -490,31 +771,31 @@ class Book:
                     else self.t("甜浆果", "Sweet Berry")
                 )
                 prep = self.t(
-                    f"从森罗酒馆引入{fruit}汁原液并送至灌装设备。用原版浆果榨出的{{bottle/juice/minecraft/{berry}}}是另一种产品，两种汁液须分开存放。",
-                    f"Pipe {fruit} Juice from Kaleidoscope Tavern to the bottler. Keep it separate from {{bottle/juice/minecraft/{berry}}} pressed from vanilla berries.",
+                    f"这种果汁由森罗酒馆产出，把它的{fruit}汁原液通过管道或容器送到灌装设备即可装瓶。用本模组榨汁机榨原版浆果得到的是{{bottle/juice/minecraft/{berry}}}，这两种汁液属于不同流体，需要分开存放。",
+                    f"This juice comes from Kaleidoscope Tavern. Pipe or transfer its {fruit} Juice to a bottling machine to fill bottles. Pressing vanilla berries in Cultivera's juicer produces {{bottle/juice/minecraft/{berry}}} instead, so keep the two fluids in separate tanks.",
                 )
                 tags.append(fruit)
             use = self.t(
-                "用{mhera:fluid_bottler}和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进{meal_flask}。",
-                "Fill a glass bottle in a {mhera:fluid_bottler}. Drinking returns the glass bottle. You can also store the liquid in a {meal_flask}.",
+                f"把原液送进{{mhera:fluid_bottler}}（或{{mhera:canner}}的灌装模式）即可灌装到玻璃瓶里，{'喝完' if is_juice else '食用后'}会退回空玻璃瓶。也可以直接灌进{{meal_flask}}随身携带。",
+                f"Bottle the liquid in a {{mhera:fluid_bottler}} or using the filling mode of a {{mhera:canner}}; {'drinking' if is_juice else 'finishing'} it returns the empty glass bottle. You can also load the liquid into a {{meal_flask}}.",
             )
-            effect = self.effects_for(source)
+            effect = self.effects_for(source, verb="drink" if is_juice else "eat")
         extras = {
             "cvera:sauce/cvera/grape": (
-                "用 250 mB 酱液和两份面团制作两个{grape_roll_dough}。",
-                "Combine 250 mB with two wheat dough to make two portions of {grape_roll_dough}.",
+                "装有农夫乐事时，把 250 mB 葡萄酱和 2 份面团送进{mhera:chemical_reaction_pool}，就能做出 2 个{grape_roll_dough}。",
+                "With Farmer's Delight installed, combine 250 mB of this purée with 2 wheat dough in a {mhera:chemical_reaction_pool} to make 2 {grape_roll_dough}.",
             ),
             "cvera:sauce/minecraft/cooked_beef": (
-                "250 mB 牛肉酱可制备两份{corn_beef_patty_mix}。",
-                "Use 250 mB of purée in a batch of two {corn_beef_patty_mix}.",
+                "装有农夫乐事时，把 250 mB 牛肉酱、1 根{corn}和 1 份面团送进{mhera:chemical_reaction_pool}，就能拌出 2 份{corn_beef_patty_mix}。",
+                "With Farmer's Delight installed, combine 250 mB of this purée with 1 {corn} and 1 wheat dough in a {mhera:chemical_reaction_pool} to make 2 {corn_beef_patty_mix}.",
             ),
             "cvera:juice/farmersdelight/tomato": (
-                "250 mB 鲜汁可制备一份{tomato_noodle_mix}。",
-                "Use 250 mB of juice for one {tomato_noodle_mix}.",
+                "把 250 mB 番茄汁、1 份生意面和 1 个洋葱送进{mhera:chemical_reaction_pool}，就能配出 1 份{tomato_noodle_mix}。",
+                "Combine 250 mB of this juice with 1 raw pasta and 1 onion in a {mhera:chemical_reaction_pool} to make 1 {tomato_noodle_mix}.",
             ),
             "cvera:sauce/farmersdelight/tomato": (
-                "将 250 mB 酱液和一只空碗送入{mhera:chemical_reaction_pool}，得到农夫乐事的番茄酱。",
-                "Combine 250 mB with one empty bowl in the {mhera:chemical_reaction_pool} to make Farmer’s Delight tomato sauce.",
+                "把 250 mB 鲜番茄酱和 1 只空碗送进{mhera:chemical_reaction_pool}，可以直接盛成 1 碗农夫乐事番茄酱。",
+                "Combine 250 mB of this purée with 1 empty bowl in a {mhera:chemical_reaction_pool} to make 1 bowl of Farmer's Delight tomato sauce.",
             ),
         }
         detail = extras.get(row["id"], ("", ""))[self.i]
@@ -523,9 +804,10 @@ class Book:
             spec = self.machines[machine]
             ticks = int(spec["ticks"])
             eu = ticks * int(spec["eu_per_tick"])
+            dur = self.duration(ticks)
             cost = self.t(
-                f"未安装升级时，每批加工 {ticks} 刻，耗电 {eu:,} EU。",
-                f"Without upgrades, each batch takes {ticks} ticks and uses {eu:,} EU.",
+                f"不装升级时，每批耗时 {dur}，共消耗 {eu:,} EU。",
+                f"Without upgrades, each batch takes {dur} and uses {eu:,} EU.",
             )
         blocks = [
             section(
@@ -563,59 +845,69 @@ class Book:
         benefit = BUFFS[drink_id][self.i]
         ethanol = drink["ethanol_per_250"]
         summary = self.t(
-            f"饮用后{benefit}，持续 {seconds} 秒。",
-            f"Grants {benefit} for {seconds} seconds.",
+            f"饮用后获得{benefit}，持续 {seconds} 秒。",
+            f"Drinking this grants {benefit} for {seconds} seconds.",
         )
         input_row = self.drinks[route] if route not in ("ferment", "mash") else drink
         ingredients = [part.split("@") for part in input_row["ingredients"].split()]
-        portions = self.join(
-            f"{count} × {self.ingredient(raw)}" for raw, count in ingredients
-        )
-        wood = int(self.machines["barrel"]["ticks"]) * n
-        iron = int(self.machines["iron_barrel"]["ticks"]) * n
+        batch_inputs = [self.quantity(raw, count) for raw, count in ingredients] + [
+            self.t("1,000 mB 水", "1,000 mB of water")
+        ]
+        batch_text = self.join(batch_inputs)
+        wood_dur = self.duration(int(self.machines["barrel"]["ticks"]) * n)
+        iron_dur = self.duration(int(self.machines["iron_barrel"]["ticks"]) * n)
         rounds = self.t(f"{n} 轮", f"{n} round" if n == 1 else f"{n} rounds")
-        process = self.t(
-            f"每批用 {portions} 和 1,000 mB 水。选择「{grade_name}」，发酵 {rounds}。{{barrel}}共需 {wood:,} 刻，{{iron_barrel}}共需 {iron:,} 刻。",
-            f"Use {portions} and 1,000 mB of water per batch. Select {grade_name} and ferment for {rounds}. A {{barrel}} takes {wood:,} ticks and an {{iron_barrel}} takes {iron:,} ticks.",
-        )
         if route == "ferment":
+            process = self.t(
+                f"每批需要 {batch_text}。把目标品质设为「{grade_name}」并发酵 {rounds}，用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
+                f"Each batch takes {batch_text}. Set the target grade to {grade_name} and ferment for {rounds}; a {{barrel}} takes {wood_dur}, while an {{iron_barrel}} takes {iron_dur}.",
+            )
             output = self.t(
-                "每批得到 1,000 mB 成酒，可装 4 瓶。",
-                "One batch yields 1,000 mB, enough for four bottles.",
+                "酿完一批可以得到 1,000 mB 酒液，正好够灌装 4 瓶。",
+                "One batch yields 1,000 mB, enough for 4 bottles.",
             )
             if drink_id == "red_wine":
                 output += self.t(
-                    f"也可将整批送入{{distiller}}制成 500 mB 同品质的{{bottle/wine/brandy/{grade}}}。",
-                    f" Alternatively, use a {{distiller}} to make 500 mB of {{bottle/wine/brandy/{grade}}} from the whole batch.",
+                    f"也可以把整批送进{{distiller}}，蒸馏成 500 mB 同品质的{{bottle/wine/brandy/{grade}}}。",
+                    f" You can also send the whole batch through a {{distiller}} to make 500 mB of {{bottle/wine/brandy/{grade}}}.",
                 )
-        else:
-            base = (
-                self.t("酒醪", "mash")
-                if route == "mash"
-                else self.link("bottle/wine/" + route + "/" + grade)
+        elif route == "mash":
+            process = self.t(
+                f"先在酒桶里放入 {batch_text}，把目标品质设为「{grade_name}」并发酵 {rounds}，酿出 1,000 mB 酒醪。用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
+                f"First ferment {batch_text} for {rounds} at the {grade_name} grade to make 1,000 mB of mash. A {{barrel}} takes {wood_dur}, and an {{iron_barrel}} takes {iron_dur}.",
             )
             output = self.t(
-                f"将酿出的 1,000 mB {base}送入{{distiller}}，产出 500 mB 同品质成酒，够装两瓶。",
-                f"Feed all 1,000 mB of {base} into the {{distiller}} to produce 500 mB of spirits of the same grade, enough for two bottles.",
+                "酒醪不能直接喝，把这 1,000 mB 酒醪送进{distiller}后，会蒸馏出 500 mB 同品质烈酒，够灌装 2 瓶。",
+                "Mash cannot be drunk directly. Feed all 1,000 mB into a {distiller} to produce 500 mB of spirits at the same grade, enough for 2 bottles.",
+            )
+        else:
+            base_link = self.link("bottle/wine/" + route + "/" + grade)
+            process = self.t(
+                f"先按红葡萄酒的配方，用 {batch_text}把酒酿到「{grade_name}」品质（发酵 {rounds}）。用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
+                f"Start by brewing {base_link} from {batch_text} over {rounds}. That takes {wood_dur} in a {{barrel}}, or {iron_dur} in an {{iron_barrel}}.",
+            )
+            output = self.t(
+                f"再把酿好的 1,000 mB {base_link}送进{{distiller}}，就能蒸馏出 500 mB 同品质的葡萄白兰地，够灌装 2 瓶。",
+                "Feed all 1,000 mB of that wine into a {distiller} to produce 500 mB of brandy at the same grade, enough for 2 bottles.",
             )
         if drink_id in ("tea_rice_wine", "rice_wine"):
             module = module or MODULES["farmersdelight"][self.i]
             output += self.t(
-                "大米可用农夫乐事或森罗厨房的品种，同一批用同一种大米。",
-                " Use a single kind of rice per batch, from Farmer’s Delight or Kaleidoscope Cookery.",
+                "农夫乐事和森罗厨房的大米都能用，但同一批里只能用同一个模组的大米。",
+                " Rice from either Farmer's Delight or Kaleidoscope Cookery works, as long as each batch uses only one mod's rice.",
             )
         if drink_id == "red_wine":
             output += self.t(
-                "森罗酒馆的普通葡萄也能用，同一批请勿混用两种葡萄。",
-                " Regular grapes from Kaleidoscope Tavern also work. Use one variety per batch.",
+                "森罗酒馆的普通葡萄也能用来酿造，不过同一批里不要把两种葡萄混在一起。",
+                " Regular grapes from Kaleidoscope Tavern work as well, though each batch must stick to one variety.",
             )
         serving = self.t(
-            "用{mhera:fluid_bottler}每瓶灌装 250 mB，喝完退回玻璃瓶。所有酒品共享 5 秒冷却，后喝的酒会替换上一次的增益。",
-            "The {mhera:fluid_bottler} fills 250 mB per bottle. Drinking returns the bottle. Alcoholic drinks share a 5-second cooldown. A new drink replaces the previous effect.",
+            "用{mhera:fluid_bottler}（或{mhera:canner}的灌装模式）每瓶灌装 250 mB，喝完会退回空玻璃瓶。所有酒类共享 5 秒饮用冷却，而且身上同时只能保留一种酒类增益，喝下另一种酒会替换掉之前的增益。",
+            "Use a {mhera:fluid_bottler} or the filling mode of a {mhera:canner} to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff.",
         )
         recovery = self.t(
-            f"每 250 mB 成酒在{{rectifier}}中产出 {ethanol} mB 乙醇。升品延长增益时间，不增加乙醇产量。",
-            f"The {{rectifier}} yields {ethanol} mB of ethanol per 250 mB of this drink. Aging extends its effect without increasing ethanol yield.",
+            f"送进{{rectifier}}后，每 250 mB 能提炼出 {ethanol} mB 乙醇。提高品质只会让饮用增益持续更久，不会多产乙醇。",
+            f"In a {{rectifier}}, every 250 mB yields {ethanol} mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output.",
         )
         variants = self.join(
             self.link("bottle/wine/" + drink_id + "/" + g[0])
@@ -623,7 +915,8 @@ class Book:
             if g[0] != grade
         )
         related = self.t(
-            f"同酒种的其他品质有{variants}。", f"Other grades include {variants}."
+            f"同种酒还可以酿成{variants}。",
+            f"This drink also comes in {variants}.",
         )
         self.page(
             key,
@@ -632,7 +925,7 @@ class Book:
             [
                 section(
                     "overview",
-                    self.t("单批酿造", "One batch"),
+                    self.t("单批酿造", "Brewing one batch"),
                     self.links(process),
                     self.links(output),
                 ),
@@ -684,7 +977,7 @@ def generate(save, zh, en):
             accent_color="#7CB060",
             title=dict(zh_cn="农厨纪元", en_us="Cultivera"),
             subtitle=dict(
-                zh_cn="作物、厨房与酒窖", en_us="Field crops, kitchens and cellars"
+                zh_cn="作物、厨房与酒窖", en_us="Field crops, kitchens, and cellars"
             ),
             landing_entry="cvera:field",
         ),
@@ -811,7 +1104,7 @@ if __name__ == "__main__":
             existing[:2]
             + [
                 source[path.relative_to(ASSETS.parent).as_posix()]
-                for path in sorted(ASSETS.rglob("*"))
+                for path in sorted(ASSETS.parent.glob("*/**/*"))
                 if path.is_file() and not path.name.startswith(".")
             ]
         )

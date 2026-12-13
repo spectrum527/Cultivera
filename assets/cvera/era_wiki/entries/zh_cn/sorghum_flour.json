@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 302,
   "title": "高粱粉",
-  "summary": "一粒高粱干磨成一份粉，是制作高粱饼的第一步。",
+  "summary": "用高粱干磨出来的粉，是做高粱饼的第一步。",
   "icon": "cvera:sorghum_flour",
   "tags": [
     "面点与备料"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "将§<link;cvera:sorghum#overview;高粱>放入干磨模式的§<link;cvera:food_processor#overview;料理机>。攒够 2 份粉后，送进§<link;mhera:chemical_reaction_pool#overview;化学反应池>，加 250 mB 水制成 2 份§<link;cvera:sorghum_dough#overview;高粱面团>。"
+          "text": "把§<link;cvera:sorghum#overview;高粱>放进干磨模式的§<link;cvera:food_processor#overview;料理机>，每粒高粱能磨出 1 份高粱粉。攒够 2 份后，连同 250 mB 水一起送进§<link;mhera:chemical_reaction_pool#overview;化学反应池>，就能和出 2 份§<link;cvera:sorghum_dough#overview;高粱面团>。"
         }
       ]
     }

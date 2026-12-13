@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 306,
   "title": "Grape Roll Dough",
-  "summary": "Fold grape purée into wheat dough to prepare two rolls at a time.",
+  "summary": "Wheat dough folded with grape purée, making two rolls per batch.",
   "icon": "cvera:grape_roll_dough",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Process two grapes into §<link;cvera:bottle_sauce_cvera_grape#overview;Grape Purée> in a §<link;cvera:food_processor#overview;Food Processor>. Combine 250 mB of purée and two Farmer’s Delight wheat dough in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>. Bake each portion over a campfire for a §<link;cvera:grape_roll#overview;Grape Roll>."
+          "text": "Blend 2 grapes into 250 mB of §<link;cvera:bottle_sauce_cvera_grape#overview;grape purée> in a §<link;cvera:food_processor#overview;Food Processor>. Combine the purée with 2 Farmer's Delight wheat dough in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to prepare two portions of roll dough, then bake each one over a campfire for a §<link;cvera:grape_roll#overview;Grape Roll>."
         }
       ]
     }

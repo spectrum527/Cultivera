@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 105,
   "title": "全自动切割板",
-  "summary": "按农夫乐事切割配方处理食材，保留工具要求、概率副产物与附魔。",
+  "summary": "按农夫乐事砧板配方自动切菜和拆解食材，工具附魔与概率副产物都会照常生效。",
   "icon": "cvera:electric_board",
   "tags": [
     "机器与厨具"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "装在§<link;cvera:kitchen_base#overview;厨房机器供电底座>上方，放入一份材料和相应工具。完成切割时才扣耐久。刀切§<link;cvera:flax#overview;亚麻茎>可得两份§<link;cvera:flax_fiber#overview;亚麻纤维>，处理稻穗时要为稻草留出位置。"
+          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>正上方，再放入待切食材和配方要求对应的工具就能开始工作。机器只在完成切割时扣除工具耐久，工具上的时运等附魔以及概率掉落的副产物都会完整保留。用刀切§<link;cvera:flax#overview;亚麻茎>可以得到 2 份§<link;cvera:flax_fiber#overview;亚麻纤维>，处理稻穗时记得给稻草留出输出槽位。"
         }
       ]
     },
@@ -28,11 +28,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "底座电压等级1，最大电压32 EU/p。基础功耗 4 EU/t。"
+          "text": "这台厨具由下方的供电底座供电，底座电压等级为 1 级（低压），单包最大输入 32 EU，本机基础功耗为 4 EU/t。"
         },
         {
           "type": "paragraph",
-          "text": "在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>安装电池及升级，厨具本身不接电缆。"
+          "text": "厨具本体不能直接接电线，电池和各类升级都要装在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>里。"
         }
       ]
     },

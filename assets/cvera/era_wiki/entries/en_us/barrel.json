@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 111,
   "title": "Barrel",
-  "summary": "Ferment one batch with 1,000 mB of water. The outlet opens at the selected grade.",
+  "summary": "A power-free wooden barrel that ferments one batch with 1,000 mB of water and opens automatically at the target grade.",
   "icon": "cvera:barrel",
   "tags": [
     "Machines and appliances"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Match the ingredient quantities exactly. Combine 4 × §<link;cvera:grape#overview;Grape> with water for 1,000 mB of red wine. Each round takes 6,000 ticks. One, two and three rounds give Standard, Premium and Reserve."
+          "text": "Load the exact ingredient amounts for a recipe along with 1,000 mB of water, such as 4 §<link;cvera:grape#overview;grapes> for 1,000 mB of red wine. Each fermentation round takes 6,000 ticks (5 minutes), progressing through Standard, Premium, and Reserve across three rounds. Once the batch reaches your chosen grade, the valve opens on its own."
         },
         {
           "type": "paragraph",
-          "text": "Drawing any liquid fixes the grade of the rest. Use an §<link;cvera:iron_barrel#overview;Iron Barrel> for larger batches and a §<link;cvera:distiller#overview;Distiller> to finish mash."
+          "text": "Drawing any liquid locks the grade of whatever stays in the barrel so it will not age further. Use an §<link;cvera:iron_barrel#overview;Iron Barrel> when you want to ferment multiple batches together, and send grain mash from sorghum or corn to a §<link;cvera:distiller#overview;Distiller> to turn it into spirits."
         }
       ]
     },
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Fermentation needs no EU. Barrels have no battery or upgrade slots."
+          "text": "Fermentation uses no electricity, and barrels have no battery or upgrade slots."
         }
       ]
     },

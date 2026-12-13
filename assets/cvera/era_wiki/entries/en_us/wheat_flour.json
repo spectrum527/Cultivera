@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 301,
   "title": "Wheat Flour",
-  "summary": "Mill wheat without water, then hydrate the flour to make dough.",
+  "summary": "Dry-milled from wheat; mix it with water to make dough.",
   "icon": "cvera:wheat_flour",
   "tags": [
     "Ingredients and meals"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Set the §<link;cvera:food_processor#overview;Food Processor> to milling mode. Each wheat yields one flour."
+          "text": "Switch a §<link;cvera:food_processor#overview;Food Processor> to milling mode and load wheat. Each wheat yields 1 flour with no water required."
         },
         {
           "type": "paragraph",
-          "text": "With Farmer’s Delight, combine two flour and 250 mB of water in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> for two wheat dough. Use the dough for §<link;cvera:grape_roll_dough#overview;Grape Roll Dough> or §<link;cvera:corn_beef_patty_mix#overview;Corn Beef Patty Mix>."
+          "text": "When Farmer's Delight is installed, combine 2 wheat flour and 250 mB of water in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to get 2 wheat dough, ready for §<link;cvera:grape_roll_dough#overview;Grape Roll Dough> or §<link;cvera:corn_beef_patty_mix#overview;Corn Beef Patty Mix>."
         }
       ]
     }

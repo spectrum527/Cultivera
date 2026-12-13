@@ -3,7 +3,7 @@
   "category": "materials",
   "order": 202,
   "title": "Linen Strap",
-  "summary": "A woven strap for carrying a meal flask.",
+  "summary": "A woven strap crafted from three flax fibers, used when assembling a meal flask.",
   "icon": "cvera:linen_strap",
   "tags": [
     "Materials and containers"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Arrange three §<link;cvera:flax_fiber#overview;Flax Fiber> in a horizontal row. For a §<link;cvera:meal_flask#overview;Meal Flask>, put the strap in the top centre above an empty §<link;mhera:fluid_cell#overview;Universal Fluid Cell>."
+          "text": "Place 3 §<link;cvera:flax_fiber#overview;flax fibers> in a horizontal row to craft a linen strap. When making a §<link;cvera:meal_flask#overview;Meal Flask>, put the strap in the top center slot directly above a completely empty §<link;mhera:fluid_cell#overview;Universal Fluid Cell>."
         }
       ]
     },

@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 308,
   "title": "Sorghum Flatbread",
-  "summary": "One baked flatbread restores 5 hunger and 5 saturation.",
+  "summary": "Flatbread baked from sorghum dough, restoring 5 hunger and 5 saturation.",
   "icon": "cvera:sorghum_flatbread",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bake §<link;cvera:sorghum_dough#overview;Sorghum Dough> over a campfire for 600 ticks. Use the bread for §<link;cvera:can_cvera_sorghum_flatbread#overview;Canned Sorghum Flatbread>, or make §<link;cvera:bottle_sauce_cvera_sorghum_flatbread#overview;Sorghum Flatbread Purée> in the §<link;cvera:food_processor#overview;Food Processor>."
+          "text": "Bake §<link;cvera:sorghum_dough#overview;Sorghum Dough> over a campfire for 600 ticks (30 seconds) to make a flatbread. You can eat it as is, seal it into §<link;cvera:can_cvera_sorghum_flatbread#overview;Canned Sorghum Flatbread>, or blend it into §<link;cvera:bottle_sauce_cvera_sorghum_flatbread#overview;sorghum flatbread purée> in a §<link;cvera:food_processor#overview;Food Processor>."
         }
       ]
     }

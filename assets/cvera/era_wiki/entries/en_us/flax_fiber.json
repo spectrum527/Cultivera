@@ -3,7 +3,7 @@
   "category": "materials",
   "order": 201,
   "title": "Flax Fiber",
-  "summary": "Two fibres make a string. Three in a row make a strap.",
+  "summary": "Processed from flax stalks; craft two into string or three into a linen strap.",
   "icon": "cvera:flax_fiber",
   "tags": [
     "Materials and containers"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Strip §<link;cvera:flax#overview;Flax> by hand or cut it with a knife. Place two fibres anywhere in the crafting grid for string, or three horizontally for a §<link;cvera:linen_strap#overview;Linen Strap>."
+          "text": "Strip §<link;cvera:flax#overview;Flax> in a crafting grid or cut it with a knife to get flax fiber. Place 2 fibers anywhere in the crafting grid to make string, or line up 3 fibers in a horizontal row to weave a §<link;cvera:linen_strap#overview;Linen Strap>."
         }
       ]
     },

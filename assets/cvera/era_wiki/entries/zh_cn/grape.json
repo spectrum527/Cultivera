@@ -3,7 +3,7 @@
   "category": "production",
   "order": 3,
   "title": "葡萄",
-  "summary": "一株成熟葡萄可反复采摘，每次收获 2 至 3 串。",
+  "summary": "成熟葡萄藤可以反复采摘，每次能收 2 到 3 串，既能直接吃，也能榨汁、制酱或酿酒。",
   "icon": "cvera:grape",
   "tags": [
     "种植与收获"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;cvera:grape_seeds#overview;葡萄籽>种植。右击成熟藤蔓后，植株回到第 4 期。每串可直接食用，恢复 2 点饱食度和 1.2 点饱和度。"
+          "text": "用§<link;cvera:grape_seeds#overview;葡萄籽>种出藤蔓后，等成熟了右键采摘，每次会收获 2 到 3 串葡萄。采完后植株会退回第 4 阶段，不用重新播种，过一段时间还会再次结果。直接吃一串可以恢复 2 点饱食度和 1.2 点饱和度。"
         },
         {
           "type": "paragraph",
-          "text": "两串可榨成§<link;cvera:bottle_juice_cvera_grape#overview;瓶装葡萄汁>或打成§<link;cvera:bottle_sauce_cvera_grape#overview;瓶装葡萄酱>。果酱用于制作§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。四串加 1,000 mB 水可酿§<link;cvera:bottle_wine_red_wine_young#overview;红葡萄酒（标准）>。"
+          "text": "2 串葡萄可以放进§<link;cvera:juicer#overview;榨汁机>榨出§<link;cvera:bottle_juice_cvera_grape#overview;葡萄汁>，或者在§<link;cvera:food_processor#overview;料理机>里打成§<link;cvera:bottle_sauce_cvera_grape#overview;葡萄酱>，葡萄酱还能用来制作§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。攒够 4 串葡萄并配上 1,000 mB 水送进§<link;cvera:barrel#overview;酒桶>，就能酿出一批§<link;cvera:bottle_wine_red_wine_young#overview;红葡萄酒>。"
         }
       ]
     }

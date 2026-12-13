@@ -3,7 +3,7 @@
   "category": "production",
   "order": 10,
   "title": "高粱",
-  "summary": "高粱本身就是种子。每株成熟后收获 3 至 5 粒。",
+  "summary": "高粱不需要单独拆种子，采下来就能直接种，每株成熟后能收 3 到 5 粒。",
   "icon": "cvera:sorghum",
   "tags": [
     "种植与收获"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在热带草原采集野高粱，或向学徒农民购买。种在耕地上，正上方要留空一格。收获后留一粒复种。"
+          "text": "在热带草原可以找到野生高粱，也能向学徒级农民村民购买。高粱和玉米一样会长到两格高，种在耕地上时记得给正上方留出一格空位，收割后留 1 粒接着种就行。"
         },
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:food_processor#overview;料理机>里干磨成§<link;cvera:sorghum_flour#overview;高粱粉>，或用两粒煮两碗§<link;cvera:bowl_sorghum_porridge#overview;碗装高粱粥>。四粒高粱可发酵为§<link;cvera:bottle_wine_sorghum_spirit_young#overview;高粱烧（标准）>所需的酒醪。"
+          "text": "把高粱放进处于干磨模式的§<link;cvera:food_processor#overview;料理机>里可以磨成§<link;cvera:sorghum_flour#overview;高粱粉>，用 2 粒还能在§<link;cvera:porridge_cooker#overview;电粥锅>里煮出两碗§<link;cvera:bowl_sorghum_porridge#overview;高粱粥>。攒够 4 粒放进§<link;cvera:barrel#overview;酒桶>发酵成酒醪，再经§<link;cvera:distiller#overview;蒸馏机>蒸馏，就能得到§<link;cvera:bottle_wine_sorghum_spirit_young#overview;高粱烧>。"
         }
       ]
     }

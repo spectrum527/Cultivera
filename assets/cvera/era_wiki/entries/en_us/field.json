@@ -3,7 +3,7 @@
   "category": "production",
   "order": 1,
   "title": "Your first vineyard",
-  "summary": "Start with wild plants, then follow grapes from the field to the press or cellar.",
+  "summary": "Gather wild crops or trade with a farmer villager, then follow grapes from planting to juicing and brewing.",
   "icon": "cvera:grape_seeds",
   "tags": [
     "Growing and harvesting"
@@ -16,15 +16,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Find wild grapes in a forest or buy §<link;cvera:grape_seeds#overview;Grape Seeds> from an apprentice farmer. Put a wooden fence beside the vine. Pick it when ripe and leave the roots for the next harvest."
+          "text": "Look for wild grapes in forests, or buy §<link;cvera:grape_seeds#overview;Grape Seeds> from an apprentice farmer villager. Plant them on farmland and place a wooden fence right next to the block so the vine can keep growing. Once it ripens, right-click to pick the fruit while leaving the roots in place for the next harvest."
         },
         {
           "type": "paragraph",
-          "text": "Save one §<link;cvera:grape#overview;Grape> as a sample in the §<link;cvera:organic_chamber#overview;Organic Chamber>. Press two for a bottle of §<link;cvera:bottle_juice_cvera_grape#overview;Grape Juice>, or ferment four for a batch of §<link;cvera:bottle_wine_red_wine_young#overview;Standard Red Wine>."
+          "text": "Set one §<link;cvera:grape#overview;Grape> aside to use as a sample in the §<link;cvera:organic_chamber#overview;Organic Chamber>. Press two grapes in a §<link;cvera:juicer#overview;Juicer> for §<link;cvera:bottle_juice_cvera_grape#overview;grape juice>, or save four to ferment a batch of §<link;cvera:bottle_wine_red_wine_young#overview;Standard Red Wine> in a §<link;cvera:barrel#overview;Barrel>."
         },
         {
           "type": "paragraph",
-          "text": "Look for a §<link;cvera:hops_rhizome#overview;Hops Rhizome> near rivers and swamps, §<link;cvera:flax_seeds#overview;Flax Seeds> in meadows and sunflower plains, §<link;cvera:corn_kernels#overview;Corn Kernels> on plains and §<link;cvera:sorghum#overview;Sorghum> in savannas."
+          "text": "You can find the other four crops in the wild as well. Wild hops grow near rivers and swamps for §<link;cvera:hops_rhizome#overview;hops rhizomes>, while meadows and sunflower plains have wild flax for §<link;cvera:flax_seeds#overview;Flax Seeds>. Search plains for wild corn to get §<link;cvera:corn_kernels#overview;Corn Kernels>, and look in savannas for §<link;cvera:sorghum#overview;Sorghum>, which can be planted directly without turning it into separate seeds."
         }
       ]
     }

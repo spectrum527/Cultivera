@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 113,
   "title": "蒸馏机",
-  "summary": "把 1,000 mB 酒醪或红葡萄酒蒸馏为 500 mB 同品质烈酒。",
+  "summary": "把 1,000 mB 酒醪或红葡萄酒蒸馏成 500 mB 同品质的烈酒。",
   "icon": "cvera:distiller",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "高粱酒醪制高粱烧，玉米酒醪制玉米威士忌，红葡萄酒制白兰地。若想得到§<link;cvera:bottle_wine_brandy_reserve#overview;葡萄白兰地（典藏）>，应先在§<link;cvera:barrel#overview;酒桶>中将红葡萄酒酿到典藏。"
+          "text": "高粱酒醪能蒸馏出高粱烧，玉米酒醪能蒸馏出玉米威士忌，红葡萄酒则能进一步蒸馏成葡萄白兰地。烈酒会直接继承原液的品质，所以想做§<link;cvera:bottle_wine_brandy_reserve#overview;葡萄白兰地（典藏）>，得先在§<link;cvera:barrel#overview;酒桶>里把红葡萄酒陈化到典藏品质再送进来。"
         },
         {
           "type": "paragraph",
-          "text": "每批成品够装两瓶。要提取乙醇，请将成酒送入§<link;cvera:rectifier#overview;精馏机>。"
+          "text": "每蒸馏一批产出 500 mB 烈酒，正好够灌装 2 瓶。如果想把酒提炼成燃料乙醇，可以把酿好或蒸馏好的酒送进§<link;cvera:rectifier#overview;精馏机>。"
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电压等级1，最大电压32 EU/p。基础功耗 8 EU/t。"
+          "text": "电压等级为 1 级（低压），单包最大输入 32 EU，基础功耗为 8 EU/t。"
         },
         {
           "type": "paragraph",
-          "text": "四个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;高压升级>、§<link;mhera:energy_storage_upgrade#overview;储能升级>、§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>、§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>、§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>、§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>、§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
+          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和§<link;mhera:transformer_upgrade#overview;高压升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），流体接口也能装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>与§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
         }
       ]
     },

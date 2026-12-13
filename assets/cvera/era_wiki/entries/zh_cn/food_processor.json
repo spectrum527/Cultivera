@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 109,
   "title": "料理机",
-  "summary": "在打酱与干磨之间切换，分别输出酱液和粉料。",
+  "summary": "能在「制酱」和「干磨」两种模式间切换，分别用来打酱液和磨面粉。",
   "icon": "cvera:food_processor",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "打酱时放入植物食材、熟肉或熟鱼。例如用两串§<link;cvera:grape#overview;葡萄>打出 250 mB 葡萄酱，再送入§<link;mhera:chemical_reaction_pool#overview;化学反应池>制作§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。"
+          "text": "切到「制酱」模式后，可以放入植物食材、熟肉或熟鱼来打酱，不需要加水。比如 2 串葡萄能打出 250 mB §<link;cvera:bottle_sauce_cvera_grape#overview;葡萄酱>，再送进§<link;mhera:chemical_reaction_pool#overview;化学反应池>就能做§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。"
         },
         {
           "type": "paragraph",
-          "text": "干磨无需加水。每份小麦或§<link;cvera:sorghum#overview;高粱>产出 1 份§<link;cvera:wheat_flour#overview;小麦面粉>或§<link;cvera:sorghum_flour#overview;高粱粉>。粉料从物品槽取出，酱料从出液面抽取。"
+          "text": "切到「干磨」模式后同样不用加水，每份小麦能磨出 1 份§<link;cvera:wheat_flour#overview;小麦面粉>，每粒§<link;cvera:sorghum#overview;高粱>能磨出 1 份§<link;cvera:sorghum_flour#overview;高粱粉>。磨好的粉料从物品输出格取出，打好的酱料则从流体输出面抽取。"
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电压等级1，最大电压32 EU/p。基础功耗 6 EU/t。"
+          "text": "电压等级为 1 级（低压），单包最大输入 32 EU，基础功耗为 6 EU/t。"
         },
         {
           "type": "paragraph",
-          "text": "四个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;高压升级>、§<link;mhera:energy_storage_upgrade#overview;储能升级>、§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>、§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>、§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>、§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
+          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和§<link;mhera:transformer_upgrade#overview;高压升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），排液还能装§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
         }
       ]
     },

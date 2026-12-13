@@ -3,7 +3,7 @@
   "category": "materials",
   "order": 204,
   "title": "Meal Flask",
-  "summary": "Holds 8,000 mB of one food. It only draws liquid when it can fill both hunger and saturation.",
+  "summary": "Holds 8,000 mB of juice, purée, or porridge, and refills both hunger and saturation to full in one drink.",
   "icon": "cvera:meal_flask",
   "tags": [
     "Materials and containers"
@@ -18,15 +18,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Craft with an empty §<link;mhera:fluid_cell#overview;Universal Fluid Cell>. In filling mode, use a §<link;mhera:canner#overview;Canning Machine> to add juice, purée or porridge. Empty the flask before switching foods. It cannot hold alcohol."
+          "text": "Use a completely empty §<link;mhera:fluid_cell#overview;Universal Fluid Cell> when crafting the flask. Fill it with one kind of juice, purée, or porridge using the filling mode of a §<link;mhera:canner#overview;Canning Machine>. Empty the flask before switching to another food. Alcohol cannot be loaded into it."
         },
         {
           "type": "paragraph",
-          "text": "Hold use below 20 hunger. The larger of the two deficits determines the dose, rounded up to a whole mB. At 14 hunger and 5 saturation, apple juice costs 1,563 mB. Full hunger prevents a saturation-only dose."
+          "text": "Hold right-click whenever your hunger is below 20. The flask checks how much liquid it takes to fill your hunger and how much it takes to fill your saturation, then draws the larger amount rounded up to the next mB. If the liquid has a special effect, such as porridge or golden apple juice, the dose rounds up to full 250 mB servings instead. For example, at 14 hunger and 5 saturation, apple juice costs 1,563 mB. If not enough liquid remains for a full refill, it drinks nothing, and you cannot drink at 20 hunger just to top up saturation."
         },
         {
           "type": "paragraph",
-          "text": "With Curios, equip it in a functional head slot. Sneak and use to toggle automatic feeding. Cosmetic slots have no effect. Food effects still apply."
+          "text": "With Curios installed, equip the flask in a functional head slot and sneak-right-click to toggle automatic feeding; cosmetic slots do nothing. Any status effects or side effects from the underlying food still apply."
         }
       ]
     },

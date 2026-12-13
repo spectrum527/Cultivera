@@ -3,7 +3,7 @@
   "category": "production",
   "order": 4,
   "title": "Hops Rhizome",
-  "summary": "Collect wild hops near rivers and swamps to obtain a rhizome.",
+  "summary": "Planting stock for hops, gathered from wild vines near rivers and swamps or bought from apprentice farmers.",
   "icon": "cvera:hops_rhizome",
   "tags": [
     "Growing and harvesting"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Apprentice farmers also sell rhizomes. Plant one on farmland beside a wooden fence or beneath a rope. From stage 3 even bone meal requires that support."
+          "text": "Gather wild hops near rivers and swamps to get a rhizome, or buy one from an apprentice farmer villager. Plant it on farmland next to a wooden fence or beneath a Farmer's Delight rope. Past stage 3 the vine needs that support to grow, and bone meal cannot skip the check."
         },
         {
           "type": "paragraph",
-          "text": "Pick the mature vine for repeated harvests of §<link;cvera:hops#overview;Hops>. Break the root to recover the rhizome."
+          "text": "Right-click the mature vine to pick §<link;cvera:hops#overview;Hops> repeatedly. Break the root block if you want to recover the rhizome and replant it elsewhere."
         }
       ]
     }

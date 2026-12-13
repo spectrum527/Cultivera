@@ -3,7 +3,7 @@
   "category": "wine",
   "order": 824,
   "title": "Reserve Brandy",
-  "summary": "Grants +1 attack damage and +10% attack speed for 60 seconds.",
+  "summary": "Drinking this grants +1 attack damage and +10% attack speed for 60 seconds.",
   "icon": "cvera:bottle/wine/brandy/reserve",
   "tags": [
     "Wines and spirits",
@@ -16,15 +16,15 @@
   "sections": [
     {
       "id": "overview",
-      "title": "One batch",
+      "title": "Brewing one batch",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use 4 × §<link;cvera:grape#overview;Grape> and 1,000 mB of water per batch. Select Reserve and ferment for 3 rounds. A §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks."
+          "text": "Start by brewing §<link;cvera:bottle_wine_red_wine_reserve#overview;Reserve Red Wine> from 4 §<link;cvera:grape#overview;Grapes> and 1,000 mB of water over 3 rounds. That takes 18,000 ticks (15 minutes) in a §<link;cvera:barrel#overview;Barrel>, or 13,500 ticks (11 minutes 15 seconds) in an §<link;cvera:iron_barrel#overview;Iron Barrel>."
         },
         {
           "type": "paragraph",
-          "text": "Feed all 1,000 mB of §<link;cvera:bottle_wine_red_wine_reserve#overview;Reserve Red Wine> into the §<link;cvera:distiller#overview;Distiller> to produce 500 mB of spirits of the same grade, enough for two bottles."
+          "text": "Feed all 1,000 mB of that wine into a §<link;cvera:distiller#overview;Distiller> to produce 500 mB of brandy at the same grade, enough for 2 bottles."
         }
       ]
     },
@@ -34,15 +34,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<link;mhera:fluid_bottler#overview;Fluid Bottler> fills 250 mB per bottle. Drinking returns the bottle. Alcoholic drinks share a 5-second cooldown. A new drink replaces the previous effect."
+          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff."
         },
         {
           "type": "paragraph",
-          "text": "The §<link;cvera:rectifier#overview;Rectifier> yields 75 mB of ethanol per 250 mB of this drink. Aging extends its effect without increasing ethanol yield."
+          "text": "In a §<link;cvera:rectifier#overview;Rectifier>, every 250 mB yields 75 mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output."
         },
         {
           "type": "paragraph",
-          "text": "Other grades include §<link;cvera:bottle_wine_brandy_young#overview;Standard Brandy>, §<link;cvera:bottle_wine_brandy_aged#overview;Premium Brandy>."
+          "text": "This drink also comes in §<link;cvera:bottle_wine_brandy_young#overview;Standard Brandy> and §<link;cvera:bottle_wine_brandy_aged#overview;Premium Brandy>."
         }
       ]
     }

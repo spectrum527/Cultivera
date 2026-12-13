@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 305,
   "title": "玉米牛肉饼馅",
-  "summary": "一根玉米、一份小麦面团和 250 mB 牛肉酱可以拌出两份馅。",
+  "summary": "由玉米、小麦面团和牛肉酱拌出的肉饼馅，一批能做两份。",
   "icon": "cvera:corn_beef_patty_mix",
   "tags": [
     "面点与备料"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;cvera:food_processor#overview;料理机>把牛排打成§<link;cvera:bottle_sauce_minecraft_cooked_beef#overview;瓶装牛肉酱>中的酱料。把酱液、§<link;cvera:corn#overview;玉米>和农夫乐事面团送入§<link;mhera:chemical_reaction_pool#overview;化学反应池>。每份馅可在营火上烤成一块§<link;cvera:corn_beef_patty#overview;玉米牛肉饼>。"
+          "text": "先用§<link;cvera:food_processor#overview;料理机>把牛排打成§<link;cvera:bottle_sauce_minecraft_cooked_beef#overview;牛肉酱>，再把 250 mB 牛肉酱、1 根§<link;cvera:corn#overview;玉米>和 1 份农夫乐事面团一起送进§<link;mhera:chemical_reaction_pool#overview;化学反应池>，一次可以拌出 2 份肉饼馅。把肉饼馅放上营火烤熟，每份能烤出一块§<link;cvera:corn_beef_patty#overview;玉米牛肉饼>。"
         }
       ]
     }

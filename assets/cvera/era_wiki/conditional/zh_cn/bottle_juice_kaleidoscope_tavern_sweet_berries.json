@@ -3,7 +3,7 @@
   "category": "juice",
   "order": 552,
   "title": "瓶装甜浆果汁（森罗酒馆）",
-  "summary": "每瓶 250 mB，恢复 4 点饱食度和 1 点饱和度。",
+  "summary": "每瓶 250 mB，饮用后恢复 4 点饱食度和 1 点饱和度。",
   "icon": "cvera:bottle/juice/kaleidoscope_tavern/sweet_berries",
   "tags": [
     "果蔬汁",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "从森罗酒馆引入甜浆果汁原液并送至灌装设备。用原版浆果榨出的§<link;cvera:bottle_juice_minecraft_sweet_berries#overview;瓶装甜浆果汁>是另一种产品，两种汁液须分开存放。"
+          "text": "这种果汁由森罗酒馆产出，把它的甜浆果汁原液通过管道或容器送到灌装设备即可装瓶。用本模组榨汁机榨原版浆果得到的是§<link;cvera:bottle_juice_minecraft_sweet_berries#overview;瓶装甜浆果汁>，这两种汁液属于不同流体，需要分开存放。"
         }
       ]
     },
@@ -30,7 +30,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>和玻璃瓶灌装。饮用后退回玻璃瓶。也可将原液装进§<link;cvera:meal_flask#overview;餐瓶>。"
+          "text": "把原液送进§<link;mhera:fluid_bottler#overview;流体装罐机>（或§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式）即可灌装到玻璃瓶里，喝完会退回空玻璃瓶。也可以直接灌进§<link;cvera:meal_flask#overview;餐瓶>随身携带。"
         }
       ]
     }

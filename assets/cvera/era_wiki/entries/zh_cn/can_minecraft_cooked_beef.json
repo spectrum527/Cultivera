@@ -3,7 +3,7 @@
   "category": "cans",
   "order": 417,
   "title": "牛排罐头",
-  "summary": "恢复 8 点饱食度和 12.8 点饱和度。",
+  "summary": "食用后恢复 8 点饱食度和 12.8 点饱和度，饱食度已满时也能吃。",
   "icon": "cvera:can/minecraft/cooked_beef",
   "tags": [
     "罐头",
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "把 1 份牛排和 1 个§<link;cvera:empty_can#overview;空罐头>放入§<link;mhera:solid_canner#overview;固体装罐机>，也可用§<link;mhera:canner#overview;流体/固体装罐机>的固体装罐模式。"
+          "text": "把 1 块牛排和 1 个§<link;cvera:empty_can#overview;空罐头>放进§<link;mhera:solid_canner#overview;固体装罐机>就能装成罐头，也可以在§<link;mhera:canner#overview;流体/固体装罐机>里切到固体装罐模式来封装。"
         },
         {
           "type": "paragraph",
-          "text": "同一种原料还可制成§<link;cvera:bottle_sauce_minecraft_cooked_beef#overview;瓶装牛肉酱>。"
+          "text": "用同一种原料还可以制作§<link;cvera:bottle_sauce_minecraft_cooked_beef#overview;瓶装牛肉酱>。"
         }
       ]
     },
@@ -33,7 +33,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "饱食度已满时仍能吃。吃完返还§<link;cvera:empty_can#overview;空罐头>。"
+          "text": "即使饱食度已经满到 20 也能吃下去，方便把饱和度补满。吃完后会退回§<link;cvera:empty_can#overview;空罐头>。"
         }
       ]
     }

@@ -3,11 +3,11 @@
   "category": "juice",
   "order": 525,
   "title": "Sweet Berry Cookie Juice (Farmer's Delight)",
-  "summary": "A 250 mB bottle. Restores 4 hunger and 1 saturation.",
+  "summary": "Each 250 mB bottle restores 4 hunger and 1 saturation.",
   "icon": "cvera:bottle/juice/farmersdelight/sweet_berry_cookie",
   "tags": [
     "Juices",
-    "Farmer’s Delight",
+    "Farmer's Delight",
     "Sweet Berry Cookie",
     "Juicer"
   ],
@@ -21,11 +21,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Press 2 × Sweet Berry Cookie with 125 mB of water in the §<link;cvera:juicer#overview;Juicer> to make 250 mB, enough for one bottle."
+          "text": "Load 2 Sweet Berry Cookies and 125 mB of water into a §<link;cvera:juicer#overview;Juicer> to press 250 mB of juice, enough for one bottle."
         },
         {
           "type": "paragraph",
-          "text": "Without upgrades, each batch takes 80 ticks and uses 320 EU."
+          "text": "Without upgrades, each batch takes 80 ticks (4 seconds) and uses 320 EU."
         }
       ]
     },
@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+          "text": "Bottle the liquid in a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or using the filling mode of a §<link;mhera:canner#overview;Canning Machine>; drinking it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
         }
       ]
     },
@@ -45,7 +45,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Other products from this ingredient include §<link;cvera:can_farmersdelight_sweet_berry_cookie#overview;Canned Sweet Berry Cookie (Farmer's Delight)>, §<link;cvera:bottle_sauce_farmersdelight_sweet_berry_cookie#overview;Sweet Berry Cookie Purée (Farmer's Delight)>."
+          "text": "You can also turn the same ingredient into §<link;cvera:can_farmersdelight_sweet_berry_cookie#overview;Canned Sweet Berry Cookie (Farmer's Delight)> and §<link;cvera:bottle_sauce_farmersdelight_sweet_berry_cookie#overview;Sweet Berry Cookie Purée (Farmer's Delight)>."
         }
       ]
     }

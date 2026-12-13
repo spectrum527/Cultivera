@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 114,
   "title": "精馏机",
-  "summary": "每次精馏 250 mB 成酒，乙醇产量取决于酒种。",
+  "summary": "从酿好的酒里提炼乙醇，每批处理 250 mB，产出量只看酒种不看品质。",
   "icon": "cvera:rectifier",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "标准和典藏红葡萄酒每份都产 40 mB 乙醇，高粱烧每份产 100 mB。提高品质只会延长饮用增益。酒醪要先经§<link;cvera:distiller#overview;蒸馏机>处理。"
+          "text": "不同的酒出醇率各不相同，比如每 250 mB 红葡萄酒能提炼 40 mB 乙醇，高粱烧则能提炼 100 mB。不论标准还是典藏，同种酒的乙醇产量都一样，提高品质只会延长喝下去的增益时间，所以打算做燃料的酒酿完第一轮就行。高粱和玉米酿出的酒醪不能直接精馏，要先经过§<link;cvera:distiller#overview;蒸馏机>。"
         },
         {
           "type": "paragraph",
-          "text": "每 1,000 mB 乙醇可装满一个§<link;cvera:ethanol_cell#overview;乙醇单元>或一只§<link;cvera:ethanol_bucket#overview;乙醇桶>，供§<link;mhera:semifluid_generator#overview;半流质发电机>使用。"
+          "text": "攒够 1,000 mB 乙醇就能装满 1 个§<link;cvera:ethanol_cell#overview;乙醇单元>或 1 只§<link;cvera:ethanol_bucket#overview;乙醇桶>，拿去放进§<link;mhera:semifluid_generator#overview;半流质发电机>发电。"
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电压等级2，最大电压128 EU/p。基础功耗 4 EU/t。"
+          "text": "电压等级为 2 级（中压），单包最大输入 128 EU，基础功耗为 4 EU/t。"
         },
         {
           "type": "paragraph",
-          "text": "四个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;高压升级>、§<link;mhera:energy_storage_upgrade#overview;储能升级>、§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>、§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>、§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>、§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>、§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
+          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和§<link;mhera:transformer_upgrade#overview;高压升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），流体接口也能装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>与§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
         }
       ]
     },

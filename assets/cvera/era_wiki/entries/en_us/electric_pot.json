@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 104,
   "title": "Electric Pot",
-  "summary": "Cook Farmer’s Delight recipes and portion the result into the required serving containers.",
+  "summary": "Runs Farmer's Delight cooking pot recipes automatically, serving finished dishes into containers and keeping leftover items.",
   "icon": "cvera:electric_pot",
   "tags": [
     "Machines and appliances"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Distribute ingredients among six slots. The pot uses the original recipe time. For tomato sauce, place a tomato in each of two slots and supply a bowl."
+          "text": "Set the pot on top of a §<link;cvera:kitchen_base#overview;Kitchen Base> to power it. It has six ingredient slots and keeps each recipe's original cook time. Place duplicate ingredients in separate slots; for tomato sauce, put one tomato in each of two slots and add a bowl to the container slot."
         },
         {
           "type": "paragraph",
-          "text": "Cooked food waits inside until the right container arrives. Stock bowls when turning §<link;cvera:tomato_noodle_mix#overview;Tomato Noodle Mix> into §<link;cvera:tomato_noodles#overview;Tomato Noodles>."
+          "text": "If no container is available when cooking finishes, the food waits inside the pot and portions itself out as soon as containers arrive. Remember to stock bowls when cooking §<link;cvera:tomato_noodle_mix#overview;Tomato Noodle Mix> into §<link;cvera:tomato_noodles#overview;Tomato Noodles>."
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Base voltage tier 1, max voltage 32 EU/p. Base draw is 6 EU/t."
+          "text": "Powered through the base below at voltage tier 1 (low voltage), accepting up to 32 EU/packet with a base draw of 6 EU/t."
         },
         {
           "type": "paragraph",
-          "text": "Install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> below. Connect the cable to that base."
+          "text": "Do not wire cables directly to the appliance; install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> underneath."
         }
       ]
     },

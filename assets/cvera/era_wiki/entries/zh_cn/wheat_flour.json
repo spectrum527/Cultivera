@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 301,
   "title": "小麦面粉",
-  "summary": "小麦干磨的产物，与水混合可以做成面团。",
+  "summary": "把小麦干磨得到的面粉，加水混合就能做成面团。",
   "icon": "cvera:wheat_flour",
   "tags": [
     "面点与备料"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "把§<link;cvera:food_processor#overview;料理机>调到干磨模式。每份小麦磨出 1 份面粉，无需加水。"
+          "text": "把§<link;cvera:food_processor#overview;料理机>切到干磨模式后放入小麦，每份小麦能磨出 1 份小麦面粉，这个过程不需要加水。"
         },
         {
           "type": "paragraph",
-          "text": "装有农夫乐事时，在§<link;mhera:chemical_reaction_pool#overview;化学反应池>里加入 2 份面粉和 250 mB 水，得到 2 份面团。可继续做§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>或§<link;cvera:corn_beef_patty_mix#overview;玉米牛肉饼馅>。"
+          "text": "装有农夫乐事时，可以在§<link;mhera:chemical_reaction_pool#overview;化学反应池>里放入 2 份小麦面粉和 250 mB 水，合成 2 份面团，之后就能继续拿去做§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>或§<link;cvera:corn_beef_patty_mix#overview;玉米牛肉饼馅>。"
         }
       ]
     }

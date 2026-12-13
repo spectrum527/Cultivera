@@ -3,7 +3,7 @@
   "category": "wine",
   "order": 807,
   "title": "Standard Dry Cider",
-  "summary": "Grants +6% attack speed and movement speed for 30 seconds.",
+  "summary": "Drinking this grants +6% attack speed and +6% movement speed for 30 seconds.",
   "icon": "cvera:bottle/wine/dry_cider/young",
   "tags": [
     "Wines and spirits",
@@ -16,15 +16,15 @@
   "sections": [
     {
       "id": "overview",
-      "title": "One batch",
+      "title": "Brewing one batch",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use 4 × Apple and 1,000 mB of water per batch. Select Standard and ferment for 1 round. A §<link;cvera:barrel#overview;Barrel> takes 6,000 ticks and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 4,500 ticks."
+          "text": "Each batch takes 4 Apples and 1,000 mB of water. Set the target grade to Standard and ferment for 1 round; a §<link;cvera:barrel#overview;Barrel> takes 6,000 ticks (5 minutes), while an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 4,500 ticks (3 minutes 45 seconds)."
         },
         {
           "type": "paragraph",
-          "text": "One batch yields 1,000 mB, enough for four bottles."
+          "text": "One batch yields 1,000 mB, enough for 4 bottles."
         }
       ]
     },
@@ -34,15 +34,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<link;mhera:fluid_bottler#overview;Fluid Bottler> fills 250 mB per bottle. Drinking returns the bottle. Alcoholic drinks share a 5-second cooldown. A new drink replaces the previous effect."
+          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff."
         },
         {
           "type": "paragraph",
-          "text": "The §<link;cvera:rectifier#overview;Rectifier> yields 25 mB of ethanol per 250 mB of this drink. Aging extends its effect without increasing ethanol yield."
+          "text": "In a §<link;cvera:rectifier#overview;Rectifier>, every 250 mB yields 25 mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output."
         },
         {
           "type": "paragraph",
-          "text": "Other grades include §<link;cvera:bottle_wine_dry_cider_aged#overview;Premium Dry Cider>, §<link;cvera:bottle_wine_dry_cider_reserve#overview;Reserve Dry Cider>."
+          "text": "This drink also comes in §<link;cvera:bottle_wine_dry_cider_aged#overview;Premium Dry Cider> and §<link;cvera:bottle_wine_dry_cider_reserve#overview;Reserve Dry Cider>."
         }
       ]
     }

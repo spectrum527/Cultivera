@@ -3,7 +3,7 @@
   "category": "sauce",
   "order": 650,
   "title": "Green Chili Purée (Kaleidoscope Cookery)",
-  "summary": "A 250 mB bottle. Restores 1 hunger and 1 saturation.",
+  "summary": "Each 250 mB bottle restores 1 hunger and 1 saturation.",
   "icon": "cvera:bottle/sauce/kaleidoscope_cookery/green_chili",
   "tags": [
     "Purées",
@@ -21,11 +21,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Purée 1 × Green Chili in the §<link;cvera:food_processor#overview;Food Processor> to make 250 mB, enough for one bottle."
+          "text": "Set a §<link;cvera:food_processor#overview;Food Processor> to Purée mode and load 1 Green Chili to make 250 mB of purée, enough for one bottle."
         },
         {
           "type": "paragraph",
-          "text": "Without upgrades, each batch takes 100 ticks and uses 600 EU."
+          "text": "Without upgrades, each batch takes 100 ticks (5 seconds) and uses 600 EU."
         }
       ]
     },
@@ -35,11 +35,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Fill a glass bottle in a §<link;mhera:fluid_bottler#overview;Fluid Bottler>. Drinking returns the glass bottle. You can also store the liquid in a §<link;cvera:meal_flask#overview;Meal Flask>."
+          "text": "Bottle the liquid in a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or using the filling mode of a §<link;mhera:canner#overview;Canning Machine>; finishing it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
         },
         {
           "type": "paragraph",
-          "text": "Deals 1 magic damage when eaten."
+          "text": "Eating this deals 1 magic damage right away, so watch your health."
         }
       ]
     },
@@ -49,7 +49,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Other products from this ingredient include §<link;cvera:can_kaleidoscope_cookery_green_chili#overview;Canned Green Chili (Kaleidoscope Cookery)>, §<link;cvera:bottle_juice_kaleidoscope_cookery_green_chili#overview;Green Chili Juice (Kaleidoscope Cookery)>."
+          "text": "You can also turn the same ingredient into §<link;cvera:can_kaleidoscope_cookery_green_chili#overview;Canned Green Chili (Kaleidoscope Cookery)> and §<link;cvera:bottle_juice_kaleidoscope_cookery_green_chili#overview;Green Chili Juice (Kaleidoscope Cookery)>."
         }
       ]
     }

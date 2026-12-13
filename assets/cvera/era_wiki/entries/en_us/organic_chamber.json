@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 101,
   "title": "Organic Chamber",
-  "summary": "Grow extra crops with water and EU while keeping the sample and dirt.",
+  "summary": "Uses water and power to grow extra crops without consuming the sample or dirt.",
   "icon": "cvera:organic_chamber",
   "tags": [
     "Machines and appliances"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place one plain sample and one dirt in their dedicated slots. Each cycle uses 250 mB of water for one copy. Add 100 mB of §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> for three. Ecolera culture medium also works. Empty the booster tank before changing fluids."
+          "text": "Place one plain sample (with no enchantments or custom data) and one dirt block in the two retained slots; neither one is consumed. Each cycle spends 250 mB of water to grow 1 extra copy. Supplying 100 mB of §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry>, or Ecolera culture medium if installed, raises the output to 3 copies. Both boosters share the same tank, so drain it before switching fluids."
         },
         {
           "type": "paragraph",
-          "text": "A §<link;cvera:grape#overview;Grape> takes 300 ticks and costs 4,800 EU for one copy or 14,400 EU for three. Automatic mode locks the dose at the start. A later top-up helps the next batch. The wait mode pauses until a full dose is available."
+          "text": "Using §<link;cvera:grape#overview;grapes> as an example, one cycle takes 300 ticks (15 seconds) and costs 4,800 EU normally or 14,400 EU when boosted. In Auto mode, the machine checks whether enough booster is present when a batch begins, so refilling mid-cycle only affects the next batch. No boost runs on water alone, and Boosted waits until a full 100 mB dose is ready."
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Voltage tier 3, max voltage 512 EU/p. Power scales with sample and yield. Grapes draw 16 EU/t or 48 EU/t with a booster."
+          "text": "Runs at voltage tier 3 (high voltage), accepting up to 512 EU/packet. Power draw scales with the sample and yield; grapes use 16 EU/t normally and 48 EU/t when boosted."
         },
         {
           "type": "paragraph",
-          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>, §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>, §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling>."
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, and §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>. For automation, you can install item transfer upgrades (§<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, and §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>) along with §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling>."
         }
       ]
     },

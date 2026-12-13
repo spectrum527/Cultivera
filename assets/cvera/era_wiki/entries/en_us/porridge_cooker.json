@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 110,
   "title": "Porridge Cooker",
-  "summary": "Cook two matching grains with 500 mB of water to make two bowls of porridge.",
+  "summary": "Cooks two matching grains and 500 mB of water into 500 mB of porridge, enough for two bowls.",
   "icon": "cvera:porridge_cooker",
   "tags": [
     "Machines and appliances"
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use §<link;cvera:corn#overview;Corn>, §<link;cvera:sorghum#overview;Sorghum> or rice from Farmer’s Delight. Each batch yields 500 mB. Use a bowl on the outlet to draw 250 mB, or pipe the porridge to a §<link;cvera:meal_flask#overview;Meal Flask>."
+          "text": "Add 2 §<link;cvera:corn#overview;Corn>, §<link;cvera:sorghum#overview;Sorghum>, or Farmer's Delight rice along with 500 mB of water to cook 500 mB of porridge. Right-click the fluid outlet with an empty bowl to scoop out 250 mB, or pipe the porridge out to fill a §<link;cvera:meal_flask#overview;Meal Flask>."
         },
         {
           "type": "paragraph",
-          "text": "Kaleidoscope Cookery rice also works. Use rice from a single source for both portions."
+          "text": "Rice from Kaleidoscope Cookery also works, as long as both portions in the batch come from the same mod."
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Voltage tier 1, max voltage 32 EU/p. Base draw is 8 EU/t."
+          "text": "Runs at voltage tier 1 (low voltage), accepting up to 32 EU/packet with a base draw of 8 EU/t."
         },
         {
           "type": "paragraph",
-          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>, §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>, §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling>, §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector>."
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, and §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>. For automation, you can install item transfer upgrades (§<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, and §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>), plus §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling> and §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector>."
         }
       ]
     },
