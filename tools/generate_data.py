@@ -232,12 +232,6 @@ tag(
     "minecraft",
 )
 tag("block", "mineable/axe", ["cvera:barrel"], "minecraft")
-tag(
-    "block",
-    "cable_connectable",
-    ["cvera:" + m["id"] for m in machines if m["tier"] in ("LV", "MV", "HV")],
-    "mhera",
-)
 biomes = {
     "grape": ["#minecraft:is_forest"],
     "hops": ["#minecraft:is_river", "minecraft:swamp"],

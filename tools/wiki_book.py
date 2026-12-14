@@ -38,7 +38,7 @@ MACHINERA = {
     "fluid_cell": ("通用流体单元", "Universal Fluid Cell"),
     "fertilizer_slurry": ("肥浆", "Fertilizer Slurry"),
     "overclocker_upgrade": ("超频升级", "Overclocker"),
-    "transformer_upgrade": ("高压升级", "Transformer"),
+    "transformer_upgrade": ("I/O升级", "I/O Upgrade"),
     "energy_storage_upgrade": ("储能升级", "Energy Storage"),
     "redstone_inverter_upgrade": ("红石信号反转升级", "Redstone Inverter"),
     "pulling_upgrade": ("抽入升级", "Pulling"),
@@ -186,13 +186,6 @@ EN_PLURAL_ONLY = {
     "kaleidoscope_cookery:cooked_cut_small_meats",
     "kaleidoscope_cookery:dried_tea_leaves",
 }
-TIER_LABELS = {
-    1: ("1 级（低压）", "tier 1 (low voltage)"),
-    2: ("2 级（中压）", "tier 2 (medium voltage)"),
-    3: ("3 级（高压）", "tier 3 (high voltage)"),
-}
-
-
 def local(key):
     return key.removeprefix("cvera:")
 
@@ -366,8 +359,8 @@ class Book:
                     "overview", self.t("使用方法", "Operation"), *map(self.links, lines)
                 )
             ]
-            tier = row["tier"]
-            if tier == "无":
+            supply = row["supply"]
+            if supply == "PASSIVE":
                 note = self.t(
                     "酿酒发酵不需要用电，酒桶也没有电池槽和升级槽。",
                     "Fermentation uses no electricity, and barrels have no battery or upgrade slots.",
@@ -376,34 +369,31 @@ class Book:
                     section("power", self.t("供电与升级", "Power and upgrades"), note)
                 )
             else:
-                level = {"LV": 1, "MV": 2, "HV": 3, "底座": 1}[tier]
-                max_eu = 32 * 4 ** (level - 1)
-                tier_label = TIER_LABELS[level][self.i]
-                draw = int(row["eu_per_tick"])
-                if tier == "底座":
+                draw = int(row["fe_per_tick"])
+                if supply == "APPLIANCE":
                     limit = self.t(
-                        f"这台厨具由下方的供电底座供电，底座电压等级为 {tier_label}，单包最大输入 {max_eu} EU，本机基础功耗为 {draw} EU/t。",
-                        f"Powered through the base below at voltage {tier_label}, accepting up to {max_eu} EU/packet with a base draw of {draw} EU/t.",
+                        f"这台厨具由下方的供电底座供电，基础功耗为 {draw} FE/t。",
+                        f"The base below powers this appliance at {draw} FE/t before upgrades.",
                     )
                     upgrades = self.t(
                         "厨具本体不能直接接电线，电池和各类升级都要装在下方的{kitchen_base}里。",
-                        "Do not wire cables directly to the appliance; install batteries and upgrades in the {kitchen_base} underneath.",
+                        "Install cables, batteries and upgrades on the {kitchen_base} underneath.",
                     )
                 else:
                     if key == "organic_chamber":
                         limit = self.t(
-                            f"电压等级为 {tier_label}，单包最大输入 {max_eu} EU。耗电会随样本种类和产量变化，培育普通葡萄时为 16 EU/t，开启增效时为 48 EU/t。",
-                            f"Runs at voltage {tier_label}, accepting up to {max_eu} EU/packet. Power draw scales with the sample and yield; grapes use 16 EU/t normally and 48 EU/t when boosted.",
+                            "耗电随样本种类和产量变化。普通葡萄耗电 64 FE/t，增效后为 192 FE/t。输入上限为基础功耗的 64 倍，最低 4,096 FE/t。",
+                            "Grapes cost 64 FE/t normally and 192 FE/t when boosted. The input limit is 64 times the base draw, with a minimum of 4,096 FE/t.",
                         )
                     elif draw:
                         limit = self.t(
-                            f"电压等级为 {tier_label}，单包最大输入 {max_eu} EU，基础功耗为 {draw} EU/t。",
-                            f"Runs at voltage {tier_label}, accepting up to {max_eu} EU/packet with a base draw of {draw} EU/t.",
+                            f"基础功耗 {draw} FE/t，输入上限 {max(4096, draw * 64):,} FE/t。",
+                            f"Base draw is {draw} FE/t. The input limit is {max(4096, draw * 64):,} FE/t.",
                         )
                     else:
                         limit = self.t(
-                            f"电压等级为 {tier_label}，单包最大输入 {max_eu} EU。底座本身不耗电，实际功耗取决于正上方放置的电动厨具。",
-                            f"Runs at voltage {tier_label}, accepting up to {max_eu} EU/packet. The base uses no power on its own; total draw depends on the appliance placed on top.",
+                            "底座自带 32,000 FE 储备，顶面不接线。底座本身不耗电，功耗取决于正上方的厨具。",
+                            "The base reserves 32,000 FE. Connect power on any face except the top. Only the appliance above consumes FE.",
                         )
                     gauges = {g["role"] for g in self.layouts[key]["gauges"]}
                     has_fluid_in = bool(
@@ -414,12 +404,12 @@ class Book:
                     )
                     core_cn = (
                         "四个升级槽支持{mhera:overclocker_upgrade}和{mhera:transformer_upgrade}，"
-                        "也可以安装{mhera:energy_storage_upgrade}或{mhera:redstone_inverter_upgrade}。"
+                        "也可以安装{mhera:energy_storage_upgrade}或{mhera:redstone_inverter_upgrade}。每片 I/O升级将输入上限提高至原来的 4 倍，最多 4 片。每片储能升级增加 40,000 FE。"
                     )
                     core_en = (
                         "The four upgrade slots accept {mhera:overclocker_upgrade}, "
                         "{mhera:transformer_upgrade}, {mhera:energy_storage_upgrade}, "
-                        "and {mhera:redstone_inverter_upgrade}."
+                        "and {mhera:redstone_inverter_upgrade}. Each I/O Upgrade multiplies the input limit by 4, up to four upgrades. Each storage upgrade adds 40,000 FE."
                     )
                     item_cn = (
                         "做自动化时兼容物品抽入（{mhera:pulling_upgrade}、{mhera:advanced_pulling_upgrade}）"
@@ -855,11 +845,11 @@ class Book:
         if machine:
             spec = self.machines[machine]
             ticks = int(spec["ticks"])
-            eu = ticks * int(spec["eu_per_tick"])
+            fe = ticks * int(spec["fe_per_tick"])
             dur = self.duration(ticks)
             cost = self.t(
-                f"不装升级时，每批耗时 {dur}，共消耗 {eu:,} EU。",
-                f"Without upgrades, each batch takes {dur} and uses {eu:,} EU.",
+                f"不装升级时，每批耗时 {dur}，共消耗 {fe:,} FE。",
+                f"Without upgrades, each batch takes {dur} and uses {fe:,} FE.",
             )
         blocks = [
             section(

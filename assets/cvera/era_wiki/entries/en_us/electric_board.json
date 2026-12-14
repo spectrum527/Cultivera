@@ -28,11 +28,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Powered through the base below at voltage tier 1 (low voltage), accepting up to 32 EU/packet with a base draw of 4 EU/t."
+          "text": "The base below powers this appliance at 16 FE/t before upgrades."
         },
         {
           "type": "paragraph",
-          "text": "Do not wire cables directly to the appliance; install batteries and upgrades in the §<link;cvera:kitchen_base#overview;Kitchen Base> underneath."
+          "text": "Install cables, batteries and upgrades on the §<link;cvera:kitchen_base#overview;Kitchen Base> underneath."
         }
       ]
     },

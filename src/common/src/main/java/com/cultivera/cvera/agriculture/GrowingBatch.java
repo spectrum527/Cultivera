@@ -16,7 +16,7 @@ public record GrowingBatch(int copies, int water, int booster, int duration, int
                 spec.waterMb(),
                 use,
                 spec.ticks(),
-                Math.multiplyExact(copies, spec.euPerTickPerCopy()));
+                Math.multiplyExact(copies, spec.fePerTickPerCopy()));
     }
 
     /** Returns a booster dose, zero for normal operation or -1 if the requested mode is blocked. */

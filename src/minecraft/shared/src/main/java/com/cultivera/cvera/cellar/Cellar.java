@@ -88,7 +88,7 @@ public final class Cellar implements MachineRecipe {
             var wine = catalog.wines().get(liquid);
             return wine == null
                     ? null
-                    : MachinePlan.of(liquid, spec.ticks(), spec.euPerTick())
+                    : MachinePlan.of(liquid, spec.ticks(), spec.fePerTick())
                             .drain(0, 250)
                             .fill(1, "cvera:ethanol", wine.ethanolMbPer250());
         }
@@ -96,7 +96,7 @@ public final class Cellar implements MachineRecipe {
             var still = catalog.stills().get(liquid);
             return still == null
                     ? null
-                    : MachinePlan.of(liquid, still.ticks(), still.euPerTick())
+                    : MachinePlan.of(liquid, still.ticks(), still.fePerTick())
                             .drain(0, still.inputMb())
                             .fill(1, still.output(), still.outputMb());
         }

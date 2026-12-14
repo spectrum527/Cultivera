@@ -36,7 +36,7 @@ final class EmiKitchen {
                             EmiStack.of(recipe.getOutputContainer()),
                             List.of(EmiStack.of(recipe.getResultItem())),
                             recipe.getCookTime(),
-                            6));
+                            power("electric_pot")));
         }
         for (var recipe :
                 registry.getRecipeManager().getAllRecipesFor(ModRecipeTypes.CUTTING.get())) {
@@ -48,8 +48,22 @@ final class EmiKitchen {
                             .map(r -> EmiStack.of(r.getStack()).setChance(r.getChance()))
                             .toList();
             registry.addRecipe(
-                    new NativeDish(board, recipe.getId(), List.of(input), tool, results, 40, 4));
+                    new NativeDish(
+                            board,
+                            recipe.getId(),
+                            List.of(input),
+                            tool,
+                            results,
+                            40,
+                            power("electric_board")));
         }
+    }
+
+    private static int power(String path) {
+        return com.cultivera.cvera.catalog.Catalogs.active()
+                .machines()
+                .get("cvera:" + path)
+                .fePerTick();
     }
 
     private static final class NativeDish extends BasicEmiRecipe {
@@ -92,7 +106,7 @@ final class EmiKitchen {
                 i++;
             }
             widgets.addText(
-                    Component.literal(power + " EU/t  ·  " + ticks + " t"),
+                    Component.literal(power + " FE/t  ·  " + ticks + " t"),
                     3,
                     51,
                     0xff555555,

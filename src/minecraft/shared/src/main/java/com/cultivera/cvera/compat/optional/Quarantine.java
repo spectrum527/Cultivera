@@ -38,8 +38,11 @@ public final class Quarantine {
         }
         if (!data.contains("machine")) return data.contains("holding") ? null : "missing machine";
         var layout = MachineLayout.all().get(SaveTags.getString(data, "machine"));
-        if (layout == null || SaveTags.getInt(data, "version") != 1)
-            return "machine or schema version";
+        if (layout == null
+                || SaveTags.getInt(data, "version") != 2
+                || !data.contains("fe")
+                || data.contains("energy")
+                || SaveTags.getLong(data, "fe") < 0) return "machine or schema version";
         var items = SaveTags.getCompound(data, "inventory");
         for (String key : SaveTags.keys(items)) {
             var tag = SaveTags.getCompound(items, key);

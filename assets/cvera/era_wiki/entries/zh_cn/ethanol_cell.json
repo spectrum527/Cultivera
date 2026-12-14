@@ -3,7 +3,7 @@
   "category": "materials",
   "order": 205,
   "title": "乙醇单元",
-  "summary": "装有 1,000 mB 乙醇的流体单元，送进半流质发电机烧完可发出 24,000 EU。",
+  "summary": "装有 1,000 mB 乙醇的流体单元，送进半流质发电机烧完可发出 96,000 FE。",
   "icon": "cvera:ethanol_cell",
   "tags": [
     "材料与容器"
@@ -22,7 +22,7 @@
         },
         {
           "type": "paragraph",
-          "text": "把乙醇单元放进§<link;mhera:semifluid_generator#overview;半流质发电机>即可发电，烧完后会退回空的流体单元。这 24,000 EU 是发电机发出的总电量，算实际净收益时，记得扣除培育、蒸馏和精馏花掉的电。"
+          "text": "把乙醇单元放进§<link;mhera:semifluid_generator#overview;半流质发电机>即可发电，烧完后会退回空的流体单元。这 96,000 FE 是发电机发出的总电量，算实际净收益时，记得扣除培育、蒸馏和精馏花掉的电。"
         }
       ]
     }

@@ -90,6 +90,11 @@ public final class Machines {
                 RegisterCapabilitiesEvent.class,
                 event -> {
                     event.registerBlockEntity(
+                            Capabilities.EnergyStorage.BLOCK,
+                            type(),
+                            (node, face) ->
+                                    node.maxReceive() > 0 ? MachinePorts.energy(node, face) : null);
+                    event.registerBlockEntity(
                             Capabilities.ItemHandler.BLOCK,
                             type(),
                             (node, face) ->

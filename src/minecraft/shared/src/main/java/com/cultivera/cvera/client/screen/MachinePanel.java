@@ -18,9 +18,9 @@ final class MachinePanel {
 
     private MachinePanel() {}
 
-    static int pixels(int value, int maximum, int length) {
+    static int pixels(long value, long maximum, int length) {
         if (maximum <= 0 || value <= 0) return 0;
-        return Math.max(1, (int) ((long) Math.min(value, maximum) * length / maximum));
+        return Math.max(1, (int) ((double) Math.min(value, maximum) / maximum * length));
     }
 
     static void chassis(PanelCanvas c, MachineMenu menu) {
@@ -62,9 +62,9 @@ final class MachinePanel {
         c.fill(x + 2, y + 4, x + 3, y + 6, locked ? INK : LIGHT);
     }
 
-    static void power(PanelCanvas c, Area a, int stored, int capacity) {
+    static void power(PanelCanvas c, Area a, long stored, long capacity) {
         int x = a.x(), y = a.y();
-        // Match the chemical pool's lightning bolt, recessed EU gauge and discharge socket.
+        // Match the chemical pool's lightning bolt, recessed FE gauge and discharge socket.
         c.blit(COMMON, x + 1, y, 100, 65, 7, 13);
         int lit = pixels(stored, capacity, 13);
         if (lit > 0) c.blit(COMMON, x + 1, y + 13 - lit, 116, 78 - lit, 7, lit);

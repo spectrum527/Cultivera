@@ -49,10 +49,10 @@ def defaults():
         result["machines"].append(
             dict(
                 id="cvera:" + key,
-                tier=row["tier"],
+                supply=row["supply"],
                 ticks=int(row["ticks"]),
                 reserve=int(row["reserve"]),
-                eu_per_tick=int(row["eu_per_tick"]),
+                fe_per_tick=int(row["fe_per_tick"]),
             )
         )
 
@@ -62,7 +62,7 @@ def defaults():
         )
         profile.update(
             input=key,
-            eu_per_tick_per_copy=int(row["eu_per_tick"]),
+            fe_per_tick_per_copy=int(row["fe_per_tick"]),
             water_mb=250,
             booster_mb=100,
             ticks=int(machines["organic_chamber"]["ticks"]),
@@ -159,7 +159,7 @@ def defaults():
                 input_mb=1000,
                 output_mb=500,
                 ticks=int(still["ticks"]),
-                eu_per_tick=int(still["eu_per_tick"]),
+                fe_per_tick=int(still["fe_per_tick"]),
             )
             if row["route"] == "mash":
                 result["mashes"][key] = items

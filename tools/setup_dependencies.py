@@ -23,6 +23,7 @@ def main():
     args.add_argument(
         "--machinera",
         type=Path,
+        default=ROOT.parent / "Machinera",
         help="Machinera checkout with completed build and Forge reobfJar tasks",
     )
     args.add_argument(
@@ -41,7 +42,7 @@ def main():
     for mc in (*FD, "26.1.2", "26.2"):
         version, code = FD.get(mc, (None, None))
         loader = "forge" if mc in ("1.19.2", "1.20.1") else "neoforge"
-        jar = f"mhera-{loader}-{mc}-3.9.9.jar"
+        jar = f"mhera-{loader}-{mc}-4.0.0.jar"
         fd = f"FarmersDelight-{mc}-{version}.jar"
         for name in ([jar, fd] if version else [jar]):
             dest = cache / name
@@ -49,18 +50,15 @@ def main():
                 print("Verified", name)
                 continue
             tmp = cache / (name + ".part")
-            if name == jar and args.machinera:
-                shutil.copyfile(
-                    args.machinera / "src" / loader / mc / "build/libs" / name, tmp
-                )
+            if name == jar:
+                source = args.machinera / "src" / loader / mc / "build/libs" / name
+                if not source.is_file():
+                    raise SystemExit(f"Missing {source}. Build Machinera 4.0.0 with Forge reobfJar first.")
+                shutil.copyfile(source, tmp)
             elif name != jar and args.farmer_dir:
                 shutil.copyfile(args.farmer_dir / name, tmp)
             else:
-                url = (
-                    f"https://github.com/spectrum527/Machinera/releases/download/v3.9.9/{name}"
-                    if name == jar
-                    else "https://edge.forgecdn.net/files/" + code + "/" + name
-                )
+                url = "https://edge.forgecdn.net/files/" + code + "/" + name
                 with (
                     urllib.request.urlopen(url, timeout=90) as src,
                     tmp.open("wb") as target,

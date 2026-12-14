@@ -60,7 +60,7 @@ public final class KitchenRecipes {
     }
 
     private static int power(MachineInput in) {
-        return Catalogs.active().machines().get("cvera:" + in.layout().path()).euPerTick();
+        return Catalogs.active().machines().get("cvera:" + in.layout().path()).fePerTick();
     }
 
     private abstract static class Appliance implements MachineRecipe {
@@ -153,7 +153,7 @@ public final class KitchenRecipes {
             var cut = KitchenPlatform.cut(in.level(), source, tool, selection(in));
             if (cut == null) return null;
             var cost = Catalogs.active().machines().get("cvera:electric_board");
-            var plan = MachinePlan.of(cut.id(), cost.ticks(), cost.euPerTick()).take(0, 1);
+            var plan = MachinePlan.of(cut.id(), cost.ticks(), cost.fePerTick()).take(0, 1);
             for (var possible : cut.recipe().getResults()) {
                 if (!possible.isEmpty()) plan.give("output", possible);
             }

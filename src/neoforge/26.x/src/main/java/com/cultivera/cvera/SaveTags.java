@@ -12,9 +12,9 @@ public final class SaveTags {
         return tag.getIntOr(key, 0);
     }
 
-    /** Read the saved double value or its empty default. */
-    public static double getDouble(CompoundTag tag, String key) {
-        return tag.getDoubleOr(key, 0);
+    /** Read the saved long value or its empty default. */
+    public static long getLong(CompoundTag tag, String key) {
+        return tag.getLongOr(key, 0);
     }
 
     /** Read the saved string value or its empty default. */

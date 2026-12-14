@@ -35,7 +35,7 @@ public final class MachineChecks {
             checks.cellar();
             LogUtils.getLogger()
                     .info(
-                            "Cultivera machine checks passed at {}. 249/250 water, 99/100 booster, 4800/14400 EU, blocked outputs, split stacks, overflow, reload, juice and three vintages",
+                            "Cultivera machine checks passed at {}. 249/250 water, 99/100 booster, 19200/57600 FE, blocked outputs, split stacks, overflow, reload, juice and three vintages",
                             pos);
         } finally {
             checks.clear();
@@ -77,11 +77,11 @@ public final class MachineChecks {
 
     private void power(int cost) {
         while (cost > 0) {
-            int packet = Math.min(cost, (int) node.packetLimit());
+            int amount = Math.min(cost, Math.toIntExact(node.maxReceive()));
             check(
-                    node.receive(packet) == packet,
-                    "accept " + packet + " EU at " + node.bufferedEu());
-            cost -= packet;
+                    node.receiveFe(amount, false) == amount,
+                    "accept " + amount + " FE at " + node.bufferedEu());
+            cost -= amount;
         }
     }
 
@@ -102,26 +102,26 @@ public final class MachineChecks {
                 "fluid simulation");
         put(0, GRAPE, 1);
         put(1, "minecraft:dirt", 1);
-        power(4800);
+        power(19200);
         check(
                 node.fill(0, WATER, 249, false) == 249 && node.fill(1, BOOST, 99, false) == 99,
                 "prime reservoirs");
         tick(2);
-        check(node.progress() == 0 && node.energy.stored() == 4800, "underfilled water");
+        check(node.progress() == 0 && node.energy.stored() == 19200, "underfilled water");
         node.fill(0, WATER, 1, false);
         tick(1);
         node.advance(level, time - 1);
-        check(node.progress() == 1 && node.energy.stored() == 4784, "duplicate tick");
+        check(node.progress() == 1 && node.energy.stored() == 19136, "duplicate tick");
         node.fill(1, BOOST, 1, false);
         tick(297);
         reload();
         check(
-                node.progress() == 298 && node.batch.draw == 16 && node.batch.duration == 300,
+                node.progress() == 298 && node.batch.draw == 64 && node.batch.duration == 300,
                 "reload plain batch");
         node.inventory.setItem(2, new ItemStack(Items.STONE, 64));
         node.inventory.setItem(3, new ItemStack(Items.STONE, 64));
         tick(4);
-        check(node.progress() == 298 && node.energy.stored() == 32, "blocked progress");
+        check(node.progress() == 298 && node.energy.stored() == 128, "blocked progress");
         node.inventory.setItem(2, ItemStack.EMPTY);
         node.inventory.setItem(3, ItemStack.EMPTY);
         tick(2);
@@ -135,9 +135,9 @@ public final class MachineChecks {
         node.fill(0, WATER, 250, false);
         node.inventory.setItem(2, WorkshopPlatform.itemStack(GRAPE, 63));
         node.inventory.setItem(3, WorkshopPlatform.itemStack(GRAPE, 63));
-        power(14400);
+        power(57600);
         tick(3);
-        check(node.progress() == 0 && node.energy.stored() == 14400, "insufficient split space");
+        check(node.progress() == 0 && node.energy.stored() == 57600, "insufficient split space");
         node.inventory.setItem(3, WorkshopPlatform.itemStack(GRAPE, 62));
         tick(299);
         put(5, "mhera:overclocker_upgrade", 1);
@@ -152,9 +152,9 @@ public final class MachineChecks {
         node.fill(0, WATER, 250, false);
         tick(1);
         check(
-                node.batch.duration == 210 && node.batch.draw == 26 && node.progress() == 0,
+                node.batch.duration == 210 && node.batch.draw == 102 && node.progress() == 0,
                 "new parameters and no power");
-        power(26);
+        power(102);
         tick(1);
         node.inventory.setItem(0, new ItemStack(Items.PUMPKIN));
         tick(1);
@@ -171,23 +171,29 @@ public final class MachineChecks {
         node.fill(1, BOOST, 100, false);
         tick(1);
         check(
-                node.capacity() == 291200 && node.batch.draw == 864 && node.receive(513) == 0,
-                "pumpkin capacity and packet limit");
-        for (int v : new int[] {32767, 32768, 65535, 65536, 291200}) {
+                node.capacity() == 1164800
+                        && node.batch.draw == 3456
+                        && node.receiveFe(513, true) == 513
+                        && node.energy.stored() == 0
+                        && node.maxReceive() == 221184,
+                "pumpkin capacity and lossless FE simulation");
+        for (int v : new int[] {32767, 32768, 65535, 65536, 1164800}) {
             node.energy.restore(v);
             reload();
-            check(node.energy.stored() == v, "EU persistence " + v);
+            check(node.energy.stored() == v, "FE persistence " + v);
         }
         put(5, "mhera:energy_storage_upgrade", 1);
-        power(10000);
+        power(40000);
         node.inventory.setItem(5, ItemStack.EMPTY);
         check(
-                node.capacity() == 291200 && node.energy.stored() == 301200 && node.receive(1) == 0,
+                node.capacity() == 1164800
+                        && node.energy.stored() == 1204800
+                        && node.receive(1) == 0,
                 "storage upgrade removal");
         tick(300);
-        check(node.energy.stored() == 42000 && node.item(2).getCount() == 3, "pumpkin charge");
+        check(node.energy.stored() == 168000 && node.item(2).getCount() == 3, "pumpkin charge");
         node.inventory.setItem(0, WorkshopPlatform.itemStack(GRAPE, 1));
-        check(node.receive(1) == 0 && node.energy.stored() == 42000, "lower-capacity recipe");
+        check(node.receive(1) == 0 && node.energy.stored() == 168000, "lower-capacity recipe");
     }
 
     private void juice() {
@@ -201,7 +207,7 @@ public final class MachineChecks {
         check(input.insertItem(0, stack, false).getCount() == 2, "retained handler rejected");
         node.routes.set(Channel.ITEM, 0, 1);
         check(input.insertItem(0, stack, false).isEmpty(), "insert grape");
-        power(320);
+        power(1280);
         tick(79);
         reload();
         tick(1);
@@ -240,12 +246,12 @@ public final class MachineChecks {
             check(input.insertItem(0, flint, false).isEmpty(), "addon input");
             tick(2);
             check(plugin.started == 0 && plugin.finished == 0, "addon idle callbacks");
-            power(24);
+            power(96);
             tick(1);
             check(
                     plugin.started == 1
                             && plugin.finished == 0
-                            && node.energy.stored() == 24
+                            && node.energy.stored() == 96
                             && node.progress() == 0,
                     "veto before charge");
             plugin.allow = true;
@@ -258,7 +264,7 @@ public final class MachineChecks {
                             && plugin.finished == 1
                             && plugin.readOnly
                             && node.item(1).is(Items.STONE_BUTTON)
-                            && node.energy.stored() == 12,
+                            && node.energy.stored() == 48,
                     "one read-only commit");
             node.extract(1, 1, false);
             node.put(0, flint);
@@ -287,7 +293,13 @@ public final class MachineChecks {
         @Override
         public Spec spec() {
             return new Spec(
-                    1, 1, 0, 0, 32, java.util.Set.of("casing", "output"), java.util.Set.of());
+                    1,
+                    1,
+                    0,
+                    0,
+                    Supply.DIRECT,
+                    java.util.Set.of("casing", "output"),
+                    java.util.Set.of());
         }
 
         @Override
@@ -298,7 +310,7 @@ public final class MachineChecks {
         @Override
         public MachinePlan resolve(MachineInput in) {
             return accepts("casing", in.item(0))
-                    ? MachinePlan.of("fixture:button", 3, 4)
+                    ? MachinePlan.of("fixture:button", 3, 16)
                             .take(0, 1)
                             .give("output", new ItemStack(Items.STONE_BUTTON))
                     : null;

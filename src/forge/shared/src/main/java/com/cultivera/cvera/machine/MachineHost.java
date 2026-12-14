@@ -59,6 +59,8 @@ abstract class MachineHost extends BlockEntity implements MachineAccessTarget {
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
         var node = (MachineNode) this;
+        if (cap == ForgeCapabilities.ENERGY)
+            return node.maxReceive() > 0 ? cache.energy(side).cast() : LazyOptional.empty();
         if (cap == ForgeCapabilities.ITEM_HANDLER)
             return node.allowsItems(side)
                     ? cache.item(side, () -> new NativeItems(node, side)).cast()

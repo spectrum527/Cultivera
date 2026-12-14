@@ -81,7 +81,7 @@ def run(args, plugin):
         library = require(
             args.wikiera_jar
             or ROOT.parent
-            / f"WikiEra/src/{loader}/{mc}/build/libs/wikiera-{loader}-{mc}-3.9.9.jar"
+            / f"WikiEra/src/{loader}/{mc}/build/libs/wikiera-{loader}-{mc}-4.0.0.jar"
         )
         command.append(f"-Pcvera.wikiera={library}")
     command.append(f":{loader}:{mc}:runClient")

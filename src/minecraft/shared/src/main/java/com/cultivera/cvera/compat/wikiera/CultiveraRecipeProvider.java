@@ -66,7 +66,8 @@ public final class CultiveraRecipeProvider implements EraRecipeProvider {
                 page.ticks(),
                 fluids(page.drains()),
                 fluids(page.fills()),
-                WikiBlock.ProgressStyle.ARROW);
+                WikiBlock.ProgressStyle.ARROW,
+                "FE");
     }
 
     private static WikiItemStack stack(Part part, String focus) {

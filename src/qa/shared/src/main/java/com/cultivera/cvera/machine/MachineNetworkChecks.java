@@ -69,7 +69,7 @@ final class MachineNetworkChecks {
                 () -> {
                     int volume = tank.fluidContents().orElseThrow().amount();
                     String details =
-                            "Shaper EU="
+                            "Shaper FE="
                                     + shaper.energy.stored()
                                     + ", input="
                                     + shaper.item(0)
@@ -79,7 +79,7 @@ final class MachineNetworkChecks {
                                     + cabinet.getItem(0)
                                     + ", out="
                                     + output.getItem(0)
-                                    + ", juicer EU="
+                                    + ", juicer FE="
                                     + press.energy.stored()
                                     + ", input="
                                     + press.item(0)
@@ -97,7 +97,7 @@ final class MachineNetworkChecks {
                             || output.getItem(0).getCount() != 1
                             || !shaper.item(1).isEmpty()
                             || shaper.energy.stored() <= 0) {
-                        test.fail("Item upgrade or EU line failed " + details);
+                        test.fail("Item upgrade or FE line failed " + details);
                         return;
                     }
                     if (!cropInput.isEmpty()
@@ -137,7 +137,7 @@ final class MachineNetworkChecks {
                         .defaultBlockState()
                         .setValue(BlockStateProperties.FACING, Direction.NORTH));
         var box = (WorldPowerStorage) level.getBlockEntity(pos.south(2));
-        if (!box.exchangeStoredEnergy(3000, false))
+        if (!box.exchangeStoredEnergy(12000, false))
             throw new IllegalStateException("Cannot prime battery");
         level.setBlockAndUpdate(
                 pos.south(),

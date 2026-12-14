@@ -236,8 +236,9 @@ final class CatalogCompiler {
                         id,
                         new Machine(
                                 id,
-                                string(m, "tier"),
-                                number(m, "eu_per_tick"),
+                                com.cultivera.cvera.api.MachineProcess.Supply.valueOf(
+                                        string(m, "supply")),
+                                number(m, "fe_per_tick"),
                                 number(m, "ticks"),
                                 number(m, "reserve")));
             }
@@ -370,7 +371,7 @@ final class CatalogCompiler {
             var value =
                     new Sample(
                             item,
-                            number(p, "eu_per_tick_per_copy"),
+                            number(p, "fe_per_tick_per_copy"),
                             number(p, "water_mb"),
                             number(p, "booster_mb"),
                             number(p, "ticks"),
@@ -573,7 +574,7 @@ final class CatalogCompiler {
                             map(p.getAsJsonArray("outputs"), this::ingredient),
                             map(p.getAsJsonArray("fluid_outputs"), this::fluid),
                             number(p, "ticks"),
-                            number(p, "eu_per_tick"));
+                            number(p, "fe_per_tick"));
             require(
                     !(value.inputs().isEmpty() && value.fluids().isEmpty())
                             && !(value.outputs().isEmpty() && value.fluidOutputs().isEmpty()),
@@ -624,7 +625,7 @@ final class CatalogCompiler {
                                             && outLiquids == 0;
                             default -> false;
                         };
-                require(fits && value.euPerTick() > 0, id);
+                require(fits && value.fePerTick() > 0, id);
             }
             processes.computeIfAbsent(machine, k -> new ArrayList<>()).add(value);
             return true;
@@ -681,7 +682,7 @@ final class CatalogCompiler {
                                     number(p, "input_mb"),
                                     amount,
                                     number(p, "ticks"),
-                                    number(p, "eu_per_tick")));
+                                    number(p, "fe_per_tick")));
             }
             if (!ingredients.isEmpty()) {
                 for (String key : products) require(barrelProducts.add(key), key);

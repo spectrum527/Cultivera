@@ -14,11 +14,11 @@ def fixtures(mc, kitchen):
     def states(machine, energy, items, extra):
         parts = ",".join(f'"{key}":{value}' for key, value in items.items())
         return (
-            '{cvera:{version:1,machine:"'
+            '{cvera:{version:2,machine:"'
             + machine
-            + '",energy:'
+            + '",fe:'
             + str(energy)
-            + "d,inventory:{"
+            + "L,inventory:{"
             + parts
             + "}"
             + ("," + extra if extra else "")
@@ -38,7 +38,7 @@ def fixtures(mc, kitchen):
         if modern:
             suffix = f',mhera_input_fluid:"{fluid}",mhera_input_amount:250' if fluid else ""
             initial = (
-                "{mhera_energy:100d,mhera_mode:"
+                "{fe:400L,mhera_mode:"
                 + str(mode)
                 + ",items:["
                 + ",".join(items)
@@ -50,11 +50,11 @@ def fixtures(mc, kitchen):
                 f"{x} 295 3",
                 "mhera:canner",
                 initial,
-                "{mhera_energy:0d,mhera_input_amount:0,items:[" + product + "]}",
+                "{fe:0L,mhera_input_amount:0,items:[" + product + "]}",
             )
         suffix = ',mhera_input_fluid:{FluidName:"' + fluid + '",Amount:250}' if fluid else ""
         initial = (
-            "{mhera_energy:100d,mhera_mode:"
+            "{fe:400L,mhera_mode:"
             + str(mode)
             + ",Items:["
             + ",".join(items)
@@ -62,7 +62,7 @@ def fixtures(mc, kitchen):
             + suffix
             + "}"
         )
-        final = "{mhera_energy:0d,Items:[" + product + "]}"
+        final = "{fe:0L,Items:[" + product + "]}"
         return f"{x} 295 3", "mhera:canner", initial, final
 
     grapes = {0: stack("cvera:grape"), 1: stack("minecraft:dirt")}
@@ -73,7 +73,7 @@ def fixtures(mc, kitchen):
         machine(
             1,
             "organic_chamber",
-            4800,
+            19200,
             grapes,
             {**grapes, 2: stack("cvera:grape")},
             water,
@@ -82,7 +82,7 @@ def fixtures(mc, kitchen):
         machine(
             2,
             "organic_chamber",
-            14400,
+            57600,
             grapes,
             {**grapes, 2: stack("cvera:grape", 3)},
             water + ',fluid1:"mhera:fertilizer_slurry",amount1:100',
@@ -91,19 +91,19 @@ def fixtures(mc, kitchen):
         machine(
             3,
             "can_shaper",
-            320,
+            1280,
             {0: stack("mhera:tin_casing")},
             {1: stack("cvera:empty_can")},
         ),
         machine(
             4,
             "juicer",
-            320,
+            1280,
             {0: stack("cvera:grape", 2)},
             {},
             final='fluid1:"cvera:juice/cvera/grape",amount1:250',
         ),
-        machine(5, "kitchen_base", 600, {}, {}),
+        machine(5, "kitchen_base", 2400, {}, {}),
         machine(
             5,
             "electric_pot",
@@ -115,7 +115,7 @@ def fixtures(mc, kitchen):
         machine(
             6,
             "food_processor",
-            600,
+            2400,
             {0: stack("minecraft:wheat")},
             {1: stack("cvera:wheat_flour")},
             "mode:1",
@@ -123,7 +123,7 @@ def fixtures(mc, kitchen):
         machine(
             7,
             "rectifier",
-            320,
+            1280,
             {},
             {},
             'fluid0:"cvera:wine/red_wine/young",amount0:250',

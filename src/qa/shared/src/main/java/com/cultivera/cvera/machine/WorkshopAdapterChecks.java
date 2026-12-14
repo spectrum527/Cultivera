@@ -64,7 +64,7 @@ public final class WorkshopAdapterChecks {
                         && player.getItemInHand(hand).is(Items.SPONGE),
                 "Custom adapter water input");
         test(press.put(0, WorkshopPlatform.itemStack("cvera:grape", 2)).isEmpty(), "Juicer input");
-        charge(press, 320);
+        charge(press, 1280);
         run(level, press, 1, 80);
         test(
                 press.amount(1) == 250

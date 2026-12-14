@@ -1,0 +1,61 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+            25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - uses: actions/checkout@v4
+        with:
+          repository: spectrum527/Wikiera
+          ref: ec27a0ce8c6478d05b3c933f73e5becc0df903be
+          path: build/dependencies/Wikiera
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: spectrum527/Machinera
+          ref: bb63b7a160e5c65b77c6ddc6b7d9af920fa1a2ce
+          path: build/dependencies/Machinera
+          persist-credentials: false
+      - name: Build the Wikiera API
+        working-directory: build/dependencies/Wikiera
+        run: |
+          sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
+          ./gradlew :common:jar
+          echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.0.0.jar" >> "$GITHUB_ENV"
+      - name: Build Machinera
+        working-directory: build/dependencies/Machinera
+        run: |
+          sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
+          ./gradlew :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar :neoforge:1.21.1:jar :neoforge:26.1.2:jar :neoforge:26.2:jar
+      - name: Verify every dependency and build all targets
+        run: |
+          sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
+          python3 tools/setup_dependencies.py --machinera build/dependencies/Machinera
+          ./gradlew -Pwikiera_common_jar="$MHERA_WIKIERA_COMMON_JAR" check build :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar
+          for target in 1.19.2 1.20.1 1.21.1 26.1.2 26.2; do
+            python3 tools/test_packaged.py "$target" --inspect
+          done

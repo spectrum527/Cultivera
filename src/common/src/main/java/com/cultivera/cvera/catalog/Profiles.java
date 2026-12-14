@@ -9,7 +9,7 @@ public final class Profiles {
     /** Exact template retained by the chamber. Energy is charged for each additional copy. */
     public record Sample(
             String input,
-            int euPerTickPerCopy,
+            int fePerTickPerCopy,
             int waterMb,
             int boosterMb,
             int ticks,
@@ -66,7 +66,12 @@ public final class Profiles {
             int ethanolMbPer250) {}
 
     /** Duration, power draw and spare buffer before upgrades. */
-    public record Machine(String id, String tier, int euPerTick, int ticks, int reserve) {}
+    public record Machine(
+            String id,
+            com.cultivera.cvera.api.MachineProcess.Supply supply,
+            int fePerTick,
+            int ticks,
+            int reserve) {}
 
     /** Item quantity or single-source tag requirement. Outputs always use exact IDs. */
     public record Ingredient(String key, int count, boolean tag) {}
@@ -90,7 +95,7 @@ public final class Profiles {
 
     /** One grade-specific distillation transaction. */
     public record Still(
-            String input, String output, int inputMb, int outputMb, int ticks, int euPerTick) {}
+            String input, String output, int inputMb, int outputMb, int ticks, int fePerTick) {}
 
     /** Harvest profile interpreted by the declared crop adapter. */
     public record Crop(
@@ -113,7 +118,7 @@ public final class Profiles {
             List<Ingredient> outputs,
             List<Fluid> fluidOutputs,
             int ticks,
-            int euPerTick) {
+            int fePerTick) {
         /** Copies each list once when compiling the catalog. */
         public Process {
             inputs = List.copyOf(inputs);

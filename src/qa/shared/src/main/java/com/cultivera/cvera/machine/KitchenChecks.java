@@ -28,7 +28,7 @@ public final class KitchenChecks {
         dumplings.put(3, "minecraft:brown_mushroom");
         dumplings.ticks(201);
         dumplings.expect(8, "farmersdelight:dumplings", 2);
-        dumplings.spent(1200);
+        dumplings.spent(4800);
         var cider = new Pair(level, origin.offset(2, 0, 2), "electric_pot");
         cider.put(0, "minecraft:apple");
         cider.put(1, "minecraft:apple");
@@ -39,7 +39,7 @@ public final class KitchenChecks {
         cider.put(7, "minecraft:glass_bottle");
         cider.ticks(1);
         cider.expect(8, "farmersdelight:apple_cider", 1);
-        cider.spent(1200);
+        cider.spent(4800);
         var pumpkin = new Pair(level, origin.offset(4, 0, 2), "electric_pot");
         pumpkin.put(0, "farmersdelight:rice");
         pumpkin.put(1, "farmersdelight:onion");
@@ -52,7 +52,7 @@ public final class KitchenChecks {
         pumpkin.put(7, "minecraft:pumpkin");
         pumpkin.ticks(1);
         pumpkin.expect(8, "farmersdelight:stuffed_pumpkin_block", 1);
-        pumpkin.spent(2400);
+        pumpkin.spent(9600);
         LogUtils.getLogger()
                 .info(
                         "CVERA KITCHEN OK tomato sauce, dumplings, cider, stuffed pumpkin, rice, cabbage, worn tool, egg, ham");
@@ -82,7 +82,7 @@ public final class KitchenChecks {
         test(
                 pair.top.item(6).isEmpty() && pair.top.item(7).isEmpty(),
                 "Pot duplicated meal or vessel");
-        pair.spent(600);
+        pair.spent(2400);
     }
 
     private static void board(ServerLevel level, BlockPos pos) {
@@ -100,7 +100,7 @@ public final class KitchenChecks {
         pair.expect(2, "farmersdelight:rice", 1);
         pair.expect(3, "farmersdelight:straw", 1);
         test(pair.top.item(1).getDamageValue() == 1, "Knife durability");
-        pair.spent(160);
+        pair.spent(640);
         var knife = pair.top.extract(1, 1, false);
         knife.setDamageValue(knife.getMaxDamage() - 1);
         pair.put(0, "farmersdelight:cabbage");
@@ -108,7 +108,7 @@ public final class KitchenChecks {
         pair.ticks(40);
         pair.expect(4, "farmersdelight:cabbage_leaf", 2);
         test(pair.top.item(1).isEmpty(), "Spent knife survived");
-        pair.spent(320);
+        pair.spent(1280);
     }
 
     private static void skillet(ServerLevel level, BlockPos pos) {
@@ -121,7 +121,7 @@ public final class KitchenChecks {
         test(pair.top.item(1).isEmpty() && pair.top.progress() == 119, "Early egg");
         pair.ticks(1);
         pair.expect(1, "farmersdelight:fried_egg", 1);
-        pair.spent(960);
+        pair.spent(3840);
     }
 
     private static ItemStack item(String id) {
@@ -144,8 +144,8 @@ public final class KitchenChecks {
             base = machine(level, pos, "kitchen_base");
             top = machine(level, pos.above(), path);
             test(base.partner() == top && top.partner() == base, "Unpaired kitchen");
-            test(top.receive(32) == 0, "Kitchen tool received EU directly");
-            charge(base, 3200);
+            test(top.receive(32) == 0, "Kitchen tool received FE directly");
+            charge(base, 12800);
         }
 
         void put(int slot, String id) {
@@ -179,13 +179,10 @@ public final class KitchenChecks {
                             + ")");
         }
 
-        void spent(int eu) {
+        void spent(int fe) {
             test(
-                    base.bufferedEu().stored() == 3200 - eu,
-                    "Expected kitchen expenditure "
-                            + eu
-                            + ", remaining "
-                            + base.bufferedEu().stored());
+                    base.feStored() == 12800 - fe,
+                    "Expected kitchen expenditure " + fe + ", remaining " + base.feStored());
         }
     }
 }

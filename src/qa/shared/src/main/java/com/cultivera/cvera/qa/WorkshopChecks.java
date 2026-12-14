@@ -63,7 +63,7 @@ public final class WorkshopChecks {
 
     private WorkshopNode machine(String path, int mode) {
         var node = (WorkshopNode) place(path);
-        node.receive(400);
+        node.receive(1600);
         var menu = menu(node);
         for (int i = 0; i < mode; i++) check(menu.clickMenuButton(player, 0), "mode " + mode);
         return node;
@@ -75,7 +75,7 @@ public final class WorkshopChecks {
 
     private void bottle(String path) {
         boolean combined = path.equals("canner");
-        int cost = combined ? 100 : 200;
+        int cost = combined ? 400 : 800;
         var node = machine(path, combined ? 1 : 0);
         var menu = menu(node);
         var glass = stack(GLASS, 2);
@@ -93,7 +93,7 @@ public final class WorkshopChecks {
         check(WorkshopProbe.fill(node, JUICE, 249, false) == 249, "fill 249");
         tick(node, 101);
         check(
-                menu.energy() == 400
+                menu.energy() == 1600
                         && !menu.getSlot(OUTPUT).hasItem()
                         && menu.getSlot(0).getItem().getCount() == 2,
                 "249 blocked");
@@ -101,14 +101,14 @@ public final class WorkshopChecks {
         menu.getSlot(OUTPUT).set(new ItemStack(Items.STONE, 64));
         tick(node, 101);
         check(
-                menu.energy() == 400 && WorkshopProbe.contains(node, 0, JUICE, 500),
+                menu.energy() == 1600 && WorkshopProbe.contains(node, 0, JUICE, 500),
                 "output blocked");
         menu.getSlot(OUTPUT).set(ItemStack.EMPTY);
         if (combined) {
             check(menu.clickMenuButton(player, 0), "switch to drain");
             tick(node, 4);
             check(
-                    menu.energy() == 400 && WorkshopProbe.contains(node, 0, JUICE, 500),
+                    menu.energy() == 1600 && WorkshopProbe.contains(node, 0, JUICE, 500),
                     "wrong mode");
             for (int i = 0; i < 3; i++) check(menu.clickMenuButton(player, 0), "restore filling");
         }
@@ -116,13 +116,13 @@ public final class WorkshopChecks {
         WorkshopProbe.reload(node);
         tick(node, 50);
         check(
-                menu.energy() == 400 - cost && WorkshopProbe.contains(node, 0, JUICE, 250),
+                menu.energy() == 1600 - cost && WorkshopProbe.contains(node, 0, JUICE, 250),
                 "250 debit");
         expect(menu.getSlot(OUTPUT).getItem(), BOTTLE, 1);
         var first = menu.getSlot(OUTPUT).remove(1);
         tick(node, 100);
         check(
-                menu.energy() == 400 - 2 * cost && node.fluidContents().get(0).amount() == 0,
+                menu.energy() == 1600 - 2 * cost && node.fluidContents().get(0).amount() == 0,
                 "500 debit");
         expect(menu.getSlot(OUTPUT).getItem(), BOTTLE, 1);
         menu.getSlot(OUTPUT).remove(1);
@@ -158,14 +158,14 @@ public final class WorkshopChecks {
         menu.getSlot(food).set(custom);
         tick(node, 101);
         check(
-                menu.energy() == 400 && !menu.getSlot(OUTPUT).hasItem(),
+                menu.energy() == 1600 && !menu.getSlot(OUTPUT).hasItem(),
                 "guard on execution " + path);
         menu.getSlot(food).set(ItemStack.EMPTY);
         check(items.insertItem(food, stack(CARROT, 1), false).isEmpty(), "default carrot");
         tick(node, 100);
         expect(menu.getSlot(OUTPUT).getItem(), CANNED, 1);
         check(
-                menu.energy() == 300
+                menu.energy() == 1200
                         && !menu.getSlot(food).hasItem()
                         && !menu.getSlot(shell).hasItem(),
                 "one can cost");
@@ -175,7 +175,7 @@ public final class WorkshopChecks {
         tick(node, 100);
         expect(menu.getSlot(OUTPUT).getItem(), "mhera:filled_tin_can", 6);
         check(
-                menu.energy() == 200
+                menu.energy() == 800
                         && !menu.getSlot(food).hasItem()
                         && !menu.getSlot(shell).hasItem(),
                 "six tin cost");

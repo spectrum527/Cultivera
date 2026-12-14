@@ -107,21 +107,43 @@ class MachineKernelTest {
 
     @Test
     void signedMenuTransportAndChargeOverflow() {
-        for (int eu : new int[] {0, 32767, 32768, 65535, 65536, 291200, Integer.MAX_VALUE})
-            assertEquals(eu, MachinePower.unpack((short) eu, (short) (eu >>> 16)));
-        assertEquals(291200, MachinePower.capacity(32000, 300, 864, 0));
+        for (long value :
+                new long[] {
+                    0,
+                    32767,
+                    32768,
+                    65535,
+                    65536,
+                    1164800,
+                    Integer.MAX_VALUE,
+                    4_000_000_000L,
+                    Long.MAX_VALUE
+                }) {
+            assertEquals(
+                    value,
+                    MachinePower.unpack(
+                            (short) value,
+                            (short) (value >>> 16),
+                            (short) (value >>> 32),
+                            (short) (value >>> 48)));
+        }
+        assertEquals(1164800, MachinePower.capacity(128000, 300, 3456, 0));
+        assertEquals(1204800, MachinePower.capacity(128000, 300, 3456, 1));
+        assertEquals(32000, MachinePower.capacity(32000, 0, 0, 0));
         assertEquals(
-                Integer.MAX_VALUE,
-                MachinePower.capacity(32000, Integer.MAX_VALUE, Integer.MAX_VALUE, 256));
+                4611686014142788609L,
+                MachinePower.capacity(128000, Integer.MAX_VALUE, Integer.MAX_VALUE, 256));
+        assertThrows(
+                ArithmeticException.class, () -> MachinePower.capacity(1, 2, Long.MAX_VALUE, 0));
         var power = new MachinePower();
-        power.restore(Double.NaN);
+        assertThrows(IllegalArgumentException.class, () -> power.restore(-1));
         assertEquals(0, power.stored());
-        assertEquals(291200, power.receive(300000, 291200));
-        assertEquals(0, power.receive(1, 36800));
-        assertFalse(power.spend(300000));
-        assertEquals(291200, power.stored());
-        assertTrue(power.spend(259200));
-        assertEquals(32000, power.stored());
-        assertEquals(4800, power.receive(10000, 36800));
+        assertEquals(1164800, power.receive(1200000, 1164800));
+        assertEquals(0, power.receive(1, 147200));
+        assertFalse(power.spend(1200000));
+        assertEquals(1164800, power.stored());
+        assertTrue(power.spend(1036800));
+        assertEquals(128000, power.stored());
+        assertEquals(19200, power.receive(40000, 147200));
     }
 }

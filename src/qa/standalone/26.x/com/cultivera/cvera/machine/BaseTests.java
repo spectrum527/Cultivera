@@ -104,7 +104,7 @@ public final class BaseTests {
             tx.commit();
         }
         FarmChecks.test(press.item(0).getCount() == 2, "item commit lost its input");
-        FarmChecks.charge(press, 320);
+        FarmChecks.charge(press, 1280);
         FarmChecks.run(world, press, 1, 40);
         var state = new net.minecraft.nbt.CompoundTag();
         ProcessTelemetry.write(state, press);

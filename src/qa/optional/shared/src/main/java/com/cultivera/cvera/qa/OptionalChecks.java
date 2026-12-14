@@ -3,7 +3,7 @@ package com.cultivera.cvera.qa;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.compat.curios.HeadProbe;
 import com.cultivera.cvera.compat.optional.Quarantine;
-import com.machinera.mhera.content.ChemicalReactionRecipes;
+import com.cultivera.cvera.machine.FarmChecks;
 import com.mojang.logging.LogUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -47,11 +47,7 @@ final class OptionalChecks {
         check(
                 catalog.boosterMb("cvera:organic_chamber", "mhera:fertilizer_slurry") == 100,
                 "slurry");
-        long pool =
-                ChemicalReactionRecipes.all().stream()
-                        .filter(r -> r.id().startsWith("cvera:"))
-                        .count();
-        check(pool == 6 + kitchen, "reaction pool " + pool);
+        int pool = FarmChecks.checkReactions();
         for (String id : catalog.cans().keySet()) check(registry.item(id), "missing " + id);
         for (var liquid : catalog.liquids().values())
             check(

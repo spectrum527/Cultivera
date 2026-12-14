@@ -116,7 +116,7 @@ final class MachineScreen extends MachineKeys {
                         switch (channel) {
                             case ITEM -> Field.ITEM;
                             case FLUID -> Field.FLUID;
-                            case POWER -> Field.EU;
+                            case POWER -> Field.FE;
                         });
         int option = (value >>> (4 * face)) & 15;
         var choices = routes.options(channel);
@@ -140,7 +140,8 @@ final class MachineScreen extends MachineKeys {
         c.fittedText(title, imageWidth / 2, 6, 96, INK);
         for (var a : layout.gauges()) {
             switch (a.role()) {
-                case "energy" -> power(c, a, read(Field.ENERGY), read(Field.CAPACITY));
+                case "energy" ->
+                        power(c, a, menu.valueLong(Field.ENERGY), menu.valueLong(Field.CAPACITY));
                 case "progress" ->
                         progress(c, a, layout.path(), read(Field.PROGRESS), read(Field.DURATION));
                 case "dock" -> {
@@ -320,13 +321,18 @@ final class MachineScreen extends MachineKeys {
                 case "energy" ->
                         t(
                                 "cost",
-                                read(Field.ENERGY),
-                                read(Field.CAPACITY),
-                                read(Field.VOLTAGE),
-                                read(Field.POWER),
-                                (long) read(Field.POWER) * read(Field.DURATION));
+                                menu.valueLong(Field.ENERGY),
+                                menu.valueLong(Field.CAPACITY),
+                                menu.valueLong(Field.INPUT_LIMIT),
+                                menu.valueLong(Field.POWER),
+                                Math.multiplyExact(
+                                        menu.valueLong(Field.POWER), read(Field.DURATION)));
                 case "rounds", "progress" ->
-                        t("elapsed", read(Field.PROGRESS), read(Field.DURATION), read(Field.POWER));
+                        t(
+                                "elapsed",
+                                read(Field.PROGRESS),
+                                read(Field.DURATION),
+                                menu.valueLong(Field.POWER));
                 case "dock" -> t("dock");
                 case "status" -> null;
                 default -> {

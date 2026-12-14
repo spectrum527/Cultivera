@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电压等级为 1 级（低压），单包最大输入 32 EU，基础功耗为 8 EU/t。"
+          "text": "基础功耗 32 FE/t，输入上限 4,096 FE/t。"
         },
         {
           "type": "paragraph",
-          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和§<link;mhera:transformer_upgrade#overview;高压升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），流体接口也能装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>与§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
+          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和§<link;mhera:transformer_upgrade#overview;I/O升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。每片 I/O升级将输入上限提高至原来的 4 倍，最多 4 片。每片储能升级增加 40,000 FE。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），流体接口也能装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>与§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
         }
       ]
     },

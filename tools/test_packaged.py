@@ -24,7 +24,7 @@ TARGETS = {
 
 def inspect(mc):
     loader, version, fd = TARGETS[mc]
-    jar = ROOT / "src" / loader / mc / "build/libs" / f"cvera-{loader}-{mc}-3.9.9.jar"
+    jar = ROOT / "src" / loader / mc / "build/libs" / f"cvera-{loader}-{mc}-4.0.0.jar"
     metadata = "META-INF/" + ("neoforge." if loader == "neoforge" else "") + "mods.toml"
     with zipfile.ZipFile(jar) as archive:
         names = archive.namelist()
@@ -170,7 +170,7 @@ def inspect(mc):
         text = archive.read(metadata).decode()
         # These metadata files use one simple key=value pair per line (Python 3.9+).
         header, *parts = text.split("[[dependencies.cvera]]")
-        assert 'modId="cvera"' in header and 'version="3.9.9"' in header
+        assert 'modId="cvera"' in header and 'version="4.0.0"' in header
         deps = {}
         for section in parts:
             fields = dict(line.split("=", 1) for line in section.splitlines() if "=" in line)
@@ -190,6 +190,8 @@ def inspect(mc):
             if name in deps
         )
         assert deps["minecraft"]["versionRange"] == f'"[{mc}]"'
+        for mod in ("mhera", "wikiera", "ecera"):
+            assert deps[mod]["versionRange"] == '"[4.0.0,5.0.0)"'
         if fd:
             flag = "mandatory" if loader == "forge" else "type"
             assert deps["farmersdelight"][flag] == (
@@ -199,20 +201,29 @@ def inspect(mc):
         else:
             assert "farmersdelight" not in deps
         assert b"orchard:" not in archive.read("cvera/catalog.json")
-        assert (
-            len(
-                [
-                    s
-                    for s in names
-                    if s.startswith("data/cvera/chemical_reaction/") and s.endswith(".json")
-                ]
-            )
-            == 6
-        )
+        # One recipe is conditionally registered by CatalogLifecycle. The normal
+        # data scanner must never see a second copy of the same recipe.
+        folder = "data/cvera/chemical_reaction/"
+        farmer = {"corn_beef", "grape_roll", "knead_wheat", "tomato_noodles", "tomato_sauce"}
+        bundled = {folder + name + ".json" for name in farmer | {"knead_sorghum"}}
+        assert {s for s in names if s.startswith(folder) and s.endswith(".json")} == bundled
+        for entry in bundled | {"cvera/knead_cookery.json"}:
+            recipe = json.loads(archive.read(entry))
+            name = Path(entry).stem
+            required_mods = ["cvera"]
+            if name in farmer:
+                required_mods.append("farmersdelight")
+            elif name == "knead_cookery":
+                required_mods.append("kaleidoscope_cookery")
+            assert recipe["required_mods"] == required_mods, entry
+            assert recipe["fe_per_tick"] == (24 if name in {"corn_beef", "tomato_sauce"} else 16)
+            assert "energy_per_tick" not in recipe and "eu_per_tick" not in recipe
+            source = ROOT / "src/datagen/chemical_reaction" / Path(entry).name
+            assert recipe == json.loads(source.read_text(encoding="utf8")), entry
     print(mc, jar.name, hashlib.sha256(jar.read_bytes()).hexdigest(), flush=True)
     return [
         jar,
-        ROOT / ".deps" / f"mhera-{loader}-{mc}-3.9.9.jar",
+        ROOT / ".deps" / f"mhera-{loader}-{mc}-4.0.0.jar",
     ] + ([ROOT / ".deps" / f"FarmersDelight-{mc}-{fd}.jar"] if fd else [])
 
 

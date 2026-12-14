@@ -48,7 +48,7 @@ def run(
         if flag == "ecolera":
             jars = list(
                 (ROOT.parent / "Ecolera/src" / loader / mc / "build/libs").glob(
-                    f"ecera-{loader}-{mc}-3.9.9.jar"
+                    f"ecera-{loader}-{mc}-4.0.0.jar"
                 )
             )
             if len(jars) != 1:

@@ -6,7 +6,7 @@
     "orchard"
   ],
   "input": "orchard:pear",
-  "eu_per_tick_per_copy": 16,
+  "fe_per_tick_per_copy": 64,
   "water_mb": 250,
   "booster_mb": 100,
   "ticks": 300,

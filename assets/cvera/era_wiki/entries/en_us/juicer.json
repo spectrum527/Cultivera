@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Runs at voltage tier 1 (low voltage), accepting up to 32 EU/packet with a base draw of 4 EU/t."
+          "text": "Base draw is 16 FE/t. The input limit is 4,096 FE/t."
         },
         {
           "type": "paragraph",
-          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;Transformer>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, and §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>. For automation, you can install item transfer upgrades (§<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, and §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>), plus §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling> and §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector>."
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;I/O Upgrade>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, and §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>. Each I/O Upgrade multiplies the input limit by 4, up to four upgrades. Each storage upgrade adds 40,000 FE. For automation, you can install item transfer upgrades (§<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, and §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>), plus §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling> and §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector>."
         }
       ]
     },

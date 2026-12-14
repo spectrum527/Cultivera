@@ -63,7 +63,7 @@ final class WorkshopProbe {
         // This synchronous fixture runs before NeoForge's queued block-entity load callback.
         // The host initializes the processor's component dispatcher idempotently in onLoad.
         node.onLoad();
-        if (((WorldPowerPort) node).receive(600) != 600)
-            throw new IllegalStateException("Macerator rejected 600 EU");
+        if (((WorldPowerPort) node).receive(2400) != 2400)
+            throw new IllegalStateException("Macerator rejected 2400 FE");
     }
 }

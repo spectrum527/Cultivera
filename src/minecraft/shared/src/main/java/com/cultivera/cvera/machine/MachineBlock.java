@@ -1,7 +1,6 @@
 package com.cultivera.cvera.machine;
 
 import com.machinera.mhera.access.MachineAccess;
-import com.machinera.mhera.power.CableConnectable;
 import com.machinera.mhera.wrench.WrenchTarget;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,8 +23,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 /** A registered physical Cultivera machine, queried by probe and viewer integrations. */
-public final class MachineBlock extends MachineLoot
-        implements EntityBlock, WrenchTarget, CableConnectable {
+public final class MachineBlock extends MachineLoot implements EntityBlock, WrenchTarget {
     static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     final MachineLayout layout;
 
@@ -49,11 +47,6 @@ public final class MachineBlock extends MachineLoot
                 .setValue(
                         BlockStateProperties.HORIZONTAL_FACING,
                         context.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    public boolean connectsCable(BlockState state, Direction side) {
-        return !layout.passive() && !layout.kitchen() && (!layout.base() || side != Direction.UP);
     }
 
     @Override

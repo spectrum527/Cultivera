@@ -45,8 +45,8 @@ def data():
                 en=names["block.cvera." + key],
                 text=m["description"],
                 group=m["group"],
-                voltage=m["tier"],
-                draw=m["eu_per_tick"],
+                supply=m["supply"],
+                draw=m["fe_per_tick"],
                 ticks=m["ticks"],
                 image=picture(TEXTURES / f"block/{key}_active.png"),
             )

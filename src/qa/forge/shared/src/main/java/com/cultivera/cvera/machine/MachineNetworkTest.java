@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
-/** A live world-clock test for addon ports, conveyors and the EU graph. */
+/** A live world-clock test for addon ports, conveyors and the FE graph. */
 @GameTestHolder("cvera")
 @PrefixGameTestTemplate(false)
 public final class MachineNetworkTest {

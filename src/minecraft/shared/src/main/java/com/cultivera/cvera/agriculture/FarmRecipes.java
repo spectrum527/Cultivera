@@ -86,7 +86,7 @@ public final class FarmRecipes implements MachineRecipe {
             String suffix = use > 0 ? "/boost" : "/plain";
             var spec = catalog.machines().get(machine);
             plan =
-                    MachinePlan.of(machine + suffix, spec.ticks(), spec.euPerTick())
+                    MachinePlan.of(machine + suffix, spec.ticks(), spec.fePerTick())
                             .take(0, 1)
                             .take(1, 1)
                             .give("output", "farmersdelight:rich_soil", use > 0 ? 2 : 1);

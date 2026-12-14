@@ -14,12 +14,12 @@ import java.util.*;
  */
 public final class CatalogFrame {
     /** Required channel revision. */
-    public static final String VERSION = "1";
+    public static final String VERSION = "4";
 
     /** Hard cap below the smallest supported clientbound transport limit. */
     public static final int MAX_BYTES = 768 * 1024;
 
-    private static final int MAGIC = 0x43565201;
+    private static final int MAGIC = 0x43565204;
 
     private CatalogFrame() {}
 
@@ -38,7 +38,7 @@ public final class CatalogFrame {
         plan.liquids().values().forEach(l -> names.add(l.filled()));
         plan.wines().values().forEach(w -> names.add(w.barrelProduct()));
         names.forEach(s -> digest.update((s + "\n").getBytes(StandardCharsets.UTF_8)));
-        StringBuilder path = new StringBuilder("cvera:catalog/");
+        StringBuilder path = new StringBuilder("cvera:catalog/fe4/");
         new TreeMap<>(modules)
                 .forEach(
                         (id, version) -> {

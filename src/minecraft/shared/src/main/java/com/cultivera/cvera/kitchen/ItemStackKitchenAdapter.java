@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Game-facing specialization of the kitchen SPI. Register one recipe per qualified key via {@code
- * RegistrationContext.kitchen}. The active server catalog controls the machine's EU rate.
+ * RegistrationContext.kitchen}. The active server catalog controls the machine's FE rate.
  *
  * <p>Each nonempty ingredient contributes exactly one item. Input lists have six pot ingredients,
  * one skillet ingredient, or one board ingredient followed by its tool. The board charges tool

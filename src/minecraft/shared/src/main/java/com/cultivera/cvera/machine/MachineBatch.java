@@ -25,10 +25,10 @@ final class MachineBatch {
     private boolean blocked;
     private int retry;
     private int operations = 1;
-    private int extraCapacity;
+    private long extraCapacity;
     private int progress;
     int duration;
-    int draw;
+    long draw;
     int yield;
     int[] amounts = new int[2];
     ItemStack dish = ItemStack.EMPTY;
@@ -78,10 +78,12 @@ final class MachineBatch {
         retry = 0;
     }
 
-    int capacity(int base) {
-        return busy()
-                ? (int) Math.max(0, Math.min(Integer.MAX_VALUE, (long) base + extraCapacity))
-                : base;
+    long capacity(long base) {
+        return busy() ? Math.max(draw, Math.addExact(base, extraCapacity)) : base;
+    }
+
+    int basePower(int fallback) {
+        return busy() ? SaveTags.getInt(signature, "power") : fallback;
     }
 
     void cancel() {
@@ -185,7 +187,7 @@ final class MachineBatch {
         duration = stats.duration();
         draw = stats.energyPerTick();
         operations = Math.min(64, stats.operations());
-        extraCapacity = stats.capacity() - power.baseCapacity();
+        extraCapacity = power.batchCapacity(stats) - power.baseCapacity();
         yield =
                 plan.outputs.stream()
                         .filter(o -> !o.role().equals("remainder"))
@@ -505,10 +507,10 @@ final class MachineBatch {
         if (!busy()) return;
         data.put("signature", signature.copy());
         data.putInt("ticks", duration);
-        data.putInt("draw", draw);
+        data.putLong("draw", draw);
         data.putInt("paid", progress);
         data.putInt("operations", operations);
-        data.putInt("reserve", extraCapacity);
+        data.putLong("reserve", extraCapacity);
         data.putInt("slots", slots);
         data.putInt("liquids", tanks);
         data.putInt("yield", yield);
@@ -531,10 +533,10 @@ final class MachineBatch {
         if (!data.contains("signature") || SaveTags.getInt(data, "ticks") <= 0) return;
         signature = SaveTags.getCompound(data, "signature").copy();
         duration = SaveTags.getInt(data, "ticks");
-        draw = Math.max(0, SaveTags.getInt(data, "draw"));
+        draw = Math.max(0, SaveTags.getLong(data, "draw"));
         progress = Math.min(duration - 1, Math.max(0, SaveTags.getInt(data, "paid")));
         operations = Math.max(1, Math.min(64, SaveTags.getInt(data, "operations")));
-        extraCapacity = SaveTags.getInt(data, "reserve");
+        extraCapacity = SaveTags.getLong(data, "reserve");
         slots = SaveTags.getInt(data, "slots");
         tanks = SaveTags.getInt(data, "liquids");
         yield = SaveTags.getInt(data, "yield");

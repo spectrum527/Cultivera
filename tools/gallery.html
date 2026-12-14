@@ -128,8 +128,8 @@ function go(position){
  figure.classList.toggle("creative",index===0);
  figure.classList.toggle("full",full);
  el("zoom").textContent=full?"聚焦面板":"看全图";
- const tier={LV:"低压 32 EU/包",MV:"中压 128 EU/包",HV:"高压 512 EU/包","无":"无需供电","底座":"底座供电"};
- el("summary").textContent=index?tier[item.voltage]+(Number(item.draw)>0?'　基础 '+item.draw+' EU/t':''):(v==="1.19.2"?"40 种样本":"42 种样本")+"　45 种罐头　80 种食用流体";
+ const supply={DIRECT:"FE 直连",BASE:"供电底座",PASSIVE:"无需供电",APPLIANCE:"底座供电"};
+ el("summary").textContent=index?supply[item.supply]+(Number(item.draw)>0?'　基础 '+item.draw+' FE/t':''):(v==="1.19.2"?"40 种样本":"42 种样本")+"　45 种罐头　80 种食用流体";
  el("desc").textContent=item.text;
  history.replaceState(null,'','#machine='+item.key+'&version='+v+'&lang='+(english?'en':'zh'));
 }

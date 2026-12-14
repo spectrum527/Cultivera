@@ -72,11 +72,11 @@ def check_screens(machines):
 
 
 def check_costs(machines, samples, drinks, liquids):
-    def eu(machine):
-        return int(machines[machine]["eu_per_tick"]) * int(machines[machine]["ticks"])
+    def fe(machine):
+        return int(machines[machine]["fe_per_tick"]) * int(machines[machine]["ticks"])
 
     def grow(item):
-        return int(samples[item]["eu_per_tick"]) * int(
+        return int(samples[item]["fe_per_tick"]) * int(
             machines["organic_chamber"]["ticks"]
         )
 
@@ -89,7 +89,7 @@ def check_costs(machines, samples, drinks, liquids):
             key,
         )
     for crop in ("wheat", "wheat_seeds", "sugar_cane", "cactus"):
-        require(8 * grow("minecraft:" + crop) > 400000, crop)
+        require(8 * grow("minecraft:" + crop) > 1600000, crop)
     for crop in read("crops"):
         for part in ("seed", "produce"):
             require("cvera:" + crop[part] in samples, crop[part])
@@ -97,8 +97,8 @@ def check_costs(machines, samples, drinks, liquids):
     for name, drink in drinks.items():
         distilled = drink["route"] != "ferment"
         servings = 2 if distilled else 4
-        recovered = 24 * servings * int(drink["ethanol_per_250"])
-        spent = servings * eu("rectifier") + (eu("distiller") if distilled else 0)
+        recovered = 96 * servings * int(drink["ethanol_per_250"])
+        spent = servings * fe("rectifier") + (fe("distiller") if distilled else 0)
         cultivation = 0
         for raw in drink["ingredients"].split():
             key, amount = raw.split("@")
@@ -144,6 +144,8 @@ def check_food(foods, liquids):
     for path in (SOURCE / "chemical_reaction").glob("*.json"):
         recipe = json.loads(path.read_text(encoding="utf8"))
         require(recipe["heat_tier"] == "none" and recipe["duration"] > 0, path)
+        expected = 24 if path.stem in ("corn_beef", "tomato_sauce") else 16
+        require(recipe["fe_per_tick"] == expected and "energy_per_tick" not in recipe, path)
         allowed = {
             "minecraft",
             "cvera",

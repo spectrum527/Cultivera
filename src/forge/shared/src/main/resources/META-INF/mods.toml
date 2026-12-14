@@ -27,7 +27,7 @@ side="BOTH"
 [[dependencies.cvera]]
 modId="mhera"
 mandatory=true
-versionRange="[${mh},)"
+versionRange="[${mh},5.0.0)"
 ordering="AFTER"
 side="BOTH"
 
@@ -35,5 +35,19 @@ side="BOTH"
 modId="farmersdelight"
 mandatory=false
 versionRange="[${mc}-${fd},)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.cvera]]
+modId="wikiera"
+mandatory=false
+versionRange="[4.0.0,5.0.0)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.cvera]]
+modId="ecera"
+mandatory=false
+versionRange="[4.0.0,5.0.0)"
 ordering="AFTER"
 side="BOTH"

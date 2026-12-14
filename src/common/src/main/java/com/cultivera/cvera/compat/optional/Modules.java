@@ -50,7 +50,7 @@ public record Modules(String minecraftVersion, Map<String, String> versions)
             case "kaleidoscope_tavern" ->
                     Set.of("1.20.1", "1.21.1").contains(minecraftVersion)
                             && version.equals("1.2.0");
-            case "ecera", "wikiera" -> Set.of("3.1.0", "3.2.5", "3.9.9").contains(version);
+            case "ecera", "wikiera" -> version.matches("4[.][0-9]+[.][0-9]+");
             case "curios" -> version.equals(CURIOS.get(minecraftVersion));
             default -> true;
         };

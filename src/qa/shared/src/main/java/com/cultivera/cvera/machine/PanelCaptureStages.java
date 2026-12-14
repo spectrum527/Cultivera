@@ -177,7 +177,7 @@ final class PanelCaptureStages {
                 }
                 case 9 -> {
                     if (!(mc.player.containerMenu instanceof MachineMenu menu)
-                            || (menu.value(MachineMenu.Field.EU) & 15) != 1)
+                            || (menu.value(MachineMenu.Field.FE) & 15) != 1)
                         throw new IllegalStateException("Top power port was not enabled");
                     LogUtils.getLogger()
                             .info("CVERA CAPTURE inventory and port control acknowledged");
@@ -269,7 +269,7 @@ final class PanelCaptureStages {
         var node = (MachineNode) level.getBlockEntity(pos);
         var power = node.supply();
         if (power != null && !layout.passive())
-            for (int i = 0; i < 256; i++) power.receive(power.packetLimit());
+            for (int i = 0; i < 256; i++) power.receiveFe(power.maxReceive(), false);
         String sample =
                 switch (path) {
                     case "organic_chamber", "barrel", "iron_barrel", "juicer" -> "cvera:grape";

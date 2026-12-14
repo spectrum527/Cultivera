@@ -71,7 +71,8 @@ public final class MachineRecipes {
                         .filter(s -> !s.player() && !s.power())
                         .map(MachineLayout.Slot::role)
                         .toList();
-        if (!roles.containsAll(spec.slots())
+        if (spec.supply() != Catalogs.active().machines().get("cvera:" + path).supply()
+                || !roles.containsAll(spec.slots())
                 || (long) spec.inputs() + spec.outputs() > layout.materials()
                 || spec.fluidInputs()
                         > layout.tanks().stream().filter(MachineLayout.Tank::input).count()

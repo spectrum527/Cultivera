@@ -55,7 +55,7 @@ final class WorkshopProbe {
 
     static void powerMill(BlockEntity node) {
         var tag = node.saveWithFullMetadata();
-        tag.putDouble("mhera_energy", 600);
+        tag.putLong("fe", 2400L);
         node.load(tag);
     }
 }

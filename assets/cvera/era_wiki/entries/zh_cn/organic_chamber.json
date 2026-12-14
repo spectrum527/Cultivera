@@ -22,7 +22,7 @@
         },
         {
           "type": "paragraph",
-          "text": "以§<link;cvera:grape#overview;葡萄>为例，每轮耗时 300 刻（15 秒），普通批次耗电 4,800 EU，增效批次耗电 14,400 EU。界面里有三档模式可选。选「自动」会在开工时判断增效液够不够，中途补液只会从下一批生效；选「不增效」只用水跑普通批次；选「等待增效」则会一直等到增效液凑够 100 mB 再开始。"
+          "text": "以§<link;cvera:grape#overview;葡萄>为例，每轮耗时 300 刻（15 秒），普通批次耗电 19,200 FE，增效批次耗电 57,600 FE。界面里有三档模式可选。选「自动」会在开工时判断增效液够不够，中途补液只会从下一批生效；选「不增效」只用水跑普通批次；选「等待增效」则会一直等到增效液凑够 100 mB 再开始。"
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电压等级为 3 级（高压），单包最大输入 512 EU。耗电会随样本种类和产量变化，培育普通葡萄时为 16 EU/t，开启增效时为 48 EU/t。"
+          "text": "耗电随样本种类和产量变化。普通葡萄耗电 64 FE/t，增效后为 192 FE/t。输入上限为基础功耗的 64 倍，最低 4,096 FE/t。"
         },
         {
           "type": "paragraph",
-          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和§<link;mhera:transformer_upgrade#overview;高压升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），进液还能装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>。"
+          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和§<link;mhera:transformer_upgrade#overview;I/O升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。每片 I/O升级将输入上限提高至原来的 4 倍，最多 4 片。每片储能升级增加 40,000 FE。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），进液还能装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>。"
         }
       ]
     },

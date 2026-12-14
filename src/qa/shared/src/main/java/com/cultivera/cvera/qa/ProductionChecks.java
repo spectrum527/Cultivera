@@ -170,15 +170,15 @@ final class ProductionChecks {
         expect(port.insertItem(0, fuel, false).isEmpty(), "Generator rejected named ethanol cell");
         for (int i = 0; i < 700; i++) ticker.tick(level, pos, node.getBlockState(), node);
         expect(
-                node.bufferedEu().stored() == 15984
+                node.bufferedEu().stored() == 63936
                         && WorkshopProbe.contains(node, 0, "cvera:ethanol", 334),
                 "Generator burned through full buffer");
-        double delivered = node.draw(15984);
+        double delivered = node.draw(63936);
         for (int i = 0; i < 334; i++) ticker.tick(level, pos, node.getBlockState(), node);
-        delivered += node.draw(16000);
+        delivered += node.draw(64000);
         expect(
-                delivered == 24000 && node.fluidContents().get(0).amount() == 0,
-                "Wrong EU " + delivered);
+                delivered == 96000 && node.fluidContents().get(0).amount() == 0,
+                "Wrong FE " + delivered);
         expect(
                 WorkshopProbe.items(node, Direction.DOWN)
                         .extractItem(0, 1, true)
@@ -186,6 +186,6 @@ final class ProductionChecks {
                 "Missing shell");
         LogUtils.getLogger()
                 .info(
-                        "CVERA ENERGY OK 1000 mB ethanol cell, buffer paused with 334 mB, returned shell, generated 24000 EU");
+                        "CVERA ENERGY OK 1000 mB ethanol cell, buffer paused with 334 mB, returned shell, generated 96000 FE");
     }
 }

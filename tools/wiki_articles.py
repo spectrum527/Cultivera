@@ -169,26 +169,26 @@ ARTICLES = {
     ),
     "ethanol_cell": (
         (
-            "装有 1,000 mB 乙醇的流体单元，送进半流质发电机烧完可发出 24,000 EU。",
+            "装有 1,000 mB 乙醇的流体单元，送进半流质发电机烧完可发出 96,000 FE。",
             "把酿好的酒送进{rectifier}提取乙醇，再装进{mhera:fluid_cell}就能得到乙醇单元。以红葡萄酒为例，每 250 mB 能提炼出 40 mB 乙醇，装满一整个单元需要 25 份（6,250 mB）。",
-            "把乙醇单元放进{mhera:semifluid_generator}即可发电，烧完后会退回空的流体单元。这 24,000 EU 是发电机发出的总电量，算实际净收益时，记得扣除培育、蒸馏和精馏花掉的电。",
+            "把乙醇单元放进{mhera:semifluid_generator}即可发电，烧完后会退回空的流体单元。这 96,000 FE 是发电机发出的总电量，算实际净收益时，记得扣除培育、蒸馏和精馏花掉的电。",
         ),
         (
-            "Holds 1,000 mB of ethanol and generates 24,000 EU when burned in a Semifluid Generator.",
+            "Holds 1,000 mB of ethanol and generates 96,000 FE when burned in a Semifluid Generator.",
             "Run finished wine or spirits through a {rectifier} to extract ethanol, then fill a {mhera:fluid_cell}. Red wine yields 40 mB of ethanol per 250 mB, so a full cell takes 25 portions (6,250 mB).",
-            "Place the cell in a {mhera:semifluid_generator} to burn the fuel and get the empty cell back. The 24,000 EU figure is total generator output, so subtract any power spent on growing, distilling, and rectifying to find your net gain.",
+            "Place the cell in a {mhera:semifluid_generator} to burn the fuel and get the empty cell back. The 96,000 FE figure is total generator output, so subtract any power spent on growing, distilling, and rectifying to find your net gain.",
         ),
     ),
     "ethanol_bucket": (
         (
             "装有 1,000 mB 乙醇的铁桶，和乙醇单元的容量与发电量相同。",
             "等{rectifier}的输出储罐攒够至少 1,000 mB 乙醇后，拿空铁桶右键机器就能打出一桶乙醇。它装的液量和 1 个{ethanol_cell}完全一样。",
-            "手持乙醇桶右键{mhera:semifluid_generator}，就能把乙醇倒进去并收回空铁桶，烧完同样可以发出 24,000 EU。",
+            "手持乙醇桶右键{mhera:semifluid_generator}，就能把乙醇倒进去并收回空铁桶，烧完同样可以发出 96,000 FE。",
         ),
         (
             "Holds 1,000 mB of ethanol, matching the capacity and energy output of an ethanol cell.",
             "Wait until the output tank of a {rectifier} holds at least 1,000 mB of ethanol, then right-click the machine with an empty bucket. One bucket holds the same amount as an {ethanol_cell}.",
-            "Right-click a {mhera:semifluid_generator} with the ethanol bucket to pour the fuel in and keep the empty bucket. Burning a full bucket generates 24,000 EU.",
+            "Right-click a {mhera:semifluid_generator} with the ethanol bucket to pour the fuel in and keep the empty bucket. Burning a full bucket generates 96,000 FE.",
         ),
     ),
 }
@@ -317,12 +317,12 @@ MACHINES = {
         (
             "不用消耗样本和泥土，只要通水和通电就能持续培育出更多作物。",
             "在两个保留格里各放 1 份普通样本（不能带附魔或自定义数据）和 1 块泥土，这两格里的物品不会被消耗。机器每轮消耗 250 mB 水产出 1 份作物；如果额外供入 100 mB {mhera:fertilizer_slurry}，单轮产量会提高到 3 份。装有环保纪元时，也可以用培养液代替肥浆，但两种增效液共用同一个储罐，换液前要先排空。",
-            "以{grape}为例，每轮耗时 300 刻（15 秒），普通批次耗电 4,800 EU，增效批次耗电 14,400 EU。界面里有三档模式可选。选「自动」会在开工时判断增效液够不够，中途补液只会从下一批生效；选「不增效」只用水跑普通批次；选「等待增效」则会一直等到增效液凑够 100 mB 再开始。",
+            "以{grape}为例，每轮耗时 300 刻（15 秒），普通批次耗电 19,200 FE，增效批次耗电 57,600 FE。界面里有三档模式可选。选「自动」会在开工时判断增效液够不够，中途补液只会从下一批生效；选「不增效」只用水跑普通批次；选「等待增效」则会一直等到增效液凑够 100 mB 再开始。",
         ),
         (
             "Uses water and power to grow extra crops without consuming the sample or dirt.",
             "Place one plain sample (with no enchantments or custom data) and one dirt block in the two retained slots; neither one is consumed. Each cycle spends 250 mB of water to grow 1 extra copy. Supplying 100 mB of {mhera:fertilizer_slurry}, or Ecolera culture medium if installed, raises the output to 3 copies. Both boosters share the same tank, so drain it before switching fluids.",
-            "Using {grape|grapes} as an example, one cycle takes 300 ticks (15 seconds) and costs 4,800 EU normally or 14,400 EU when boosted. In Auto mode, the machine checks whether enough booster is present when a batch begins, so refilling mid-cycle only affects the next batch. No boost runs on water alone, and Boosted waits until a full 100 mB dose is ready.",
+            "Using {grape|grapes} as an example, one cycle takes 300 ticks (15 seconds) and costs 19,200 FE normally or 57,600 FE when boosted. In Auto mode, the machine checks whether enough booster is present when a batch begins, so refilling mid-cycle only affects the next batch. No boost runs on water alone, and Boosted waits until a full 100 mB dose is ready.",
         ),
     ),
     "soil_enricher": (
@@ -345,7 +345,7 @@ MACHINES = {
         ),
         (
             "Supplies power to one electric kitchen appliance placed on top and handles its battery, upgrades, and item transport.",
-            "Place an {electric_pot}, {electric_board}, or {electric_skillet} directly on top of the base, then wire EU power to the sides or bottom of the base. The appliance on top determines the recipe and power draw, and removing the base pauses it immediately.",
+            "Place an {electric_pot}, {electric_board}, or {electric_skillet} directly on top of the base, then wire FE power to the sides or bottom of the base. The appliance on top determines the recipe and power draw, and removing the base pauses it immediately.",
             "Install batteries and upgrades inside the base. For automation, connect hoppers or item pipes to the base's bottom or sides to reach the slots of the appliance sitting above it.",
         ),
     ),

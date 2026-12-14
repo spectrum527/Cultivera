@@ -124,7 +124,7 @@ final class PanelCaptureStages {
             com.cultivera.cvera.compat.curios.HeadProbe.equip(player);
         var node = FarmChecks.machine(level, player.blockPosition().east(2), "juicer");
         node.put(0, WorkshopPlatform.itemStack("cvera:grape", 6));
-        FarmChecks.charge(node, 320);
+        FarmChecks.charge(node, 1280);
         FarmChecks.run(level, node, 10000, 80);
         String[] ids = {
             "grape",

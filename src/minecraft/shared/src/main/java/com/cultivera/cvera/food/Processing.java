@@ -88,7 +88,7 @@ public final class Processing implements MachineRecipe {
             if (!p.fluidOutputs().isEmpty() && type.equals("can")) continue;
             if (!p.outputs().isEmpty() && type.equals("porridge")) continue;
             var plan =
-                    MachinePlan.of(p.id(), p.ticks(), p.euPerTick())
+                    MachinePlan.of(p.id(), p.ticks(), p.fePerTick())
                             .take(0, p.inputs().get(0).count());
             if (!p.fluids().isEmpty()) plan.drain(0, p.fluids().get(0).amountMb());
             for (var item : p.outputs())
@@ -105,7 +105,7 @@ public final class Processing implements MachineRecipe {
         if (type.equals("can")) {
             if (!in.item(0).is(ItemTags.create(GameBindings.parse("cvera:can_casings"))))
                 return null;
-            return MachinePlan.of(machine, spec.ticks(), spec.euPerTick())
+            return MachinePlan.of(machine, spec.ticks(), spec.fePerTick())
                     .take(0, 1)
                     .give("output", "cvera:empty_can", 1);
         }
@@ -113,7 +113,7 @@ public final class Processing implements MachineRecipe {
             var powder = flour(in.item(0));
             return powder.isEmpty()
                     ? null
-                    : MachinePlan.of(powder, spec.ticks(), spec.euPerTick())
+                    : MachinePlan.of(powder, spec.ticks(), spec.fePerTick())
                             .take(0, 1)
                             .give("powder", powder, 1);
         }
@@ -123,7 +123,7 @@ public final class Processing implements MachineRecipe {
                 || food.source().isEmpty()
                 || food.waterMb() > 0 && !in.fluid(0).equals("minecraft:water")) return null;
         var plan =
-                MachinePlan.of(food.fluid(), spec.ticks(), spec.euPerTick())
+                MachinePlan.of(food.fluid(), spec.ticks(), spec.fePerTick())
                         .take(0, food.count())
                         .fill(type.equals("sauce") ? 0 : 1, food.fluid(), food.amountMb());
         if (food.waterMb() > 0) plan.drain(0, food.waterMb());

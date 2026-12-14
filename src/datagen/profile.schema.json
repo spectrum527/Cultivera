@@ -371,10 +371,10 @@
         "input": {
           "$ref": "#/definitions/id"
         },
-        "eu_per_tick_per_copy": {
+        "fe_per_tick_per_copy": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 8192
+          "maximum": 32768
         },
         "water_mb": {
           "type": "integer",
@@ -411,7 +411,7 @@
         "kind",
         "requires",
         "input",
-        "eu_per_tick_per_copy",
+        "fe_per_tick_per_copy",
         "water_mb",
         "booster_mb",
         "ticks",
@@ -761,10 +761,10 @@
           "minimum": 1,
           "maximum": 120000
         },
-        "eu_per_tick": {
+        "fe_per_tick": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 8192
+          "maximum": 32768
         },
         "buff": {
           "$ref": "#/definitions/id"
@@ -784,7 +784,7 @@
         "input_mb",
         "output_mb",
         "ticks",
-        "eu_per_tick",
+        "fe_per_tick",
         "buff",
         "ethanol_mb_per_250"
       ],
@@ -921,10 +921,10 @@
           "minimum": 1,
           "maximum": 120000
         },
-        "eu_per_tick": {
+        "fe_per_tick": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 8192
+          "maximum": 32768
         }
       },
       "required": [
@@ -938,7 +938,7 @@
         "outputs",
         "fluid_outputs",
         "ticks",
-        "eu_per_tick"
+        "fe_per_tick"
       ],
       "additionalProperties": false
     }

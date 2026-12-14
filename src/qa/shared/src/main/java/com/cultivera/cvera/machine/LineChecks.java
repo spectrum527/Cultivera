@@ -28,7 +28,7 @@ public final class LineChecks {
         grow.put(1, new ItemStack(Items.BONE_MEAL));
         test(grow.fill(0, WATER, 250, true) == 0, "Water entered booster tank");
         grow.fill(0, "mhera:fertilizer_slurry", 100, false);
-        charge(grow, 7200);
+        charge(grow, 28800);
         run(level, grow, 1, 1800);
         test(
                 grow.item(2).is(WorkshopPlatform.itemStack("farmersdelight:rich_soil", 1).getItem())
@@ -55,7 +55,7 @@ public final class LineChecks {
                     !input.isEmpty() && node.put(0, input).isEmpty(),
                     "Food admission " + recipe.source());
             if (recipe.waterMb() > 0) node.fill(0, WATER, recipe.waterMb(), false);
-            charge(node, cost.ticks() * cost.euPerTick());
+            charge(node, cost.ticks() * cost.fePerTick());
             run(level, node, 1, cost.ticks());
             int tank = recipe.type().equals("sauce") ? 0 : 1;
             test(
@@ -91,7 +91,7 @@ public final class LineChecks {
         var mill = machine(level, pos.south(), "food_processor");
         mill.mode = 1;
         mill.put(0, new ItemStack(Items.WHEAT));
-        charge(mill, 600);
+        charge(mill, 2400);
         run(level, mill, 1, 100);
         test(mill.item(1).is(Content.item("wheat_flour")), "Wheat flour");
         var kegs = machine(level, pos.east(2), "iron_barrel");
@@ -110,7 +110,7 @@ public final class LineChecks {
         long clock = 2000;
         for (var route : data.stills().values()) {
             test(still.fill(0, route.input(), 1000, false) == 1000, "Still input " + route.input());
-            charge(still, 1600);
+            charge(still, 6400);
             run(level, still, (int) clock, 200);
             test(
                     still.amount(0) == 0
@@ -122,7 +122,7 @@ public final class LineChecks {
         }
         for (var wine : data.wines().values()) {
             test(rectifier.fill(0, wine.fluid(), 250, false) == 250, "Wine input " + wine.fluid());
-            charge(rectifier, 320);
+            charge(rectifier, 1280);
             run(level, rectifier, (int) clock, 80);
             test(
                     rectifier.fluid(1).equals("cvera:ethanol")

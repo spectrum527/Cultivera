@@ -41,7 +41,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Server-owned inventory, EU endpoint and transaction coordinator for one physical machine. */
+/** Server-owned inventory, FE endpoint and transaction coordinator for one physical machine. */
 public final class MachineNode extends MachineHost
         implements WorldPowerPort, EuBuffer, FluidContentsProvider, MenuProvider {
     final MachineLayout layout;
@@ -90,7 +90,10 @@ public final class MachineNode extends MachineHost
     }
 
     private boolean electrical() {
-        return !isolated() && !layout.passive() && !layout.kitchen();
+        return !isolated()
+                && !layout.passive()
+                && !layout.kitchen()
+                && spec().supply().receivesFe();
     }
 
     private Profiles.Machine spec() {
@@ -185,49 +188,81 @@ public final class MachineNode extends MachineHost
         return list;
     }
 
-    int tier() {
-        return switch (spec().tier()) {
-            case "HV" -> 3;
-            case "MV" -> 2;
-            default -> 1;
-        };
-    }
-
     ProcessingUpgrades.Stats stats(int duration, int draw) {
-        return EraMachineSupport.stats(
-                Math.max(1, duration), draw, spec().reserve(), tier(), upgrades());
+        var stacks = upgrades();
+        var installed = EraMachineSupport.upgrades(stacks);
+        if (draw < 0 || draw * Math.pow(1.6, installed.overclockers()) > Integer.MAX_VALUE)
+            throw new IllegalArgumentException("Cultivera batch exceeds supported FE/t");
+        return EraMachineSupport.stats(Math.max(1, duration), draw, spec().reserve(), 1, stacks);
     }
 
-    int baseCapacity() {
+    long baseCapacity() {
         if (!electrical()) return 0;
         return MachinePower.capacity(
                 spec().reserve(), 0, 0, EraMachineSupport.upgrades(upgrades()).storage());
     }
 
-    int capacity() {
+    long batchCapacity(ProcessingUpgrades.Stats stats) {
+        long normal =
+                MachinePower.capacity(baseCapacity(), stats.duration(), stats.energyPerTick(), 0);
+        return stats.capacity() == Integer.MAX_VALUE
+                ? Math.max(normal, stats.capacity())
+                : Math.max(stats.capacity(), stats.energyPerTick());
+    }
+
+    long capacity() {
         if (!electrical()) return 0;
         var job = work();
-        return job.batch.busy()
-                ? job.batch.capacity(baseCapacity())
-                : stats(job.spec().ticks(), job.spec().euPerTick()).capacity();
+        if (job.batch.busy()) return job.batch.capacity(baseCapacity());
+        try {
+            return batchCapacity(stats(job.spec().ticks(), job.spec().fePerTick()));
+        } catch (IllegalArgumentException | ArithmeticException invalid) {
+            return baseCapacity();
+        }
     }
 
     @Override
-    public double packetLimit() {
-        return electrical() ? EraMachineSupport.packetLimit(tier(), upgrades()) : 0;
+    public long maxReceive() {
+        if (!electrical()) return 0;
+        var job = work();
+        return EraMachineSupport.upgrades(upgrades())
+                .inputLimit(job.batch.basePower(job.spec().fePerTick()));
+    }
+
+    @Override
+    public long maxExtract() {
+        return 0;
+    }
+
+    @Override
+    public long feStored() {
+        return energy.stored();
+    }
+
+    @Override
+    public long feCapacity() {
+        return Math.max(feStored(), capacity());
     }
 
     @Override
     public Reading bufferedEu() {
-        return EraMachineSupport.bufferedEu(energy.stored(), capacity());
+        return EraMachineSupport.bufferedEu(feStored(), feCapacity());
+    }
+
+    @Override
+    public long receiveFe(long offered, boolean simulate) {
+        if (offered <= 0 || !electrical() || isRemoved()) return 0;
+        long allowed = Math.min(offered, maxReceive());
+        long cap = capacity();
+        if (simulate) return Math.min(allowed, energy.space(cap));
+        long moved = energy.receive(allowed, cap);
+        if (moved > 0) setChanged();
+        return moved;
     }
 
     @Override
     public double receive(double offered) {
-        if (!electrical() || isRemoved() || offered > packetLimit()) return 0;
-        var moved = energy.receive(offered, capacity());
-        if (moved > 0) setChanged();
-        return moved;
+        return Double.isFinite(offered) ? receiveFe((long) offered, false) : 0;
     }
 
     @Override
@@ -282,19 +317,7 @@ public final class MachineNode extends MachineHost
         if (electrical()) {
             var stack = inventory.getItem(layout.battery());
             if (!stack.isEmpty()) {
-                int cap = capacity();
-                double room = energy.space(cap);
-                if (room > 0
-                        && energy.receive(
-                                        EuItems.discharge(
-                                                stack,
-                                                room,
-                                                cap,
-                                                tier()
-                                                        + EraMachineSupport.upgrades(installed)
-                                                                .transformers()),
-                                        cap)
-                                > 0) setChanged();
+                com.machinera.mhera.power.FeTransfer.discharge(this, stack, maxReceive());
             }
         }
         boolean paused =
@@ -426,9 +449,7 @@ public final class MachineNode extends MachineHost
         if (spec.output() || spec.role().equals("holding")) return false;
         if (batch.locksItem(slot) && !same(stack, inventory.getItem(slot))) return false;
         return switch (spec.role()) {
-            case "battery" ->
-                    EuItems.canDischarge(
-                            stack, tier() + EraMachineSupport.upgrades(upgrades()).transformers());
+            case "battery" -> EuItems.canDischarge(stack, Integer.MAX_VALUE);
             case "upgrade" -> upgrade(stack);
             case "dish" ->
                     batch.dish.isEmpty()
@@ -598,13 +619,13 @@ public final class MachineNode extends MachineHost
     CompoundTag saveMachine(Function<ItemStack, CompoundTag> encode) {
         if (isolated()) return isolated.copy();
         var data = new CompoundTag();
-        data.putInt("version", 1);
+        data.putInt("version", 2);
         data.putString("machine", layout.path());
         data.putInt("mode", mode);
         data.putInt("batches", batches);
         data.putInt("redstone", redstone);
         data.putString("filter", filter);
-        data.putDouble("energy", energy.stored());
+        data.putLong("fe", energy.stored());
         for (var channel : Channel.values()) data.putInt(channel.name(), routes.packed(channel));
         var items = new CompoundTag();
         for (int i = 0; i < inventory.getContainerSize(); i++)
@@ -647,7 +668,7 @@ public final class MachineNode extends MachineHost
                         : 1;
         redstone = Math.max(0, Math.min(2, SaveTags.getInt(data, "redstone")));
         filter = SaveTags.getString(data, "filter");
-        energy.restore(SaveTags.getDouble(data, "energy"));
+        energy.restore(SaveTags.getLong(data, "fe"));
         for (var channel : Channel.values())
             if (data.contains(channel.name()))
                 routes.restore(channel, SaveTags.getInt(data, channel.name()));

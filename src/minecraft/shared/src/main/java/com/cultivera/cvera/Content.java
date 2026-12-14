@@ -130,7 +130,7 @@ public final class Content {
                             serving(add, wine.bottle(), Serving.Kind.WINE);
                         });
         CellFamily.registerNamedCell(CellFamily.UNIVERSAL, "cvera:ethanol_cell", "cvera:ethanol");
-        FluidFuelRegistry.registerSemifluidFuel("cvera:ethanol", 24, 1);
+        FluidFuelRegistry.registerSemifluidFuel("cvera:ethanol", 96, 1);
         FarmRecipes.register();
         Processing.register();
         Cellar.register();

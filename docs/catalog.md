@@ -1,5 +1,13 @@
 # 附属与数据包
 
+## 4.x 供电与存档
+
+客户端和服务端均使用4 版同步协议。机器档案用 `fe_per_tick` 表示基础功耗，样本用 `fe_per_tick_per_copy` 表示每多培育一份的功耗。两者均按 FE/t 计。单次消耗为功耗乘实际工作刻数。旧档案中的 EU 数值乘 4 后写入对应字段，移除旧键。样本数量、时长、流体量保持原值。
+
+`MachineProcess.Spec` 的 `supply` 取值为 `DIRECT`（设备自己用电）、`BASE`（厨房供电底座）、`APPLIANCE`（从下方底座取电）和 `PASSIVE`（无电）。只有前两类暴露外部 FE 输入，且底座顶面不接线。
+
+同端 3.9.9 副本迁移时，方块实体的 `cvera` 和携带机器的 `cvera_machine` 使用相同映射。版本 1 的 `energy` 为双精度 EU，版本 2 改为长整型 `fe`。`draw` 和 `reserve` 从整型改为长整型，`signature.power` 仍用整型。这四项分别乘 4，保留未满 1 FE 的账目。保留 `paid`、`ticks`、`signature.ticks`、物料和酒品品质。未转换的旧记录保持隔离。
+
 依赖农夫乐事的档案在 `requires` 中声明 `farmersdelight`。同时使用不同模组的原料时应逐一列出。化学反应池配方在 `required_mods` 中声明依赖。仅为玉米粥和高粱粥附加的舒适效果在农夫乐事缺席时跳过，两种粥仍可制作。
 
 ## 调整一条配方

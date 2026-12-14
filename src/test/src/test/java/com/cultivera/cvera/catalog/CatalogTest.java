@@ -94,12 +94,16 @@ class CatalogTest {
                                             "emi",
                                             "1",
                                             "wikiera",
-                                            "3.9.9"));
+                                            "4.0.0"));
                     for (String name : installed.modules.versions().keySet()) {
                         assertFalse(plain.modules.enabled(name));
                         assertTrue(installed.modules.enabled(name), mc + " " + name);
                     }
                     assertFalse(new Modules(mc, Map.of("curios", "99.0")).enabled("curios"));
+                    for (var id : List.of("wikiera", "ecera")) {
+                        assertFalse(new Modules(mc, Map.of(id, "3.9.9")).enabled(id));
+                        assertFalse(new Modules(mc, Map.of(id, "5.0.0")).enabled(id));
+                    }
                     assertEquals(plain.plan.products(), installed.plan.products());
                     assertEquals(
                             CatalogFrame.channel(plain.modules.contentBranches(), plain.plan),
@@ -171,7 +175,7 @@ class CatalogTest {
                                         "1.21.1",
                                         "9.6.0+1.21.1")
                                 .get(mc));
-            if (v[4].equals("1")) mods.put("ecera", "3.9.9");
+            if (v[4].equals("1")) mods.put("ecera", "4.0.0");
             var runtime = compiler(mc, mods);
             var registry = new Registry();
             var live = runtime.reload(Map.of("uninstalled", example("pear")), registry, 1);
@@ -330,7 +334,7 @@ class CatalogTest {
         var view = runtime.reload(Map.of(), new Registry(), 1);
         assertEquals(
                 9, view.profiles().keySet().stream().filter(k -> k.startsWith("orchard:")).count());
-        assertEquals(16, view.samples().get("orchard:pear").euPerTickPerCopy());
+        assertEquals(64, view.samples().get("orchard:pear").fePerTickPerCopy());
         assertTrue(view.crops().containsKey("orchard:switchgrass_crop"));
         assertTrue(view.cans().containsKey("orchard:pear_can"));
         assertEquals("orchard:pear_juice", view.liquid("juice", "orchard:pear").fluid());
@@ -470,6 +474,11 @@ class CatalogTest {
                             .containers());
             var nextWorld = CatalogFrame.encode(channel, UUID.randomUUID(), null, first);
             assertEquals(1, CatalogFrame.decode(channel, nextWorld, null, null).generation());
+            byte[] legacy = nextWorld.clone();
+            legacy[3] = 1;
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> CatalogFrame.decode(channel, legacy, null, null));
         }
     }
 

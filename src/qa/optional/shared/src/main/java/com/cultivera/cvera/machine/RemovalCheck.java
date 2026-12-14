@@ -24,7 +24,7 @@ public final class RemovalCheck {
         level.removeBlock(origin, false);
         var machine = FarmChecks.machine(level, origin, "juicer");
         machine.put(0, WorkshopPlatform.itemStack("cvera:grape", 2));
-        FarmChecks.charge(machine, 320);
+        FarmChecks.charge(machine, 1280);
         FarmChecks.run(level, machine, 1, 40);
         var payload = new net.minecraft.nbt.CompoundTag();
         ProcessTelemetry.write(payload, machine);
@@ -39,7 +39,7 @@ public final class RemovalCheck {
                 "redundant probe data");
         LogUtils.getLogger()
                 .info(
-                        "CVERA PROBE PASS processing 40/80 ticks, one translated line, no duplicate tanks or EU");
+                        "CVERA PROBE PASS processing 40/80 ticks, one translated line, no duplicate tanks or FE");
         level.removeBlock(origin, false);
     }
 

@@ -30,7 +30,7 @@ python3 tools/test_viewers.py 26.2 both --wikiera --transfer
 
 `--standalone` 在不安装农夫乐事的全新目录中运行，默认测试五端。用 `--mc 26.2` 可单独选端。服务端逐一加工 49 种食品流体，核对 27 种罐头、21 个酒品等级、机器装配配方和存档读回。26.x 还会校验物品与流体的事务回滚。客户端进入临时世界，核对目录同步、榨汁机液量和背包，再把截图及日志保存到 `build/evidence/standalone/`。26.2 仅在测试目录中关闭加载警告弹窗。脚本遇到错误日志或缺少测试标记时会失败。
 
-三个 1.x 版本默认带农夫乐事的 GameTest 覆盖机器、作物、灌装与饮用、管道、供电和附属接口。独立脚本使用 Gradle 离线模式。运行 [36 组安装组合](../src/test/fixtures/installations.csv)前，先备好相邻环保纪元仓库的三端 3.9.9 构建。联动、探针和卸载复验详见[联动说明](optional.md)。
+三个 1.x 版本默认带农夫乐事的 GameTest 覆盖机器、作物、灌装与饮用、管道、供电和附属接口。独立脚本使用 Gradle 离线模式。运行 [36 组安装组合](../src/test/fixtures/installations.csv)前，先备好相邻环保纪元仓库的三端 4.0.0 构建。联动、探针和卸载复验详见[联动说明](optional.md)。
 
 配方查看器脚本分别启动 JEI 与 EMI。加 `--wikiera` 前准备好对应平台的百科纪元构建。1.x 的 JEI 测试使用 MezzConfig 0.7.3，26.1.2 使用 0.7.1，可传 `--mezz-config /path/to/file.jar` 或放入 `.deps/mezz_config-DbkwO49N.jar`。26.2 使用 JEI 内置的 MezzConfig。脚本用数据包暂时关闭葡萄样本，核对配方减少两条及恢复，再点击加号核对转移前后的玩家背包和真实机器槽位。文件版本见[联动说明](optional.md)。
 
@@ -60,7 +60,7 @@ python3 tools/gallery.py
 
 `python3 tools/wiki_book.py` 从中英文物品名、配方参数、食品效果和[独立正文](../tools/wiki_articles.py)更新百科资源与署名表。完整素材生成也会执行同一套词条生成逻辑。`python3 tools/check_assets.py` 检查每个物品模型是否有中英文独立词条、链接是否有效、实际资源与生成结果是否一致。
 
-本地测试需要对应版本的 Wikiera 3.9.9。默认读取相邻 WikiEra 仓库的构建，也可以用 `--wikiera` 指定同一游戏版本的 JAR。添加 `--full` 前准备好对应版本的森罗厨房和森罗酒馆依赖。
+本地测试需要对应版本的 Wikiera 4.0.0。默认读取相邻 WikiEra 仓库的构建，也可以用 `--wikiera` 指定同一游戏版本的 JAR。添加 `--full` 前准备好对应版本的森罗厨房和森罗酒馆依赖。
 
 ```bash
 python3 tools/test_wiki.py --mc 1.19.2 --language zh_cn

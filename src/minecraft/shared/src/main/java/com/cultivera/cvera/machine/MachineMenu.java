@@ -4,7 +4,7 @@ import com.cultivera.cvera.ports.FaceRoutes.Channel;
 import com.cultivera.cvera.power.MachinePower;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.industrial.WorkshopPlatform;
-import java.util.function.IntSupplier;
+import java.util.function.LongSupplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,11 +16,11 @@ import net.minecraft.world.item.ItemStack;
 
 /** One inventory session bound to the exact working block and its original power source. */
 public final class MachineMenu extends AbstractContainerMenu {
-    /** Stable fields mirrored as unsigned low and high words for older Forge clients. */
+    /** Fields synchronized in one ordered, versioned snapshot. */
     public enum Field {
         ENERGY,
         CAPACITY,
-        VOLTAGE,
+        INPUT_LIMIT,
         MODE,
         REDSTONE,
         PROGRESS,
@@ -32,7 +32,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         ATTACHED,
         ITEM,
         FLUID,
-        EU,
+        FE,
         AMOUNT0,
         ID0,
         DOSE0,
@@ -45,7 +45,11 @@ public final class MachineMenu extends AbstractContainerMenu {
         OPENED
     }
 
-    private final int[][] words = new int[Field.values().length][2];
+    private final int[][] words = new int[Field.values().length][4];
+    private final long[] visible = new long[Field.values().length];
+    private final long[] captured = new long[Field.values().length];
+    private boolean changed;
+    private int sequence;
     private final MachineNode node;
     private final MachineNode supply;
     private final Player opener;
@@ -128,27 +132,54 @@ public final class MachineMenu extends AbstractContainerMenu {
                     });
         }
         for (var field : Field.values())
-            for (int half = 0; half < 2; half++) word(field, half, () -> readField(field));
-    }
-
-    private void word(Field field, int half, IntSupplier source) {
+            for (int half = 0; half < 4; half++) word(field, half, () -> readField(field));
+        // Data slots are sent in registration order, including the initial full snapshot.
+        // Publish the staged unsigned words only when the final sequence slot arrives.
         addDataSlot(
                 new DataSlot() {
                     @Override
                     public int get() {
-                        return node == null
-                                ? words[field.ordinal()][half]
-                                : (short) (source.getAsInt() >>> (16 * half));
+                        if (changed) {
+                            sequence = (sequence + 1) & 0x7fff;
+                            changed = false;
+                        }
+                        return sequence;
                     }
 
                     @Override
                     public void set(int value) {
-                        words[field.ordinal()][half] = value & 65535;
+                        sequence = value & 0x7fff;
+                        for (int i = 0; i < words.length; i++) {
+                            var w = words[i];
+                            visible[i] = MachinePower.unpack(w[0], w[1], w[2], w[3]);
+                        }
                     }
                 });
     }
 
-    private int readField(Field field) {
+    private void word(Field field, int half, LongSupplier source) {
+        int index = field.ordinal();
+        addDataSlot(
+                new DataSlot() {
+                    @Override
+                    public int get() {
+                        if (node == null) return words[index][half];
+                        if (half == 0) {
+                            long next = source.getAsLong();
+                            changed |= next != captured[index];
+                            captured[index] = next;
+                        }
+                        return (short) (captured[index] >>> (16 * half));
+                    }
+
+                    @Override
+                    public void set(int value) {
+                        words[index][half] = value & 65535;
+                    }
+                });
+    }
+
+    private long readField(Field field) {
         var batch = node.batch;
         int index =
                 switch (field) {
@@ -156,9 +187,9 @@ public final class MachineMenu extends AbstractContainerMenu {
                     default -> 0;
                 };
         return switch (field) {
-            case ENERGY -> supply == null ? 0 : (int) supply.energy.stored();
-            case CAPACITY -> supply == null ? 0 : supply.capacity();
-            case VOLTAGE -> supply == null ? 0 : (int) supply.packetLimit();
+            case ENERGY -> supply == null ? 0 : supply.feStored();
+            case CAPACITY -> supply == null ? 0 : supply.feCapacity();
+            case INPUT_LIMIT -> supply == null ? 0 : supply.maxReceive();
             case MODE -> node.mode;
             case REDSTONE -> supply == null ? 0 : supply.redstone;
             case PROGRESS -> batch.progress();
@@ -174,7 +205,7 @@ public final class MachineMenu extends AbstractContainerMenu {
             case ATTACHED -> supply == null ? 0 : 1;
             case ITEM -> node.routes.packed(Channel.ITEM);
             case FLUID -> node.routes.packed(Channel.FLUID);
-            case EU -> supply == null ? 0 : supply.routes.packed(Channel.POWER);
+            case FE -> supply == null ? 0 : supply.routes.packed(Channel.POWER);
             case ID0, ID1 ->
                     index < node.tanks.length && node.amount(index) > 0
                             ? WorkshopPlatform.previewFluidId(node.fluid(index))
@@ -188,11 +219,14 @@ public final class MachineMenu extends AbstractContainerMenu {
         };
     }
 
-    /** Returns the synchronized value, independent of native signed-short transport. */
+    /** Returns the latest complete signed 64-bit value. */
+    public long valueLong(Field field) {
+        return node != null ? readField(field) : visible[field.ordinal()];
+    }
+
+    /** Reads a bounded status, slot count or duration. */
     public int value(Field field) {
-        if (node != null) return readField(field);
-        int[] pair = words[field.ordinal()];
-        return MachinePower.unpack(pair[0], pair[1]);
+        return Math.toIntExact(valueLong(field));
     }
 
     /** True when the slot belongs to the current reservation. */

@@ -71,10 +71,10 @@ public final class RecipePages {
         /** Compact numeric footer, also usable for language-independent displays. */
         public String cost() {
             if (ticks == 0) return note;
-            return (power > 0 ? power + " EU/t · " : "")
+            return (power > 0 ? power + " FE/t · " : "")
                     + ticks
                     + " t"
-                    + (power > 0 ? " · " + (long) power * ticks + " EU" : "");
+                    + (power > 0 ? " · " + (long) power * ticks + " FE" : "");
         }
 
         /** Secondary line for quantities, mode and retained materials. */
@@ -181,7 +181,7 @@ public final class RecipePages {
                         outputs,
                         fills,
                         cost.ticks(),
-                        cost.euPerTick(),
+                        cost.fePerTick(),
                         ""));
     }
 
@@ -202,7 +202,7 @@ public final class RecipePages {
                             List.of(product(sample.input(), sample.normal())),
                             List.of(),
                             sample.ticks(),
-                            sample.euPerTickPerCopy() * sample.normal(),
+                            sample.fePerTickPerCopy() * sample.normal(),
                             ""));
             catalog.boosters()
                     .getOrDefault("cvera:organic_chamber", java.util.Map.of())
@@ -219,7 +219,7 @@ public final class RecipePages {
                                                 List.of(product(sample.input(), sample.boosted())),
                                                 List.of(),
                                                 sample.ticks(),
-                                                sample.euPerTickPerCopy() * sample.boosted(),
+                                                sample.fePerTickPerCopy() * sample.boosted(),
                                                 ""));
                             });
         }
@@ -341,7 +341,7 @@ public final class RecipePages {
                             List.of(),
                             List.of(new Fluid(still.output(), still.outputMb())),
                             still.ticks(),
-                            still.euPerTick(),
+                            still.fePerTick(),
                             still.inputMb() + " mB → " + still.outputMb() + " mB"));
         var cost = spec("rectifier");
         for (var wine : catalog.wines().values())
@@ -354,11 +354,11 @@ public final class RecipePages {
                             List.of(),
                             List.of(new Fluid("cvera:ethanol", wine.ethanolMbPer250())),
                             cost.ticks(),
-                            cost.euPerTick(),
+                            cost.fePerTick(),
                             wine.ethanolMbPer250()
-                                    + " mB × 24 EU/mB = "
-                                    + wine.ethanolMbPer250() * 24
-                                    + " EU"));
+                                    + " mB × 96 FE/mB = "
+                                    + wine.ethanolMbPer250() * 96
+                                    + " FE"));
     }
 
     private void processes(List<Page> pages) {
@@ -382,7 +382,7 @@ public final class RecipePages {
                                                         .toList(),
                                                 process.fluidOutputs(),
                                                 process.ticks(),
-                                                process.euPerTick(),
+                                                process.fePerTick(),
                                                 ""));
                             }
                         });
@@ -402,7 +402,7 @@ public final class RecipePages {
                             List.of(product(bottle.filled(), 1)),
                             List.of(),
                             100,
-                            2,
+                            8,
                             ""));
             if (bottle.reversible())
                 pages.add(
@@ -414,7 +414,7 @@ public final class RecipePages {
                                 List.of(product(bottle.empty(), 1)),
                                 fluid,
                                 100,
-                                2,
+                                8,
                                 ""));
         }
     }

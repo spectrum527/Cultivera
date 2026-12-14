@@ -72,9 +72,10 @@ final class BaseChecks {
         var pos = new BlockPos((at.getX() & ~15) + 2, 128, (at.getZ() & ~15) + 2);
         var data = Catalogs.active();
         test(!Catalogs.modules().enabled("farmersdelight"), "Unexpected kitchen dependency");
+        boolean cookery = Catalogs.modules().enabled("kaleidoscope_cookery");
         test(
-                data.cans().size() == 27
-                        && data.liquids().size() == 49
+                data.cans().size() == (cookery ? 48 : 27)
+                        && data.liquids().size() == (cookery ? 88 : 49)
                         && data.wines().size() == 21,
                 "Unexpected standalone catalog");
         test(
@@ -96,16 +97,16 @@ final class BaseChecks {
                     grow.fill(0, "minecraft:water", 250, false) == 250
                             && grow.fill(1, "ecera:culture_medium", 100, false) == 100,
                     "culture medium input");
-            charge(grow, 14400);
+            charge(grow, 57600);
             FarmChecks.run(world, grow, 1, 300);
             test(
                     grow.amount(0) == 0
                             && grow.amount(1) == 0
                             && grow.item(2).getCount() == 3
-                            && grow.bufferedEu().stored() == 0,
+                            && grow.feStored() == 0,
                     "culture medium batch");
             LogUtils.getLogger()
-                    .info("CVERA CULTURE PASS 250 mB water, 100 mB medium, 14400 EU, 3 grapes");
+                    .info("CVERA CULTURE PASS 250 mB water, 100 mB medium, 57600 FE, 3 grapes");
         }
         int count = 0;
         var site = pos.east(3);
@@ -123,7 +124,7 @@ final class BaseChecks {
             test(!input.isEmpty() && node.put(0, input).isEmpty(), liquid.source());
             if (liquid.waterMb() > 0) node.fill(0, "minecraft:water", liquid.waterMb(), false);
             var spec = data.machines().get("cvera:" + path);
-            charge(node, spec.ticks() * spec.euPerTick());
+            charge(node, spec.ticks() * spec.fePerTick());
             FarmChecks.run(world, node, 1, spec.ticks());
             int t = node.tanks.length - 1;
             test(

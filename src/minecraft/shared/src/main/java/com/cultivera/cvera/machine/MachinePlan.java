@@ -38,9 +38,9 @@ public final class MachinePlan {
         this.power = power;
     }
 
-    /** Starts a process specification. Power is EU per operating tick, before upgrades. */
-    public static MachinePlan of(String id, int ticks, int euPerTick) {
-        return new MachinePlan(id, ticks, euPerTick);
+    /** Starts a process specification. Power is FE per operating tick, before upgrades. */
+    public static MachinePlan of(String id, int ticks, int fePerTick) {
+        return new MachinePlan(id, ticks, fePerTick);
     }
 
     /** Reserves exactly one template or tool without consuming it. */

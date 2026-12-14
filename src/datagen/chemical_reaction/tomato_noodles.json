@@ -27,6 +27,6 @@
     }
   ],
   "duration": 60,
-  "energy_per_tick": 4,
+  "fe_per_tick": 16,
   "heat_tier": "none"
 }
