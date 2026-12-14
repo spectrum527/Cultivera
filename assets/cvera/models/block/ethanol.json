@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "cvera:block/liquid/ethanol"
+    "particle": "cvera:block/liquid/ethanol_still"
   }
 }

@@ -9,6 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from catalog_data import SOURCE, VERSIONS, food_products, read, unique, wine_grades
+from fluid_palette import fluid_visuals
 
 PARTS = SOURCE / "parts"
 
@@ -200,6 +201,19 @@ def generate(output):
     (output / "cvera").mkdir(parents=True, exist_ok=True)
     (output / "cvera/catalog.json").write_text(
         json.dumps(catalog, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        + "\n",
+        encoding="utf-8",
+    )
+    _, liquids = food_products(read("foods"))
+    drinks = read("drinks")
+    wines = wine_grades(drinks)
+    (output / "cvera/fluid_visuals.json").write_text(
+        json.dumps(
+            fluid_visuals(liquids, drinks, wines),
+            sort_keys=True,
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
         + "\n",
         encoding="utf-8",
     )

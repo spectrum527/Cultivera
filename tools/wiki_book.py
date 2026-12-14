@@ -633,6 +633,56 @@ class Book:
     def supplier(self, key):
         return MODULES.get(key.split(":")[0], ("", ""))[self.i]
 
+    def can_loot_note(self, source):
+        if source == "minecraft:enchanted_golden_apple":
+            return self.t(
+                "地牢、废弃矿井、沙漠神殿、林地府邸、废弃传送门、猪灵堡垒宝藏室和远古城市的战利品箱里也有极低概率直接开出这种罐头。",
+                "You also have a very small chance to find this can directly in dungeon, mineshaft, desert pyramid, woodland mansion, ruined portal, bastion treasure, and ancient city chests.",
+            )
+        if source in (
+            "minecraft:chorus_fruit",
+            "kaleidoscope_cookery:chorus_fruit_skewer",
+            "kaleidoscope_cookery:candied_chorus_fruit_skewer",
+        ):
+            return self.t(
+                "探索末地城和要塞的战利品箱时也有机会直接找到它。",
+                "You can also find this can in end city and stronghold loot chests.",
+            )
+        if source in (
+            "minecraft:golden_apple",
+            "minecraft:golden_carrot",
+            "kaleidoscope_tavern:gold_grape",
+        ):
+            return self.t(
+                "地牢、神殿、沉船宝藏、埋藏的宝藏、要塞、下界遗迹、远古城市和末地城等战利品箱里也有机会直接找到它。",
+                "You can also find this can in dungeon, temple, treasure, stronghold, Nether, ancient city, and end city loot chests.",
+            )
+        if source == "minecraft:poisonous_potato":
+            return self.t(
+                "沉船补给箱、废弃矿井、地牢和林地府邸的箱子里偶尔也能翻到它。",
+                "It also turns up occasionally in shipwreck supply, mineshaft, dungeon, and woodland mansion chests.",
+            )
+        if source in (
+            "minecraft:dried_kelp",
+            "minecraft:cooked_cod",
+            "minecraft:cooked_salmon",
+            "farmersdelight:cooked_cod_slice",
+            "farmersdelight:cooked_salmon_slice",
+        ):
+            return self.t(
+                "村庄渔夫小屋、沉船、海底废墟和埋藏的宝藏等战利品箱里也有机会直接开出它。",
+                "You can also find this can in village fisher, shipwreck, ocean ruin, and buried treasure chests.",
+            )
+        if source == "kaleidoscope_tavern:ice_grape":
+            return self.t(
+                "雪屋、雪原和针叶林村庄、远古城市冰窖以及海底废墟等箱子里也有机会直接开出它。",
+                "You can also find this can in igloo, snowy and taiga village, ancient city ice box, and ocean ruin chests.",
+            )
+        return self.t(
+            "除了自己加工，探索村庄、沉船、地牢、矿井、神殿或各类遗迹的战利品箱时也有机会直接找到它。",
+            "Besides canning it yourself, you can also find this can in village, shipwreck, dungeon, mineshaft, temple, and ruin loot chests.",
+        )
+
     def canned(self, row):
         source = row["source"]
         food = self.foods[source]
@@ -648,6 +698,7 @@ class Book:
             f"把 {qty}和 1 个{{empty_can}}放进{{mhera:solid_canner}}就能装成罐头，也可以在{{mhera:canner}}里切到固体装罐模式来封装。",
             f"Put {qty} and 1 {{empty_can}} into a {{mhera:solid_canner}}, or use solid canning mode in a {{mhera:canner}}, to seal this can.",
         )
+        loot = self.can_loot_note(source)
         returned = {
             "minecraft:bowl": ("和原料原本带的碗", " and the original bowl"),
             "minecraft:stick": ("和原料原本带的木棍", " and the original stick"),
@@ -673,6 +724,7 @@ class Book:
                     "overview",
                     self.t("装罐", "Canning"),
                     self.links(prep),
+                    loot,
                     self.related(source, row["id"]),
                 ),
                 section("food", self.t("食用", "Eating"), effect, self.links(use)),

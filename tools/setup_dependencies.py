@@ -41,7 +41,7 @@ def main():
     for mc in (*FD, "26.1.2", "26.2"):
         version, code = FD.get(mc, (None, None))
         loader = "forge" if mc in ("1.19.2", "1.20.1") else "neoforge"
-        jar = f"mhera-{loader}-{mc}-3.2.5.jar"
+        jar = f"mhera-{loader}-{mc}-3.9.9.jar"
         fd = f"FarmersDelight-{mc}-{version}.jar"
         for name in ([jar, fd] if version else [jar]):
             dest = cache / name
@@ -57,7 +57,7 @@ def main():
                 shutil.copyfile(args.farmer_dir / name, tmp)
             else:
                 url = (
-                    f"https://github.com/spectrum527/Machinera/releases/download/v3.2.5/{name}"
+                    f"https://github.com/spectrum527/Machinera/releases/download/v3.9.9/{name}"
                     if name == jar
                     else "https://edge.forgecdn.net/files/" + code + "/" + name
                 )

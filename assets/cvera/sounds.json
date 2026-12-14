@@ -1,19 +1,7 @@
 {
-  "seal": {
-    "sounds": [
-      "cvera:seal"
-    ],
-    "subtitle": "subtitles.cvera.seal"
-  },
-  "press": {
-    "sounds": [
-      "cvera:press"
-    ],
-    "subtitle": "subtitles.cvera.press"
-  },
   "chop": {
     "sounds": [
-      "cvera:chop"
+      "cvera:machine/chop"
     ],
     "subtitle": "subtitles.cvera.chop"
   },
@@ -23,10 +11,94 @@
     ],
     "subtitle": "subtitles.cvera.harvest"
   },
+  "machine.blend": {
+    "sounds": [
+      "cvera:machine/blend"
+    ],
+    "subtitle": "subtitles.cvera.machine.blend"
+  },
+  "machine.chop": {
+    "sounds": [
+      "cvera:machine/chop"
+    ],
+    "subtitle": "subtitles.cvera.machine.chop"
+  },
+  "machine.churn": {
+    "sounds": [
+      "cvera:machine/churn"
+    ],
+    "subtitle": "subtitles.cvera.machine.churn"
+  },
+  "machine.cultivate": {
+    "sounds": [
+      "cvera:machine/cultivate"
+    ],
+    "subtitle": "subtitles.cvera.machine.cultivate"
+  },
+  "machine.distill": {
+    "sounds": [
+      "cvera:machine/distill"
+    ],
+    "subtitle": "subtitles.cvera.machine.distill"
+  },
+  "machine.juice": {
+    "sounds": [
+      "cvera:machine/juice"
+    ],
+    "subtitle": "subtitles.cvera.machine.juice"
+  },
+  "machine.press": {
+    "sounds": [
+      "cvera:machine/press"
+    ],
+    "subtitle": "subtitles.cvera.machine.press"
+  },
+  "machine.rectify": {
+    "sounds": [
+      "cvera:machine/rectify"
+    ],
+    "subtitle": "subtitles.cvera.machine.rectify"
+  },
+  "machine.simmer": {
+    "sounds": [
+      "cvera:machine/simmer"
+    ],
+    "subtitle": "subtitles.cvera.machine.simmer"
+  },
+  "machine.sizzle": {
+    "sounds": [
+      "cvera:machine/sizzle"
+    ],
+    "subtitle": "subtitles.cvera.machine.sizzle"
+  },
+  "press": {
+    "sounds": [
+      "cvera:machine/press"
+    ],
+    "subtitle": "subtitles.cvera.press"
+  },
+  "seal": {
+    "sounds": [
+      "cvera:seal"
+    ],
+    "subtitle": "subtitles.cvera.seal"
+  },
+  "seal_iron": {
+    "sounds": [
+      "cvera:seal_iron"
+    ],
+    "subtitle": "subtitles.cvera.seal_iron"
+  },
   "simmer": {
     "sounds": [
-      "cvera:simmer"
+      "cvera:machine/simmer"
     ],
     "subtitle": "subtitles.cvera.simmer"
+  },
+  "unseal": {
+    "sounds": [
+      "cvera:unseal"
+    ],
+    "subtitle": "subtitles.cvera.unseal"
   }
 }

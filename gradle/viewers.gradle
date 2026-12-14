@@ -63,7 +63,7 @@ pins.each { mod, pin ->
 // Compile against the public Wikiera API only. No API classes enter a Cultivera JAR.
 def supplied = providers.gradleProperty('wikiera_common_jar')
 def apiSource = rootProject.file('../WikiEra/src/common/src/main/java')
-def library = rootProject.file(supplied.getOrElse('../WikiEra/src/common/build/libs/common-3.2.5.jar'))
+def library = rootProject.file(supplied.getOrElse('../WikiEra/src/common/build/libs/common-3.9.9.jar'))
 if (supplied.isPresent() || library.isFile()) {
     dependencies.add('compileOnly', files(library))
 } else if (new File(apiSource,'com/wikiera/core/api/EraRecipeProvider.java').isFile()) {
@@ -79,11 +79,11 @@ if (supplied.isPresent() || library.isFile()) {
     }
     dependencies.add('compileOnly', files(spi.flatMap { it.destinationDirectory }))
 } else {
-    def local = rootProject.file('.deps/wikiera-common-3.2.5.jar')
+    def local = rootProject.file('.deps/wikiera-common-3.9.9.jar')
     dependencies.add('compileOnly', files(local))
     tasks.named('verifyMods') {
         doLast {
-            if (!local.isFile()) throw new GradleException('Supply the Wikiera API with -Pwikiera_common_jar=/path/to/common-3.2.5.jar or build next to WikiEra.')
+            if (!local.isFile()) throw new GradleException('Supply the Wikiera API with -Pwikiera_common_jar=/path/to/common-3.9.9.jar or build next to WikiEra.')
         }
     }
 }

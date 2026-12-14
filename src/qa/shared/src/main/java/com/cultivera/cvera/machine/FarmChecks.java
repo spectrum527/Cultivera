@@ -1,9 +1,17 @@
 package com.cultivera.cvera.machine;
 
 import com.cultivera.cvera.Content;
+import com.cultivera.cvera.catalog.Catalogs;
 import com.machinera.mhera.industrial.WorkshopPlatform;
+import com.machinera.mhera.world.MachineAutomation;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
@@ -109,5 +117,94 @@ public final class FarmChecks {
         com.mojang.logging.LogUtils.getLogger()
                 .info(
                         "CVERA FARM OK water 249/250, booster 99/100, EU 4800/14400, juice 250 mB, shaper 1 can");
+    }
+
+    /** Samples real vanilla chest loot tables to confirm active cans drop without breaking loot. */
+    public static void chestLoot(ServerLevel server, BlockPos pos, Player player) {
+        var active = Catalogs.server().cans().keySet();
+        var chest = pos.east(2).above(2);
+        server.setBlockAndUpdate(chest, Blocks.CHEST.defaultBlockState());
+        try {
+            var targets =
+                    new java.util.ArrayList<>(
+                            List.of(
+                                    "village/village_plains_house",
+                                    "village/village_butcher",
+                                    "shipwreck_supply",
+                                    "abandoned_mineshaft",
+                                    "simple_dungeon",
+                                    "end_city_treasure",
+                                    "jungle_temple_dispenser"));
+            String mc = Catalogs.modules().minecraftVersion();
+            if (!mc.equals("1.19.2") && !mc.equals("1.20.1")) {
+                targets.add("trial_chambers/supply");
+            }
+            Set<String> seenCans = new TreeSet<>();
+            int totalCans = 0;
+            var source = server.getServer().createCommandSourceStack().withSuppressedOutput();
+            for (String path : targets) {
+                int cans = 0;
+                int other = 0;
+                for (int sample = 1; sample <= 64; sample++) {
+                    String cmd =
+                            String.format(
+                                    Locale.ROOT,
+                                    "data merge block %d %d %d {Items:[],LootTable:\"minecraft:chests/%s\",LootTableSeed:%dL}",
+                                    chest.getX(),
+                                    chest.getY(),
+                                    chest.getZ(),
+                                    path,
+                                    sample * 419231L);
+                    server.getServer().getCommands().performPrefixedCommand(source, cmd);
+                    var menu =
+                            ((MenuProvider) server.getBlockEntity(chest))
+                                    .createMenu(4, player.getInventory(), player);
+                    for (int slot = 0; slot < 27; slot++) {
+                        var stack = menu.slots.get(slot).getItem();
+                        if (stack.isEmpty()) continue;
+                        String id = MachineAutomation.id(stack);
+                        if (id.startsWith("cvera:can/")) {
+                            test(
+                                    active.contains(id) && stack.getCount() <= 16,
+                                    "Unexpected can " + id + " in " + path);
+                            cans += stack.getCount();
+                            seenCans.add(id);
+                        } else {
+                            other++;
+                        }
+                    }
+                }
+                if (path.equals("jungle_temple_dispenser")) {
+                    test(cans == 0 && other > 0, "Dispenser should not receive cans");
+                } else {
+                    test(
+                            cans > 0 && other > 0,
+                            "Chest loot mismatch for "
+                                    + path
+                                    + ": cans="
+                                    + cans
+                                    + " other="
+                                    + other);
+                    totalCans += cans;
+                }
+            }
+            for (String mod :
+                    List.of("farmersdelight", "kaleidoscope_cookery", "kaleidoscope_tavern")) {
+                boolean enabled = Catalogs.modules().enabled(mod);
+                boolean saw =
+                        seenCans.stream().anyMatch(id -> id.startsWith("cvera:can/" + mod + "/"));
+                test(
+                        saw == enabled,
+                        mod + " can presence mismatch: saw=" + saw + " enabled=" + enabled);
+            }
+            com.mojang.logging.LogUtils.getLogger()
+                    .info(
+                            "CVERA LOOT OK {} cans across {} distinct types in {} tables",
+                            totalCans,
+                            seenCans.size(),
+                            targets.size() - 1);
+        } finally {
+            server.removeBlock(chest, false);
+        }
     }
 }

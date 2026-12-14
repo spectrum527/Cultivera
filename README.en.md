@@ -4,7 +4,9 @@
 
 ![Cultivera (农厨纪元) project cover](assets/brand/cover.png)
 
-Cultivera (`cvera`) connects crops, automated kitchens and brewing to Machinera’s power grid and pipes. Version **3.2.5** includes five crops, nine machines and their containers in the base mod. Installing Farmer’s Delight enables all fourteen machines.
+> 3.9.9 is the final 3.x release of the Era mods. Future versions will overhaul the power system.
+
+Cultivera (`cvera`) connects crops, automated kitchens and brewing to Machinera’s power grid and pipes. Version **3.9.9** includes five crops, nine machines and their containers in the base mod. Installing Farmer’s Delight enables all fourteen machines.
 
 ## Gallery
 
@@ -47,7 +49,7 @@ The machine wall includes every machine available with Farmer’s Delight. Click
 
 ## Installation and compatibility
 
-Install Cultivera and [Machinera 3.2.5 or later](https://github.com/spectrum527/Machinera/releases/tag/v3.2.5) on both the client and server. **Farmer’s Delight is optional**; use the same mod choices and versions on both sides in multiplayer. Install only one Machinera file for the target version. The [dependency lock](gradle/dependencies.properties) records SHA-256 checksums.
+Install Cultivera and [Machinera 3.9.9 or later](https://github.com/spectrum527/Machinera/releases/tag/v3.9.9) on both the client and server. **Farmer’s Delight is optional**; use the same mod choices and versions on both sides in multiplayer. Install only one Machinera file for the target version. The [dependency lock](gradle/dependencies.properties) records SHA-256 checksums.
 
 | Target | Java | Loader | Farmer’s Delight (optional) |
 | --- | --- | --- | --- |
@@ -78,7 +80,7 @@ All five targets support JEI, EMI, Curios, Jade, The One Probe, WTHIT, Wikiera a
 
 Use the bundled Gradle 9.2.1 wrapper, ModDevGradle 2.0.148, JDK 17, 21 and 25, and Python 3.9 or newer. JDK 21 is recommended for running Gradle. Common logic targets Java 17 and does not depend on the game or a loader. The first build downloads dependencies; registered art and audio are included in the source.
 
-The setup script downloads and verifies five [Machinera 3.2.5](https://github.com/spectrum527/Machinera/releases/tag/v3.2.5) packages. Use `--machinera ../Machinera` to supply matching local builds, which are also checked by SHA-256. The three 1.x targets require the Farmer’s Delight development dependency to compile the optional kitchen integration; use `--farmer-dir /path/to/jars` to supply existing files. The 26.x targets do not require it. Dependencies are stored in the Git-ignored `.deps/` directory. The build remaps Forge dependencies for development and does not embed other mods. The Wikiera interface defaults to the neighboring WikiEra repository; it can instead be supplied via `-Pwikiera_common_jar=/path/to/common-3.2.5.jar` or `.deps/wikiera-common-3.2.5.jar`.
+The setup script downloads and verifies five [Machinera 3.9.9](https://github.com/spectrum527/Machinera/releases/tag/v3.9.9) packages. Use `--machinera ../Machinera` to supply matching local builds, which are also checked by SHA-256. The three 1.x targets require the Farmer’s Delight development dependency to compile the optional kitchen integration; use `--farmer-dir /path/to/jars` to supply existing files. The 26.x targets do not require it. Dependencies are stored in the Git-ignored `.deps/` directory. The build remaps Forge dependencies for development and does not embed other mods. The Wikiera interface defaults to the neighboring WikiEra repository; it can instead be supplied via `-Pwikiera_common_jar=/path/to/common-3.9.9.jar` or `.deps/wikiera-common-3.9.9.jar`.
 
 ```bash
 python3 tools/setup_dependencies.py

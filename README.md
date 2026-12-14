@@ -4,7 +4,9 @@
 
 ![农厨纪元 (Cultivera) 项目封面](assets/brand/cover.png)
 
-农厨纪元（`cvera`）把田间作物、自动厨房和酒窖接到机电纪元的电网与管道。当前工程版本为 **3.2.5**。基础玩法包含五种作物、九台机器和配套容器。安装农夫乐事后可使用全部十四台机器。
+> 3.9.9 是纪元系列模组 3.x 的最后一次更新。后续版本将大幅改动电力系统。
+
+农厨纪元（`cvera`）把田间作物、自动厨房和酒窖接到机电纪元的电网与管道。当前工程版本为 **3.9.9**。基础玩法包含五种作物、九台机器和配套容器。安装农夫乐事后可使用全部十四台机器。
 
 ## 游戏画廊
 
@@ -60,7 +62,7 @@
 
 ## 安装与兼容
 
-客户端与服务端都需要农厨纪元和[机电纪元 3.2.5 或更高版本](https://github.com/spectrum527/Machinera/releases/tag/v3.2.5)。**农夫乐事为可选模组**，联机时请让两端的安装选择和版本保持一致。每端只放一份对应的机电纪元。配套文件的 SHA-256 见[依赖锁](gradle/dependencies.properties)。
+客户端与服务端都需要农厨纪元和[机电纪元 3.9.9 或更高版本](https://github.com/spectrum527/Machinera/releases/tag/v3.9.9)。**农夫乐事为可选模组**，联机时请让两端的安装选择和版本保持一致。每端只放一份对应的机电纪元。配套文件的 SHA-256 见[依赖锁](gradle/dependencies.properties)。
 
 | 目标端 | Java | 加载器 | 农夫乐事（可选） |
 | --- | --- | --- | --- |
@@ -91,9 +93,9 @@
 
 使用仓库内的 Gradle 9.2.1 包装器、ModDevGradle 2.0.148、JDK 17、21 和 25、Python 3.9 以上。Gradle 本身推荐在 JDK 21 上运行。公共逻辑使用 Java 17，不依赖游戏或加载器。首次运行需下载构建依赖。美术和音频已随源码登记，常规构建无需重新生成。
 
-1. [机电纪元 3.2.5](https://github.com/spectrum527/Machinera/releases/tag/v3.2.5) 已包含装瓶、排空和原料栈校验接口。构建脚本会下载并核对五份发行包。若已在本地构建相同版本，可加 `--machinera ../Machinera`，脚本同样会核对 SHA-256。
+1. [机电纪元 3.9.9](https://github.com/spectrum527/Machinera/releases/tag/v3.9.9) 已包含装瓶、排空和原料栈校验接口。构建脚本会下载并核对五份发行包。若已在本地构建相同版本，可加 `--machinera ../Machinera`，脚本同样会核对 SHA-256。
 
-2. 在农厨目录中运行下面的命令。编译三个 1.x 版本的可选厨房接口仍需农夫乐事开发依赖，脚本会按文件号下载并校验。26.x 的编译和运行都不需要它。已有农夫乐事文件时可增加 `--farmer-dir /path/to/jars`。文件均放在 Git 忽略的 `.deps/`。构建时会对 Forge 发行包做开发映射，成品不内嵌任何模组。百科接口默认取相邻 WikiEra 仓库，也可指定 `-Pwikiera_common_jar=/path/to/common-3.2.5.jar` 或放入 `.deps/wikiera-common-3.2.5.jar`。
+2. 在农厨目录中运行下面的命令。编译三个 1.x 版本的可选厨房接口仍需农夫乐事开发依赖，脚本会按文件号下载并校验。26.x 的编译和运行都不需要它。已有农夫乐事文件时可增加 `--farmer-dir /path/to/jars`。文件均放在 Git 忽略的 `.deps/`。构建时会对 Forge 发行包做开发映射，成品不内嵌任何模组。百科接口默认取相邻 WikiEra 仓库，也可指定 `-Pwikiera_common_jar=/path/to/common-3.9.9.jar` 或放入 `.deps/wikiera-common-3.9.9.jar`。
 
 ```bash
 python3 tools/setup_dependencies.py

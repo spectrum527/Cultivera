@@ -1,18 +1,25 @@
 package com.cultivera.cvera;
 
+import com.cultivera.cvera.catalog.FluidVisuals;
 import com.machinera.mhera.forge.ForgeVersion;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -54,6 +61,7 @@ final class Ingredients {
         Content.liquids().forEach(path -> FAMILIES.add(new Family(path)));
         TYPES.register(bus);
         FLUIDS.register(bus);
+        if (FMLEnvironment.dist.isClient()) Client.install(bus);
     }
 
     static final class Family {
@@ -68,14 +76,7 @@ final class Ingredients {
                     TYPES.register(
                             path,
                             () ->
-                                    new FluidType(
-                                            FluidType.Properties.create()
-                                                    .descriptionId(
-                                                            "fluid.cvera." + path.replace('/', '.'))
-                                                    .viscosity(
-                                                            path.startsWith("sauce/")
-                                                                    ? 3500
-                                                                    : 1100)) {
+                                    new FluidType(typeProperties(path)) {
                                         @Override
                                         public void initializeClient(
                                                 java.util.function.Consumer<
@@ -90,6 +91,22 @@ final class Ingredients {
                             "flowing_" + path, () -> new ForgeFlowingFluid.Flowing(properties()));
         }
 
+        private static FluidType.Properties typeProperties(String path) {
+            boolean thick = path.startsWith("sauce/") || path.startsWith("porridge/");
+            boolean mash = path.startsWith("mash/");
+            boolean spirit = path.equals("ethanol");
+            var props =
+                    FluidType.Properties.create()
+                            .descriptionId("fluid.cvera." + path.replace('/', '.'))
+                            .density(spirit ? 790 : thick ? 1250 : mash ? 1150 : 1020)
+                            .viscosity(spirit ? 900 : thick ? 3500 : mash ? 2200 : 1100);
+            if (spirit) {
+                props.sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                        .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY);
+            }
+            return props;
+        }
+
         private ForgeFlowingFluid.Properties properties() {
             var properties = new ForgeFlowingFluid.Properties(type, source, flow);
             if (this == ETHANOL) {
@@ -102,17 +119,37 @@ final class Ingredients {
     }
 
     private static final class Client {
+        static void install(IEventBus bus) {
+            bus.addListener(
+                    (FMLClientSetupEvent event) ->
+                            event.enqueueWork(
+                                    () -> {
+                                        ItemBlockRenderTypes.setRenderLayer(
+                                                ETHANOL.source.get(), RenderType.translucent());
+                                        ItemBlockRenderTypes.setRenderLayer(
+                                                ETHANOL.flow.get(), RenderType.translucent());
+                                    }));
+        }
 
         static IClientFluidTypeExtensions sprite(String name) {
+            var visual = FluidVisuals.of(name);
+            var still = ResourceLocation.tryParse("cvera:" + visual.still());
+            var flow = ResourceLocation.tryParse("cvera:" + visual.flow());
+            int tint = visual.tint();
             return new IClientFluidTypeExtensions() {
                 @Override
                 public ResourceLocation getStillTexture() {
-                    return ResourceLocation.tryParse("cvera:block/liquid/" + name);
+                    return still;
                 }
 
                 @Override
                 public ResourceLocation getFlowingTexture() {
-                    return getStillTexture();
+                    return flow;
+                }
+
+                @Override
+                public int getTintColor() {
+                    return tint;
                 }
             };
         }

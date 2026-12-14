@@ -56,11 +56,23 @@ MILESTONES = [
 
 def generate(save, rows, loc, zh, en):
     for key, cn, us in [
-        ("seal", "酒桶密封", "Barrel seals"),
-        ("simmer", "锅中冒泡", "Pot bubbles"),
-        ("chop", "砧板切菜", "Knife chops"),
-        ("press", "机械压合", "Press closes"),
         ("harvest", "采摘果实", "Fruit picked"),
+        ("seal", "木酒桶密封", "Barrel seals"),
+        ("seal_iron", "铁皮酒桶密封", "Iron barrel latches"),
+        ("unseal", "酒桶开阀", "Barrel valve opens"),
+        ("chop", "砧板切菜", "Cutting board chops"),
+        ("press", "塑形机压制", "Can shaper stamps"),
+        ("simmer", "锅中沸煮", "Pot simmers"),
+        ("machine.cultivate", "培育仓运转", "Organic chamber hums"),
+        ("machine.churn", "育肥机搅拌", "Soil enricher churns"),
+        ("machine.simmer", "锅中沸煮", "Pot simmers"),
+        ("machine.sizzle", "煎锅滋响", "Skillet sizzles"),
+        ("machine.chop", "砧板切菜", "Cutting board chops"),
+        ("machine.press", "塑形机压制", "Can shaper stamps"),
+        ("machine.juice", "榨汁机运转", "Juicer extracts"),
+        ("machine.blend", "料理机搅打", "Food processor blends"),
+        ("machine.distill", "蒸馏机沸腾", "Distiller percolates"),
+        ("machine.rectify", "精馏塔运转", "Rectifier hums"),
     ]:
         loc("subtitles.cvera." + key, cn, us)
     for key, _, cn, us, desc, english in MILESTONES:

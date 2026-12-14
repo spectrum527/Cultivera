@@ -37,6 +37,7 @@ public final class Machines {
                 DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "cvera");
         DeferredRegister<MenuType<?>> menus = DeferredRegister.create(Registries.MENU, "cvera");
         for (var layout : MachineLayout.all().values()) {
+            boolean wood = layout.path().equals("barrel");
             var b =
                     blocks.register(
                             layout.path(),
@@ -54,10 +55,13 @@ public final class Machines {
                                                                                             "cvera:"
                                                                                                     + layout
                                                                                                             .path())))
-                                                    .strength(3.5f)
+                                                    .strength(wood ? 2.5f : 3.5f)
                                                     .sound(
-                                                            net.minecraft.world.level.block
-                                                                    .SoundType.METAL),
+                                                            wood
+                                                                    ? net.minecraft.world.level
+                                                                            .block.SoundType.WOOD
+                                                                    : net.minecraft.world.level
+                                                                            .block.SoundType.METAL),
                                             layout));
             BLOCKS.put(layout.path(), b);
             ITEMS.add(

@@ -60,6 +60,13 @@ public final class CatalogEvents implements RegistryView {
                 AddReloadListenerEvent.class,
                 event -> event.addListener((ResourceManagerReloadListener) lifecycle::read));
         game.addListener(
+                net.neoforged.neoforge.event.LootTableLoadEvent.class,
+                event ->
+                        com.cultivera.cvera.food.CanLootTables.append(
+                                event.getName().toString(),
+                                event.getTable(),
+                                CatalogEvents::resolveItem));
+        game.addListener(
                 TagsUpdatedEvent.class,
                 event -> {
                     if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD)
@@ -88,6 +95,12 @@ public final class CatalogEvents implements RegistryView {
                     net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut.class,
                     event -> Catalogs.clear(Catalogs.Side.CLIENT));
         }
+    }
+
+    private static net.minecraft.world.item.Item resolveItem(String id) {
+        var key = ResourceLocation.tryParse(id);
+        if (key == null || !BuiltInRegistries.ITEM.containsKey(key)) return null;
+        return BuiltInRegistries.ITEM.get(key);
     }
 
     @Override

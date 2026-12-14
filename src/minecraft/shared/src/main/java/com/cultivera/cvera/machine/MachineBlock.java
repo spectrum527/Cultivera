@@ -64,9 +64,11 @@ public final class MachineBlock extends MachineLoot
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
             Level level, BlockState state, BlockEntityType<T> type) {
-        return level instanceof ServerLevel server && type == Machines.type()
-                ? (world, pos, current, block) -> ((MachineNode) block).tick(server)
-                : null;
+        if (type != Machines.type()) return null;
+        if (!(level instanceof ServerLevel server))
+            return (world, pos, current, block) ->
+                    com.machinera.mhera.audio.IndustrialSounds.observe(world, pos, current);
+        return (world, pos, current, block) -> ((MachineNode) block).tick(server);
     }
 
     static boolean interact(

@@ -94,7 +94,7 @@ class CatalogTest {
                                             "emi",
                                             "1",
                                             "wikiera",
-                                            "3.2.5"));
+                                            "3.9.9"));
                     for (String name : installed.modules.versions().keySet()) {
                         assertFalse(plain.modules.enabled(name));
                         assertTrue(installed.modules.enabled(name), mc + " " + name);
@@ -171,7 +171,7 @@ class CatalogTest {
                                         "1.21.1",
                                         "9.6.0+1.21.1")
                                 .get(mc));
-            if (v[4].equals("1")) mods.put("ecera", "3.2.5");
+            if (v[4].equals("1")) mods.put("ecera", "3.9.9");
             var runtime = compiler(mc, mods);
             var registry = new Registry();
             var live = runtime.reload(Map.of("uninstalled", example("pear")), registry, 1);
@@ -537,5 +537,46 @@ class CatalogTest {
                 compiler.reload(Map.of(), registry, 2)
                         .processes("cvera:food_processor", "orchard:millet")
                         .size());
+    }
+
+    @Test
+    void everyCultiveraFluidHasAnimatedStillAndFlowVisuals() {
+        var full =
+                compiler(
+                                "1.20.1",
+                                Map.of(
+                                        "farmersdelight",
+                                        "1.3.4",
+                                        COOKERY,
+                                        "1.7.0-forge+mc1.20.1",
+                                        TAVERN,
+                                        "1.2.0-forge+mc1.20.1"))
+                        .plan;
+        var expected = new TreeSet<String>();
+        expected.add("ethanol");
+        full.liquids()
+                .keySet()
+                .forEach(
+                        id -> {
+                            if (id.startsWith("cvera:")) expected.add(id.substring(6));
+                        });
+        full.wines()
+                .values()
+                .forEach(
+                        wine -> {
+                            if (wine.fluid().startsWith("cvera:"))
+                                expected.add(wine.fluid().substring(6));
+                            if (wine.barrelProduct().startsWith("cvera:"))
+                                expected.add(wine.barrelProduct().substring(6));
+                        });
+        assertEquals(expected, FluidVisuals.all().keySet());
+        assertEquals(160, expected.size());
+        for (var path : expected) {
+            var visual = FluidVisuals.of(path);
+            assertTrue(visual.still().endsWith("_still"), path);
+            assertTrue(visual.flow().endsWith("_flow"), path);
+            assertNotEquals(visual.still(), visual.flow(), path);
+            assertEquals(0xFF, visual.tint() >>> 24, path);
+        }
     }
 }

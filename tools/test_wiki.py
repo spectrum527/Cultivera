@@ -16,7 +16,7 @@ def run(args):
     lib = require(
         args.wikiera
         or ROOT.parent
-        / f"WikiEra/src/{loader}/{mc}/build/libs/wikiera-{loader}-{mc}-3.2.5.jar"
+        / f"WikiEra/src/{loader}/{mc}/build/libs/wikiera-{loader}-{mc}-3.9.9.jar"
     )
     run_id = "wiki-" + uuid.uuid4().hex[:12]
     folder = ROOT / "build/machine-qa" / run_id

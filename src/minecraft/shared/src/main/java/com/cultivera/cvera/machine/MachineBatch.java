@@ -227,10 +227,8 @@ final class MachineBatch {
         if (level != null && level.getGameTime() - lastCue >= 10) {
             String sound =
                     switch (node.layout.path()) {
-                        case "electric_board" -> "chop";
-                        case "electric_pot", "porridge_cooker", "electric_skillet" -> "simmer";
-                        case "barrel", "iron_barrel" -> "seal";
-                        case "can_shaper", "juicer", "food_processor" -> "press";
+                        case "barrel" -> "seal";
+                        case "iron_barrel" -> "seal_iron";
                         default -> "";
                     };
             if (!sound.isEmpty()) {
@@ -471,6 +469,10 @@ final class MachineBatch {
             output.drain(output.amount(), false);
             output.fill(vintages[grade++], 1000 * node.batches, false);
             progress = 0;
+            if (grade >= node.mode + 1 && node.getLevel() != null) {
+                com.cultivera.cvera.KitchenSounds.play(
+                        node.getLevel(), node.getBlockPos(), "unseal");
+            }
         }
         node.status = MachineStatus.RUNNING;
         node.setChanged();
@@ -483,8 +485,12 @@ final class MachineBatch {
 
     void open() {
         if (!sealed() || grade == 0) return;
+        boolean manualOpen = !opened && grade < node.mode + 1;
         opened = true;
         progress = 0;
+        if (manualOpen && node.getLevel() != null) {
+            com.cultivera.cvera.KitchenSounds.play(node.getLevel(), node.getBlockPos(), "unseal");
+        }
         if (node.amount(1) == 0) {
             vintages = new String[0];
             grade = 0;

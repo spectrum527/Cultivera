@@ -5,7 +5,9 @@ from food_art import food, food_fluid, packaged
 import guide
 import hashlib
 import json
+import math
 import random
+import shutil
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageColor
@@ -413,27 +415,215 @@ for code, c in dict(
     item(code, c, label(code), produce(code))
 
 
+def _clamp(v, lo=0, hi=255):
+    return max(lo, min(hi, int(round(v))))
+
+
+def _lerp_rgb(a, b, t):
+    t = max(0.0, min(1.0, t))
+    return (
+        _clamp(a[0] + (b[0] - a[0]) * t),
+        _clamp(a[1] + (b[1] - a[1]) * t),
+        _clamp(a[2] + (b[2] - a[2]) * t),
+    )
+
+
+def _det_noise(x, y, seed):
+    h = (x * 374761393 + y * 668265263 + seed * 1442695041) & 0xFFFFFFFF
+    h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
+    h ^= h >> 16
+    return (h & 0xFFFF) / 65535.0
+
+
+def _write_mcmeta(png_path, frametime, interpolate=True):
+    meta = {"animation": {"frametime": frametime, "interpolate": interpolate}}
+    png_path.with_name(png_path.name + ".mcmeta").write_text(
+        json.dumps(meta, indent=2) + "\n", encoding="utf8"
+    )
+
+
+def animated_fluids():
+    """Author seamless 32-frame animated still (16x512) and flowing (32x1024) fluid strips."""
+    folder = assets / "textures/block/liquid"
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    frames = 32
+    ethanol_stops = [
+        colour("#285771"),
+        colour("#418399"),
+        colour("#61aabd"),
+        colour("#8bd9d9"),
+        colour("#cef9ed"),
+    ]
+
+    def ethanol_rgb(val):
+        u = max(0.0, min(1.0, val)) * (len(ethanol_stops) - 1)
+        idx = min(len(ethanol_stops) - 2, int(u))
+        return _lerp_rgb(ethanol_stops[idx], ethanol_stops[idx + 1], u - idx)
+
+    # Style specs: (seed, still_frametime, flow_frametime, base_alpha)
+    styles = {
+        "ethanol": (17, 2, 1, 224),
+        "juice": (31, 2, 1, 240),
+        "sauce": (47, 4, 3, 255),
+        "porridge": (61, 4, 3, 255),
+        "wine": (79, 2, 2, 236),
+        "mash": (97, 3, 2, 252),
+    }
+
+    # Pre-place subtle organic drifting flecks/bubbles for thick or fermenting archetypes.
+    def flecks(seed, count, period):
+        rng = random.Random(seed)
+        return [
+            (
+                rng.uniform(0, period),
+                rng.uniform(0, period),
+                rng.uniform(0, math.tau),
+                rng.choice((-1.0, 1.0)),
+                rng.choice((1, 2)),
+            )
+            for _ in range(count)
+        ]
+
+    for style, (seed, still_ft, flow_ft, alpha) in styles.items():
+        still = Image.new("RGBA", (16, 16 * frames))
+        still_flecks = flecks(seed + 500, 12 if style == "porridge" else 9, 16)
+        for f in range(frames):
+            phase = math.tau * f / frames
+            for y in range(16):
+                uy = math.tau * y / 16.0
+                for x in range(16):
+                    ux = math.tau * x / 16.0
+                    n = (_det_noise(x, y, seed) - 0.5) * 0.16
+                    if style == "ethanol":
+                        w = (
+                            0.48 * math.sin(ux + uy + phase)
+                            + 0.34 * math.cos(ux - 2.0 * uy - phase)
+                            + 0.18 * math.sin(2.0 * ux + uy + 2.0 * phase)
+                        )
+                        ridge = max(0.0, w - 0.55) / 0.45
+                        val = 0.50 + 0.36 * (w + n) + 0.18 * (ridge**1.4)
+                        rgb = ethanol_rgb(val)
+                        px_a = min(244, alpha + int(18 * ridge))
+                        still.putpixel((x, f * 16 + y), rgb + (px_a,))
+                        continue
+                    if style == "juice":
+                        w = (
+                            0.46 * math.sin(ux + uy + phase)
+                            + 0.34 * math.cos(2.0 * ux - uy - phase)
+                            + 0.20 * math.sin(ux - 2.0 * uy + phase)
+                        )
+                        caustic = 18.0 * (max(0.0, w - 0.42) / 0.58) ** 1.3
+                        lum = _clamp(210 + (w + n) * 44 + caustic, 158, 255)
+                    elif style == "wine":
+                        w = (
+                            0.50 * math.sin(ux + 0.6 * math.sin(uy + phase) + phase)
+                            + 0.32 * math.cos(ux - 2.0 * uy - phase)
+                            + 0.18 * math.sin(2.0 * (ux + uy) + phase)
+                        )
+                        shimmer = 22.0 * (max(0.0, w - 0.46) / 0.54) ** 1.3
+                        lum = _clamp(208 + (w + n) * 44 + shimmer, 156, 255)
+                    elif style == "sauce":
+                        w = (
+                            0.54 * math.sin(ux + math.sin(uy + phase) * 0.9 + phase)
+                            + 0.46 * math.cos(uy - ux + phase)
+                        )
+                        fleck = 0.0
+                        for fx, fy, fp, sign, _ in still_flecks:
+                            cx = (fx + 1.4 * math.sin(phase + fp)) % 16.0
+                            cy = (fy + 1.4 * math.cos(phase + fp)) % 16.0
+                            dx = min(abs(x - cx), 16.0 - abs(x - cx))
+                            dy = min(abs(y - cy), 16.0 - abs(y - cy))
+                            if dx < 1.15 and dy < 0.9:
+                                fleck += sign * 22.0
+                        lum = _clamp(212 + (w + n) * 38 + fleck, 156, 255)
+                    elif style == "porridge":
+                        w = (
+                            0.52 * math.sin(ux + phase) * math.cos(uy - phase)
+                            + 0.48 * math.cos(ux + uy + phase)
+                        )
+                        grain = 0.0
+                        for fx, fy, fp, sign, _ in still_flecks:
+                            cx = (fx + 1.0 * math.sin(phase + fp)) % 16.0
+                            cy = (fy + 1.0 * math.cos(phase + fp)) % 16.0
+                            dx = min(abs(x - cx), 16.0 - abs(x - cx))
+                            dy = min(abs(y - cy), 16.0 - abs(y - cy))
+                            dist = math.hypot(dx, dy)
+                            if dist < 1.1:
+                                grain += 24.0 if sign > 0 else -22.0
+                            elif dist < 1.6 and sign > 0:
+                                grain += 8.0
+                        lum = _clamp(216 + (w + n) * 32 + grain, 162, 255)
+                    else:  # mash: turbid grain brew with emerging fermentation bubbles
+                        w = (
+                            0.46 * math.sin(ux + uy + phase)
+                            + 0.34 * math.cos(2.0 * ux + uy - phase)
+                            + 0.20 * math.sin(uy - 2.0 * phase)
+                        )
+                        bubble = 0.0
+                        for fx, fy, fp, sign, _ in still_flecks:
+                            pulse = max(0.0, math.sin(phase + fp))
+                            if pulse < 0.2:
+                                continue
+                            dx = min(abs(x - fx), 16.0 - abs(x - fx))
+                            dy = min(abs(y - fy), 16.0 - abs(y - fy))
+                            d = math.hypot(dx, dy)
+                            if d < 1.2:
+                                bubble += (34.0 if sign > 0 else -20.0) * pulse
+                        lum = _clamp(206 + (w + n) * 38 + bubble, 154, 255)
+                    still.putpixel((x, f * 16 + y), (lum, lum, lum, alpha))
+        still_path = folder / f"{style}_still.png"
+        still.save(still_path)
+        _write_mcmeta(still_path, still_ft, True)
+
+        flow = Image.new("RGBA", (32, 32 * frames))
+        flow_flecks = flecks(seed + 900, 26 if style in ("porridge", "mash") else 18, 32)
+        for f in range(frames):
+            phase = math.tau * f / frames
+            shift_y = f  # 1 px per frame over 32 frames = seamless downward stream
+            for y in range(32):
+                sy = (y - shift_y) % 32
+                uy = math.tau * sy / 32.0
+                for x in range(32):
+                    ux = math.tau * x / 32.0
+                    n = (_det_noise(x, sy, seed + 100) - 0.5) * 0.16
+                    streak = (
+                        0.48 * math.sin(2.0 * ux + 1.15 * math.sin(uy))
+                        + 0.34 * math.cos(ux - 2.0 * uy + phase)
+                        + 0.18 * math.sin(4.0 * ux + uy)
+                    )
+                    if style == "ethanol":
+                        ridge = max(0.0, streak - 0.52) / 0.48
+                        val = 0.50 + 0.36 * (streak + n) + 0.18 * (ridge**1.4)
+                        rgb = ethanol_rgb(val)
+                        px_a = min(244, alpha + int(18 * ridge))
+                        flow.putpixel((x, f * 32 + y), rgb + (px_a,))
+                        continue
+                    if style in ("juice", "wine"):
+                        caustic = 20.0 * (max(0.0, streak - 0.44) / 0.56) ** 1.3
+                        lum = _clamp(208 + (streak + n) * 44 + caustic, 156, 255)
+                    else:
+                        fleck = 0.0
+                        for fx, fy, fp, sign, _ in flow_flecks:
+                            dx = min(abs(x - fx), 32.0 - abs(x - fx))
+                            dy = min(abs(sy - fy), 32.0 - abs(sy - fy))
+                            if dx < 1.2 and dy < 1.45:
+                                fleck += 22.0 if sign > 0 else -20.0
+                        base = 212 if style == "sauce" else 216 if style == "porridge" else 206
+                        lo = 156 if style != "mash" else 154
+                        lum = _clamp(base + (streak + n) * 38 + fleck, lo, 255)
+                    flow.putpixel((x, f * 32 + y), (lum, lum, lum, alpha))
+        flow_path = folder / f"{style}_flow.png"
+        flow.save(flow_path)
+        _write_mcmeta(flow_path, flow_ft, True)
+
+
 def liquid(path, c, e, shade):
     if not path.startswith("cvera:"):
         return
     path = path[6:]
     loc("fluid.cvera." + path.replace("/", "."), c, e)
-    img = start()
-    rng = random.Random(path)
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), colour(shade, rng.randrange(-11, 12)) + (255,))
-    if path.startswith(("juice/", "sauce/", "porridge/")):
-        # A few connected glints in juice, larger flecks of pulp or grain in thick foods.
-        d = ImageDraw.Draw(img)
-        clear = path.startswith("juice/")
-        for _ in range(5 if clear else 14):
-            x, y = rng.randrange(14), rng.randrange(15)
-            tone = rng.choice((-18, 20, 27) if clear else (-36, -26, 32, 42))
-            d.line((x, y, x + 1, y), colour(shade, tone))
-            if not clear:
-                d.point((x + 1, y + 1), colour(shade, tone // 2))
-    sprite("block/liquid/" + path, img)
 
 
 def ethanol():
@@ -456,10 +646,14 @@ def ethanol():
     save("blockstates/ethanol", {"variants": {"": {"model": "cvera:block/ethanol"}}})
     save(
         "models/block/ethanol",
-        {"parent": "minecraft:block/block", "textures": {"particle": "cvera:block/liquid/ethanol"}},
+        {
+            "parent": "minecraft:block/block",
+            "textures": {"particle": "cvera:block/liquid/ethanol_still"},
+        },
     )
 
 
+animated_fluids()
 ethanol()
 
 

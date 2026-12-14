@@ -24,7 +24,7 @@ TARGETS = {
 
 def inspect(mc):
     loader, version, fd = TARGETS[mc]
-    jar = ROOT / "src" / loader / mc / "build/libs" / f"cvera-{loader}-{mc}-3.2.5.jar"
+    jar = ROOT / "src" / loader / mc / "build/libs" / f"cvera-{loader}-{mc}-3.9.9.jar"
     metadata = "META-INF/" + ("neoforge." if loader == "neoforge" else "") + "mods.toml"
     with zipfile.ZipFile(jar) as archive:
         names = archive.namelist()
@@ -170,7 +170,7 @@ def inspect(mc):
         text = archive.read(metadata).decode()
         # These metadata files use one simple key=value pair per line (Python 3.9+).
         header, *parts = text.split("[[dependencies.cvera]]")
-        assert 'modId="cvera"' in header and 'version="3.2.5"' in header
+        assert 'modId="cvera"' in header and 'version="3.9.9"' in header
         deps = {}
         for section in parts:
             fields = dict(line.split("=", 1) for line in section.splitlines() if "=" in line)
@@ -212,7 +212,7 @@ def inspect(mc):
     print(mc, jar.name, hashlib.sha256(jar.read_bytes()).hexdigest(), flush=True)
     return [
         jar,
-        ROOT / ".deps" / f"mhera-{loader}-{mc}-3.2.5.jar",
+        ROOT / ".deps" / f"mhera-{loader}-{mc}-3.9.9.jar",
     ] + ([ROOT / ".deps" / f"FarmersDelight-{mc}-{fd}.jar"] if fd else [])
 
 

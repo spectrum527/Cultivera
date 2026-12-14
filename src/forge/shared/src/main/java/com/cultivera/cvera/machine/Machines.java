@@ -36,13 +36,25 @@ public final class Machines {
         DeferredRegister<MenuType<?>> menus =
                 DeferredRegister.create(ForgeRegistries.MENU_TYPES, "cvera");
         for (var layout : MachineLayout.all().values()) {
+            boolean wood = layout.path().equals("barrel");
             var b =
                     blocks.register(
                             layout.path(),
                             () ->
                                     new MachineBlock(
-                                            com.machinera.mhera.forge.ForgeVersion
-                                                    .metalProperties(),
+                                            (wood
+                                                            ? com.machinera.mhera.forge.ForgeVersion
+                                                                    .woodProperties()
+                                                                    .strength(2.5f)
+                                                            : com.machinera.mhera.forge.ForgeVersion
+                                                                    .metalProperties()
+                                                                    .strength(3.5f))
+                                                    .sound(
+                                                            wood
+                                                                    ? net.minecraft.world.level
+                                                                            .block.SoundType.WOOD
+                                                                    : net.minecraft.world.level
+                                                                            .block.SoundType.METAL),
                                             layout));
             BLOCKS.put(layout.path(), b);
             ITEMS.add(

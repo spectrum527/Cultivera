@@ -29,7 +29,7 @@ spotless {
 def python = providers.gradleProperty('cvera.python').getOrElse('python3')
 ext.catalogDir = layout.buildDirectory.dir('generated/catalog')
 tasks.register('generateCatalog', Exec) {
-    inputs.files(fileTree('src/datagen'), file('tools/catalog_data.py'), file('tools/generate_catalog.py'))
+    inputs.files(fileTree('src/datagen'), file('tools/catalog_data.py'), file('tools/fluid_palette.py'), file('tools/generate_catalog.py'))
     def qa = providers.gradleProperty('cvera.qa').getOrElse('false').toBoolean()
     def qaProviders = fileTree('src/qa/shared/src/main/resources/META-INF/services')
     inputs.property('qa', qa)
