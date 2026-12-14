@@ -19,6 +19,14 @@ public final class BaseTests {
         BaseChecks.run(helper);
     }
 
+    static int offerEnergy(MachineNode node, boolean simulate) {
+        var side =
+                net.minecraft.core.Direction.valueOf(
+                        node.energyPorts().inputs().iterator().next().name());
+        var port = com.machinera.mhera.access.MachinePorts.energy(node, side);
+        return port.receiveEnergy(10000, simulate);
+    }
+
     static void platform(ServerLevel world, MachineNode barrel, BlockPos pos) {
         var player =
                 net.neoforged.neoforge.common.util.FakePlayerFactory.get(

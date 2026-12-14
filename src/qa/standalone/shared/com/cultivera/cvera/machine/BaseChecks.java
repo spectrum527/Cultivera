@@ -66,6 +66,71 @@ final class BaseChecks {
                 .info("CVERA ETHANOL OK 999/1000 mB, retained wine, generator and empty bucket");
     }
 
+    private static void checkSingleUseBattery(ServerLevel world, BlockPos pos) {
+        var cell = WorkshopPlatform.itemStack("mhera:single_use_battery", 2);
+        for (int scenario = 0; scenario < 4; scenario++) {
+            var node = machine(world, pos, "juicer");
+            int slot = node.layout.battery();
+            try {
+                test(node.maxReceive() == 4096, "Juicer port allowance");
+                test(
+                        BaseTests.offerEnergy(node, true) == 4096 && node.feStored() == 0,
+                        "Port preview");
+                for (var side : Direction.values())
+                    test(
+                            !node.itemPort(side, slot, true) && !node.itemPort(side, slot, false),
+                            "Material route exposed battery slot");
+                if (scenario == 3) {
+                    var battery = WorkshopPlatform.itemStack("mhera:re_battery", 1);
+                    test(
+                            com.machinera.mhera.power.FeItems.charge(battery, 400) == 400
+                                    && node.put(slot, battery).isEmpty(),
+                            "Charged battery insertion");
+                    node.advance(world, 1);
+                    test(
+                            node.feStored() == 400
+                                    && BaseTests.offerEnergy(node, false) == 3696
+                                    && node.feStored() == 4096,
+                            "Item and native port exceeded shared allowance");
+                    continue;
+                }
+                if (scenario == 1) {
+                    test(BaseTests.offerEnergy(node, false) == 4096, "Shared port limit");
+                } else if (scenario == 2) {
+                    node.energy.restore(node.feCapacity() - 4799);
+                }
+                long before = node.feStored();
+                var remaining = node.put(slot, cell);
+                test(
+                        remaining.getCount() == 1 && node.item(slot).getCount() == 1,
+                        "One cell per slot");
+                node.advance(world, 1);
+                if (scenario == 0) {
+                    test(
+                            node.feStored() == 4800 && node.item(slot).isEmpty(),
+                            "Whole cell delivery");
+                    test(BaseTests.offerEnergy(node, true) == 0, "Cell reserved the tick input");
+                    test(node.put(slot, remaining).isEmpty(), "Second battery insertion");
+                    node.advance(world, 1);
+                    node.advance(world, 2);
+                    test(
+                            node.feStored() == 4800 && node.item(slot).getCount() == 1,
+                            "Duplicate battery debit");
+                } else {
+                    test(
+                            node.feStored() == before && node.item(slot).getCount() == 1,
+                            "Rejected cell consumed");
+                }
+            } finally {
+                node.inventory.clearContent();
+                world.removeBlock(pos, false);
+            }
+        }
+        LogUtils.getLogger()
+                .info(
+                        "CVERA CELL OK 4800 FE atomically, 400 + 3696 FE/t shared, 4799 FE room rejected");
+    }
+
     static void run(GameTestHelper helper) {
         var world = helper.getLevel();
         var at = helper.absolutePos(BlockPos.ZERO);
@@ -83,6 +148,7 @@ final class BaseChecks {
                 "Invisible recipe");
         for (var p : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(9, 6, 9)))
             if (!world.isEmptyBlock(p)) world.removeBlock(p, false);
+        checkSingleUseBattery(world, pos);
         FarmChecks.check(world, pos);
         boolean culture = Catalogs.modules().enabled("ecera");
         test(

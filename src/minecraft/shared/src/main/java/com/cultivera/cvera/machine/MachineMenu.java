@@ -90,6 +90,8 @@ public final class MachineMenu extends AbstractContainerMenu {
                             if (spec.output() || spec.role().equals("holding") || !isActive())
                                 return false;
                             if (owner != null) return owner.accepts(slot, stack);
+                            if (spec.role().equals("battery"))
+                                return com.machinera.mhera.power.FeItems.canDischarge(stack);
                             if (spec.power()) return true;
                             return !locked(index) || MachineHost.same(getItem(), stack);
                         }

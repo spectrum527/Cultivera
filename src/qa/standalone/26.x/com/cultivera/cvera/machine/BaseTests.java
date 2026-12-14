@@ -42,6 +42,18 @@ public final class BaseTests {
                         new TestData<>(environment, Identifier.parse("cvera:farm"), 150, 0, true)));
     }
 
+    static int offerEnergy(MachineNode node, boolean simulate) {
+        var side =
+                net.minecraft.core.Direction.valueOf(
+                        node.energyPorts().inputs().iterator().next().name());
+        var port = com.machinera.mhera.access.MachinePorts.energy(node, side);
+        try (var tx = Transaction.openRoot()) {
+            int n = port.insert(10000, tx);
+            if (!simulate) tx.commit();
+            return n;
+        }
+    }
+
     static void platform(ServerLevel world, MachineNode barrel, BlockPos pos) {
         for (var path : java.util.List.of("porridge_cooker", "food_processor", "juicer")) {
             var recipe =

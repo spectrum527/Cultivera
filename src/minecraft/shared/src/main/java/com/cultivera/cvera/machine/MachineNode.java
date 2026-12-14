@@ -17,7 +17,7 @@ import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.power.EraMachineSupport;
 import com.machinera.mhera.power.EuBuffer;
-import com.machinera.mhera.power.EuItems;
+import com.machinera.mhera.power.FeItems;
 import com.machinera.mhera.power.WorldPowerPort;
 import com.machinera.mhera.world.MachineAutomation;
 import java.util.ArrayList;
@@ -252,17 +252,20 @@ public final class MachineNode extends MachineHost
     @Override
     public long receiveFe(long offered, boolean simulate) {
         if (offered <= 0 || !electrical() || isRemoved()) return 0;
-        long allowed = Math.min(offered, maxReceive());
+        // FeTransfer has already reserved the shared port allowance. The battery
+        // slot can instead reserve one whole disposable cell in a single step.
         long cap = capacity();
-        if (simulate) return Math.min(allowed, energy.space(cap));
-        long moved = energy.receive(allowed, cap);
+        if (simulate) return Math.min(offered, energy.space(cap));
+        long moved = energy.receive(offered, cap);
         if (moved > 0) setChanged();
         return moved;
     }
 
     @Override
     public double receive(double offered) {
-        return Double.isFinite(offered) ? receiveFe((long) offered, false) : 0;
+        return Double.isFinite(offered)
+                ? receiveFe(Math.min((long) offered, maxReceive()), false)
+                : 0;
     }
 
     @Override
@@ -449,7 +452,7 @@ public final class MachineNode extends MachineHost
         if (spec.output() || spec.role().equals("holding")) return false;
         if (batch.locksItem(slot) && !same(stack, inventory.getItem(slot))) return false;
         return switch (spec.role()) {
-            case "battery" -> EuItems.canDischarge(stack, Integer.MAX_VALUE);
+            case "battery" -> FeItems.canDischarge(stack);
             case "upgrade" -> upgrade(stack);
             case "dish" ->
                     batch.dish.isEmpty()
