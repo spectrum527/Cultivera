@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: spectrum527/Machinera
-          ref: 36cdf4091eeccb100fc69f57d8a701a7e33d0d59
+          ref: 4bea2e2a93c6c37c44a8e5669752ec4d7294b281
           path: build/dependencies/Machinera
           persist-credentials: false
       - name: Build the Wikiera API
@@ -46,6 +46,8 @@ jobs:
           sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
           ./gradlew :common:jar
           echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.0.0.jar" >> "$GITHUB_ENV"
+      - name: Stage verified Modrinth dependencies for all targets
+        run: python3 build/dependencies/Machinera/tools/qa/stage_modrinth.py --github
       - name: Build Machinera
         working-directory: build/dependencies/Machinera
         run: |
