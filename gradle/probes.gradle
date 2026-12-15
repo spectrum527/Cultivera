@@ -33,7 +33,7 @@ repositories {
         forRepository {
             maven {
                 name = 'CultiveraProbeApi'
-                url = 'https://api.modrinth.com/maven'
+                url = providers.environmentVariable('ERA_MODRINTH_MAVEN').getOrElse('https://api.modrinth.com/maven')
                 metadataSources { artifact() }
             }
         }
