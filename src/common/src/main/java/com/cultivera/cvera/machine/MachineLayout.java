@@ -20,7 +20,21 @@ public record MachineLayout(
         List<Area> gauges,
         List<Tank> tanks,
         int battery) {
+    private static final Map<String, List<Box>> OUTLINES = new LinkedHashMap<>();
     private static final Map<String, MachineLayout> ALL = read();
+
+    /** A north-facing part in native block model coordinates. */
+    public record Box(int x, int y, int z, int endX, int endY, int endZ) {
+        /** Rotate a part clockwise about the block center. */
+        public Box clockwise() {
+            return new Box(16 - endZ, y, x, 16 - z, endY, endX);
+        }
+    }
+
+    /** An empty outline uses the full block. */
+    public List<Box> outline() {
+        return OUTLINES.getOrDefault(path, List.of());
+    }
 
     /** The first inventory slot is the first 16px icon inside its 18px well. */
     public record Slot(String role, int x, int y) {
@@ -97,6 +111,19 @@ public record MachineLayout(
         return battery < 0 ? size() : battery;
     }
 
+    /** Physical positions of a material group in the same order as the menu and ports. */
+    public List<Integer> group(String role) {
+        return java.util.stream.IntStream.range(0, materials())
+                .filter(i -> slots.get(i).role().equals(role))
+                .boxed()
+                .toList();
+    }
+
+    /** A recipe browser is opt-in through the panel layout. */
+    public boolean hasPresets() {
+        return gauges.stream().anyMatch(a -> a.role().equals("presets"));
+    }
+
     /** True for machines that may only draw power through a paired base. */
     public boolean kitchen() {
         return path.startsWith("electric_");
@@ -129,6 +156,21 @@ public record MachineLayout(
             for (var entry : JsonParser.parseReader(reader).getAsJsonObject().entrySet()) {
                 var path = entry.getKey();
                 JsonObject data = entry.getValue().getAsJsonObject();
+                if (data.has("outline")) {
+                    var boxes = new ArrayList<Box>();
+                    for (var raw : data.getAsJsonArray("outline")) {
+                        var b = raw.getAsJsonArray();
+                        boxes.add(
+                                new Box(
+                                        b.get(0).getAsInt(),
+                                        b.get(1).getAsInt(),
+                                        b.get(2).getAsInt(),
+                                        b.get(3).getAsInt(),
+                                        b.get(4).getAsInt(),
+                                        b.get(5).getAsInt()));
+                    }
+                    OUTLINES.put(path, List.copyOf(boxes));
+                }
                 var size = data.getAsJsonArray("size");
                 List<Slot> slots = new ArrayList<>();
                 List<Area> areas = new ArrayList<>();
@@ -158,7 +200,7 @@ public record MachineLayout(
                                     raw.get("h").getAsInt());
                     areas.add(area);
                     if (switch (role) {
-                        case "status", "energy", "progress", "rounds", "dock" -> true;
+                        case "status", "energy", "progress", "rounds", "dock", "presets" -> true;
                         default -> false;
                     }) continue;
                     boolean input =

@@ -121,8 +121,10 @@ def run(
             markers.append("CVERA PROBE OK")
         if "curios" in flags:
             markers.append("CVERA CURIOS PASS")
+            if client and "CVERA_PROBE_CAPTURE" not in env:
+                markers.append("CVERA FLASK CAPTURE OK")
         if not client and "ecolera" in flags:
-            markers.append("CVERA CULTURE PASS")
+            markers.extend(["CVERA CULTURE PASS", "CVERA FERMENTER PASS"])
         diagnostics = [line for line in lines if "/ERROR]" in line or "/FATAL]" in line]
         # TOP logs its first config file creation at FATAL on some loaders.
         notice = (

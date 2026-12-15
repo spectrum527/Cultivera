@@ -12,6 +12,14 @@ abstract class MachineKeys extends AuthoredScreen<MachineMenu> {
 
     abstract boolean machineKey(int key, int modifiers);
 
+    abstract void drawIcons(PresetPanel.Painter painter);
+
+    @Override
+    protected void extractLabels(
+            net.minecraft.client.gui.GuiGraphicsExtractor graphics, int x, int y) {
+        drawIcons(graphics::fakeItem);
+    }
+
     @Override
     protected boolean panelKeyPressed(net.minecraft.client.input.KeyEvent event) {
         return machineKey(event.key(), event.modifiers()) || super.panelKeyPressed(event);

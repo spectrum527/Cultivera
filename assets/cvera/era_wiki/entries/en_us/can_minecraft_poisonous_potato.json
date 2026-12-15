@@ -23,11 +23,11 @@
         },
         {
           "type": "paragraph",
-          "text": "It also turns up occasionally in shipwreck supply, mineshaft, dungeon, and woodland mansion chests."
+          "text": "It also turns up occasionally in shipwreck supply and mineshaft chests, as well as in dungeons and woodland mansions."
         },
         {
           "type": "paragraph",
-          "text": "You can also turn the same ingredient into §<link;cvera:bottle_juice_minecraft_poisonous_potato#overview;Poisonous Potato Juice> and §<link;cvera:bottle_sauce_minecraft_poisonous_potato#overview;Poisonous Potato Purée>."
+          "text": "The same ingredient can also be turned into §<link;cvera:bottle_juice_minecraft_poisonous_potato#overview;Poisonous Potato Juice> and §<link;cvera:bottle_sauce_minecraft_poisonous_potato#overview;Poisonous Potato Purée>."
         }
       ]
     },
@@ -41,7 +41,7 @@
         },
         {
           "type": "paragraph",
-          "text": "You can eat this even at full hunger to top up saturation or trigger its effect. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
+          "text": "You can eat this even at full hunger to top up saturation, though its drawback still applies. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
         }
       ]
     }

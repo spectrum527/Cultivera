@@ -29,15 +29,20 @@ configurations {
     }
 }
 def provided = providers.gradleProperty('cvera.curios')
+def accepted = [(pins[0]): pins[1]]
 if (!provided.isPresent()) {
     dependencies.add('curiosApi', "maven.modrinth:curios:${pins[0]}")
     configurations.compileOnly.extendsFrom(configurations.curiosApi)
+} else if (project.name == '1.21.1') {
+    // Permit 9.6.1 for integration tests while compiling release builds against 9.6.0.
+    accepted['8lywiRts'] = '84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b'
 }
 tasks.named('verifyMods') {
     doLast {
         def jar = provided.isPresent() ? rootProject.file(provided.get()) : configurations.curiosApi.singleFile
         def sha = MessageDigest.getInstance('SHA-256').digest(jar.bytes).encodeHex().toString()
-        if (sha != pins[1]) throw new GradleException("Expected Curios ${pins[0]} for ${project.name}, got ${jar.name} with SHA-256 $sha")
-        logger.lifecycle("${project.name} Curios ${pins[0]} ${provided.isPresent() ? 'enabled' : 'compile only'} $sha")
+        def build = accepted.find { id, checksum -> checksum == sha }?.key
+        if (!build) throw new GradleException("Expected Curios ${accepted.keySet()} for ${project.name}, got ${jar.name} with SHA-256 $sha")
+        logger.lifecycle("${project.name} Curios ${build} ${provided.isPresent() ? 'enabled' : 'compile only'} $sha")
     }
 }

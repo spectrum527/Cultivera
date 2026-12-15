@@ -9,11 +9,25 @@ import org.junit.jupiter.api.Test;
 
 class MachineKernelTest {
     @Test
+    void applianceOutlinesTurnWithTheirFronts() {
+        var corner = new MachineLayout.Box(1, 0, 2, 4, 3, 8);
+        assertEquals(new MachineLayout.Box(8, 0, 1, 14, 3, 4), corner.clockwise());
+        for (var path : java.util.List.of("electric_board", "electric_pot", "electric_skillet")) {
+            var boxes = MachineLayout.get(path).outline();
+            assertFalse(boxes.isEmpty());
+            for (var box : boxes)
+                assertEquals(box, box.clockwise().clockwise().clockwise().clockwise());
+        }
+        assertTrue(MachineLayout.get("kitchen_base").outline().isEmpty());
+    }
+
+    @Test
     void everyLayoutHasOneInventoryAndNoOverlappingSlots() {
         assertEquals(14, MachineLayout.all().size());
         for (var layout : MachineLayout.all().values()) {
             var slots = layout.slots();
-            assertEquals(176, layout.width());
+            assertEquals(layout.path().equals("electric_pot"), layout.hasPresets());
+            assertEquals(layout.hasPresets() ? 264 : 176, layout.width());
             assertEquals(layout.path().equals("electric_pot") ? 216 : 192, layout.height());
             assertEquals(layout.path().contains("barrel"), layout.passive());
             for (int i = 0; i < slots.size(); i++) {

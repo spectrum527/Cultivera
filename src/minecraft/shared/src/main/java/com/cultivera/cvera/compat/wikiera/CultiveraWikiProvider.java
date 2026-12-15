@@ -1,5 +1,6 @@
 package com.cultivera.cvera.compat.wikiera;
 
+import com.cultivera.cvera.catalog.CatalogSnapshot;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.google.gson.JsonParser;
 import com.wikiera.core.api.EraWikiProvider;
@@ -16,6 +17,19 @@ import java.util.List;
  */
 public final class CultiveraWikiProvider implements EraWikiProvider {
     private static final String ROOT = "/assets/cvera/era_wiki/conditional/";
+
+    private CatalogSnapshot observed;
+    private long revision;
+
+    /** Refresh conditional pages when a new client catalog arrives, including after a reload. */
+    public synchronized long contentRevision() {
+        var current = Catalogs.client();
+        if (observed != current) {
+            observed = current;
+            revision++;
+        }
+        return revision;
+    }
 
     @Override
     public void register(WikiBuilder builder) {

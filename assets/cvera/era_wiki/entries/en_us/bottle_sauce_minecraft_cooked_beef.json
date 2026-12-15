@@ -34,7 +34,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bottle the liquid in a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or using the filling mode of a §<link;mhera:canner#overview;Canning Machine>; finishing it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
+          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle the liquid; finishing it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
         }
       ]
     },
@@ -44,11 +44,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "With Farmer's Delight installed, combine 250 mB of this purée with 1 §<link;cvera:corn#overview;Corn> and 1 wheat dough in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to make 2 §<link;cvera:corn_beef_patty_mix#overview;Corn Beef Patty Mix>."
+          "text": "With Farmer's Delight installed, combine 250 mB of this purée with 1 §<link;cvera:corn#overview;Corn> and 1 wheat dough in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to make 2 portions of §<link;cvera:corn_beef_patty_mix#overview;Corn Beef Patty Mix>."
         },
         {
           "type": "paragraph",
-          "text": "You can also turn the same ingredient into §<link;cvera:can_minecraft_cooked_beef#overview;Canned Cooked Beef>."
+          "text": "The same ingredient can also be turned into §<link;cvera:can_minecraft_cooked_beef#overview;Canned Cooked Beef>."
         }
       ]
     }

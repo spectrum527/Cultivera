@@ -4,8 +4,8 @@ MILESTONES = [
     (
         "root",
         "grape_seeds",
-        "第一畦",
-        "First planting",
+        "农厨纪元",
+        "Cultivera",
         "从野株或学徒农民处取得任意一种种子",
         "Collect seeds from a wild plant or an apprentice farmer.",
     ),
@@ -84,6 +84,7 @@ def generate(save, rows, loc, zh, en):
         "缺少依赖，物料已封存",
         "Missing dependency, contents isolated",
     )
+    loc("tag.item.mhera.exclude_from_food_canning", "不可重复装罐的食品", "Foods Excluded from Tin Canning")
     for key, value in {
         "can_casings": "可压罐的金属外壳",
         "soil_nutrients": "育肥机有机料",

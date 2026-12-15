@@ -13,6 +13,10 @@ import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe;
 final class RecipeOps {
     private RecipeOps() {}
 
+    static ItemStack preview(Recipe<?> recipe, Level level) {
+        return recipe.getResultItem();
+    }
+
     static <I extends Container> ItemStack assemble(Recipe<I> recipe, I input, Level level) {
         return recipe.assemble(input);
     }

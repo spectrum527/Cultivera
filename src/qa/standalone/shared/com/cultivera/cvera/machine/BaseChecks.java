@@ -62,6 +62,8 @@ final class BaseChecks {
                 "Generator did not receive a full bucket or return the empty bucket");
         player.setItemInHand(hand, ItemStack.EMPTY);
         FarmChecks.chestLoot(world, pos, player);
+        ServingChecks.run(world, pos, player);
+        FermenterChecks.run(world, pos.south(), player);
         LogUtils.getLogger()
                 .info("CVERA ETHANOL OK 999/1000 mB, retained wine, generator and empty bucket");
     }

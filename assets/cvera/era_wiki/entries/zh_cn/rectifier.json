@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "不同的酒出醇率各不相同，比如每 250 mB 红葡萄酒能提炼 40 mB 乙醇，高粱烧则能提炼 100 mB。不论标准还是典藏，同种酒的乙醇产量都一样，提高品质只会延长喝下去的增益时间，所以打算做燃料的酒酿完第一轮就行。高粱和玉米酿出的酒醪不能直接精馏，要先经过§<link;cvera:distiller#overview;蒸馏机>。"
+          "text": "不同的酒能提炼出的乙醇量各不相同，比如每 250 mB 红葡萄酒能提炼 40 mB 乙醇，高粱烧则能提炼 100 mB。不论标准还是典藏，同种酒的乙醇产量都一样，提高品质只会延长喝下去的增益时间，所以打算做燃料的酒酿完第一轮就行。高粱和玉米酿出的酒醪不能直接精馏，要先经过§<link;cvera:distiller#overview;蒸馏机>。"
         },
         {
           "type": "paragraph",
@@ -36,7 +36,7 @@
         },
         {
           "type": "paragraph",
-          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和§<link;mhera:transformer_upgrade#overview;I/O升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。每片 I/O升级将输入上限提高至原来的 4 倍，最多 4 片。每片储能升级增加 40,000 FE。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），流体接口也能装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>与§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
+          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和 §<link;mhera:transformer_upgrade#overview;I/O升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。每片 I/O升级会把输入上限提高至原来的 4 倍（最多 4 片），储能升级每片增加 40,000 FE。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），流体接口还可以安装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>和§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
         }
       ]
     },

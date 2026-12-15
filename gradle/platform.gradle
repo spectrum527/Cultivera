@@ -15,6 +15,7 @@ base.archivesName = "cvera-$target"
     sourceSets.main.resources.srcDir(rootProject.file("src/$dir/src/main/resources"))
 }
 if (!modern) sourceSets.main.java.srcDir rootProject.file('src/minecraft/pre-26/src/main/java')
+if (mc in ['1.20.1', '1.21.1']) sourceSets.main.java.srcDir rootProject.file('src/minecraft/gui-graphics/src/main/java')
 if (modern) {
     sourceSets.main.java.srcDir rootProject.file('src/neoforge/26.x/src/main/java')
     sourceSets.main.resources.srcDir rootProject.file('src/neoforge/26.x/src/main/resources')
@@ -66,6 +67,8 @@ def required = [
     mhera: new File(libs, "mhera-${target}-${mh}.jar")
 ]
 def optional = ['cookery','tavern','ecolera','curios','jei','emi','jade','wthit','badpackets','top','wikiera']
+// Test against a supplied AppleSkin 2.x (Forge) or 3.x (1.21.1) JAR only on request.
+if (!modern && providers.gradleProperty('cvera.qa').getOrElse('false').toBoolean()) optional.add('appleskin')
 def mods = [:] + required
 if (fd) mods.farmersdelight = new File(cache, "FarmersDelight-${mc}-${fd}.jar")
 optional.each { key ->
@@ -147,13 +150,18 @@ if (providers.gradleProperty('cvera.qa').map { it.toBoolean() }.getOrElse(false)
     if (modern || omitted == 'farmersdelight') {
         // These fixtures contain no kitchen bytecode and run on all five platforms.
         def support = modern ? '26.x' : forge ? 'forge' : '1.21.1'
-        for (def dir : ['shared',support,modern ? mc : 'legacy'])
+        if (mods.containsKey('appleskin')) sourceSets.main.java.srcDir rootProject.file("src/qa/appleskin/$platform")
+        def fermenter = mods.containsKey('ecolera') && omitted != 'ecolera' ? 'ecolera' : 'without-ecolera'
+        for (def dir : ['shared',support,modern ? mc : 'legacy',fermenter])
             sourceSets.main.java.srcDir rootProject.file("src/qa/standalone/$dir")
         def structures = forge ? "forge/shared" : "neoforge/1.21.1"
         sourceSets.main.resources.srcDir rootProject.file("src/qa/$structures/src/main/resources")
         tasks.named("compileJava") {
             source(rootProject.fileTree("src/qa/shared/src/main/java") {
                 include '**/FarmChecks.java', '**/WorkshopExtension.java'
+            })
+            source(rootProject.fileTree("src/qa/$platform/shared/src/main/java") {
+                include '**/CropGrowthProbe.java'
             })
             source(rootProject.fileTree('src/qa/optional/shared/src/main/java') {
                 include '**/HeadProbe.java', '**/FlaskProbe.java'

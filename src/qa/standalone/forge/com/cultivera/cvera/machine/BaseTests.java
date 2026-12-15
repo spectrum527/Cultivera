@@ -19,6 +19,18 @@ public final class BaseTests {
         BaseChecks.run(helper);
     }
 
+    static void nutrition(
+            net.minecraft.world.item.ItemStack stack, int hunger, int tenths, boolean always) {
+        var p = stack.getFoodProperties(null);
+        FarmChecks.test(
+                stack.isEdible()
+                        && p != null
+                        && p.getNutrition() == hunger
+                        && Math.abs(p.getSaturationModifier() * hunger * 2 - tenths / 10f) < .001
+                        && p.canAlwaysEat() == always,
+                "Forge food properties " + stack);
+    }
+
     static int offerEnergy(MachineNode node, boolean simulate) {
         var side =
                 net.minecraft.core.Direction.valueOf(

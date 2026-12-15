@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bottle the liquid in a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or using the filling mode of a §<link;mhera:canner#overview;Canning Machine>; finishing it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
+          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle the liquid; finishing it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
         }
       ]
     },
@@ -45,7 +45,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "You can also turn the same ingredient into §<link;cvera:can_farmersdelight_smoked_ham#overview;Canned Smoked Ham (Farmer's Delight)>."
+          "text": "The same ingredient can also be turned into §<link;cvera:can_farmersdelight_smoked_ham#overview;Canned Smoked Ham (Farmer's Delight)>."
         }
       ]
     }

@@ -68,6 +68,10 @@ final class MachineBatch {
         return (slots & (1 << slot)) != 0;
     }
 
+    int reserved(int slot) {
+        return SaveTags.getInt(signature, "take" + slot);
+    }
+
     boolean locksTank(int tank) {
         return (tanks & (1 << tank)) != 0;
     }
@@ -108,7 +112,11 @@ final class MachineBatch {
         generation = current;
         changed = false;
         registry = MachineRecipes.forLayout(node.layout);
-        var plan = registry.resolve(node.input);
+        var selected = node.selectedPreset();
+        var plan =
+                !node.preset
+                        ? registry.resolve(node.input)
+                        : selected == null ? null : selected.resolve(node, registry);
         if (plan != null && !node.filter.isEmpty() && !node.filter.equals(plan.id)) plan = null;
         if (plan != null
                 && (!requirements(plan) || node.layout.passive() != !plan.vintages.isEmpty()))
@@ -150,6 +158,7 @@ final class MachineBatch {
     private CompoundTag fingerprint(MachinePlan p) {
         var key = new CompoundTag();
         key.putString("recipe", p.id);
+        if (node.preset) key.putBoolean("preset", true);
         if (!p.owner.isEmpty()) key.putString("provider", p.owner);
         key.putInt("ticks", p.ticks);
         key.putInt("power", p.power);
@@ -183,6 +192,7 @@ final class MachineBatch {
     private void reserve(MachinePlan plan, ProcessingUpgrades.Stats stats, MachineNode power) {
         signature = fingerprint(plan);
         for (int slot : plan.inputs.keySet()) slots |= 1 << slot;
+        if (node.preset && !plan.dish.isEmpty()) slots |= 1 << node.vesselSlot;
         for (int tank : plan.drains.keySet()) tanks |= 1 << tank;
         duration = stats.duration();
         draw = stats.energyPerTick();
@@ -248,7 +258,7 @@ final class MachineBatch {
 
     boolean run(MachineNode power, long current) {
         if (sealed()) return age();
-        if (node.layout.path().equals("electric_pot")) serve();
+        if (node.holdingSlot >= 0) serve();
         if (generation != current || registry != MachineRecipes.forLayout(node.layout)) dirty();
         if (blocked) {
             node.status = MachineStatus.BLOCKED;
@@ -273,6 +283,18 @@ final class MachineBatch {
                 return false;
             }
             if (!busy() || recheck) {
+                if (node.preset && !plan.dish.isEmpty()) {
+                    var vessel = node.inventory.getItem(node.vesselSlot);
+                    int servings =
+                            plan.outputs.stream()
+                                    .filter(o -> o.role().equals("holding"))
+                                    .mapToInt(o -> o.stack().getCount())
+                                    .sum();
+                    if (!MachineHost.same(vessel, plan.dish) || vessel.getCount() < servings) {
+                        node.status = MachineStatus.NEED_DISH;
+                        return false;
+                    }
+                }
                 if (stage(plan, false) == null) {
                     blocked = true;
                     node.status = MachineStatus.BLOCKED;
@@ -314,7 +336,7 @@ final class MachineBatch {
                             || !permit(plan)) break;
                 } while (remaining > 0);
                 cancel();
-                if (node.layout.path().equals("electric_pot")) serve();
+                if (node.holdingSlot >= 0) serve();
             }
             return true;
         } catch (RuntimeException | LinkageError error) {
@@ -344,8 +366,9 @@ final class MachineBatch {
         }
         for (var out : plan.outputs) {
             if (out.role().equals("holding")) {
-                if (!node.layout.path().equals("electric_pot")
-                        || !change.items[6].isEmpty() && !sameDish(dish, plan.dish)) return null;
+                if (node.holdingSlot < 0
+                        || !change.items[node.holdingSlot].isEmpty() && !sameDish(dish, plan.dish))
+                    return null;
                 change.serving = plan.dish.copy();
             }
             if (commit
@@ -354,7 +377,7 @@ final class MachineBatch {
             if (!change.add(out.role(), out.stack())) return null;
         }
         if (commit && plan.roll != null) {
-            String role = node.layout.path().equals("electric_pot") ? "holding" : "output";
+            String role = node.holdingSlot >= 0 ? "holding" : "output";
             change.products = new java.util.ArrayList<>();
             for (var out : plan.outputs) if (!out.role().equals(role)) change.products.add(out);
             for (var product : plan.roll.get()) {
@@ -365,6 +388,11 @@ final class MachineBatch {
             if (plan.tool >= 0)
                 change.items[plan.tool] = plan.damage.apply(change.items[plan.tool]).copy();
         }
+        // Presets reserve the complete order, including one vessel per actual serving. This
+        // runs on the same staged copy as the ingredients, remainders and output capacity check.
+        if (node.preset && node.holdingSlot >= 0) {
+            if (!change.serve(plan.dish, change.items[node.holdingSlot].getCount())) return null;
+        }
         return change;
     }
 
@@ -373,21 +401,17 @@ final class MachineBatch {
     }
 
     private void serve() {
-        ItemStack meal = node.inventory.getItem(6);
+        ItemStack meal = node.inventory.getItem(node.holdingSlot);
         if (meal.isEmpty()) return;
         var change = new Change();
-        if (!dish.isEmpty()) {
-            if (!MachineHost.same(change.items[7], dish)) {
-                node.status = MachineStatus.NEED_DISH;
-                return;
-            }
-            change.items[7].shrink(1);
+        if (!dish.isEmpty() && !MachineHost.same(change.items[node.vesselSlot], dish)) {
+            node.status = MachineStatus.NEED_DISH;
+            return;
         }
-        if (!change.add("output", change.items[6].split(1))) {
+        if (!change.serve(dish, 1)) {
             node.status = MachineStatus.BLOCKED;
             return;
         }
-        if (change.items[6].isEmpty()) change.serving = ItemStack.EMPTY;
         change.apply();
     }
 
@@ -400,6 +424,20 @@ final class MachineBatch {
 
         Change() {
             Arrays.setAll(items, node::item);
+        }
+
+        boolean serve(ItemStack required, int count) {
+            if (!required.isEmpty() && count > 0) {
+                if (node.vesselSlot < 0) return false;
+                var vessels = items[node.vesselSlot];
+                if (!MachineHost.same(vessels, required) || vessels.getCount() < count)
+                    return false;
+                vessels.shrink(count);
+            }
+            var meal = items[node.holdingSlot];
+            if (count > 0 && !add("output", meal.split(count))) return false;
+            if (meal.isEmpty()) serving = ItemStack.EMPTY;
+            return true;
         }
 
         boolean add(String role, ItemStack stack) {

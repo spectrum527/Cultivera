@@ -1,6 +1,7 @@
 package com.cultivera.cvera.catalog;
 
 import com.cultivera.cvera.api.RegistryView;
+import com.cultivera.cvera.integration.machinera.CanningBridge;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -23,7 +24,12 @@ final class CatalogLifecycle {
     }
 
     void ready() {
-        Catalogs.bind(registry);
+        Catalogs.bind(
+                registry,
+                snapshot -> {
+                    if (snapshot == null) CanningBridge.clear();
+                    else CanningBridge.install(snapshot);
+                });
         if (Catalogs.modules().enabled("kaleidoscope_cookery")
                 && registry.item("kaleidoscope_cookery:flour")
                 && registry.item("kaleidoscope_cookery:raw_dough")) {

@@ -9,7 +9,7 @@ public final class CatalogSnapshot {
     private final long generation;
     private final Map<String, Sample> samples;
     private final Map<String, Food> foods, cans;
-    private final Map<String, Liquid> liquids;
+    private final Map<String, Liquid> liquids, servings;
     private final Map<String, Map<String, Liquid>> bySource;
     private final Map<String, Machine> machines;
     private final Map<String, Wine> wines;
@@ -26,7 +26,7 @@ public final class CatalogSnapshot {
 
     private final Map<Source, Set<String>> substitutes;
     private final Map<String, String> profiles;
-    private final Set<String> imported, products;
+    private final Set<String> products;
     private final Map<String, Map<String, List<Process>>> byInput;
 
     private static <T> Map<String, T> freeze(Map<String, T> values) {
@@ -48,7 +48,10 @@ public final class CatalogSnapshot {
     CatalogSnapshot(CatalogCompiler.Build b, long generation) {
         this.generation = generation;
         var packaged = new HashSet<>(b.cans.keySet());
-        b.liquids.values().forEach(l -> packaged.add(l.filled()));
+        var byPackage = new LinkedHashMap<String, Liquid>();
+        b.liquids.values().forEach(l -> byPackage.put(l.filled(), l));
+        servings = freeze(byPackage);
+        packaged.addAll(servings.keySet());
         b.wines.values().forEach(w -> packaged.add(w.bottle()));
         products = Set.copyOf(packaged);
         samples = freeze(b.samples);
@@ -68,7 +71,6 @@ public final class CatalogSnapshot {
         tags = freeze(b.tags);
         substitutes = Map.copyOf(b.substitutes);
         profiles = freeze(b.profiles);
-        imported = Set.copyOf(b.imported);
         var index = new TreeMap<String, Map<String, List<Process>>>();
         processes.forEach(
                 (machine, recipes) -> {
@@ -112,6 +114,11 @@ public final class CatalogSnapshot {
     /** Meal-flask eligible fluids only. */
     public Map<String, Liquid> liquids() {
         return liquids;
+    }
+
+    /** Nutrition by filled bottle or bowl ID. Excludes wine and empty containers. */
+    public Liquid serving(String item) {
+        return servings.get(item);
     }
 
     /** Juices, sauces and porridges by exact source, or null on a miss. */
@@ -197,9 +204,5 @@ public final class CatalogSnapshot {
 
     Set<String> products() {
         return products;
-    }
-
-    Set<String> imported() {
-        return imported;
     }
 }

@@ -45,6 +45,10 @@ def inspect(mc):
             "com/cultivera/cvera/compat/viewer/RecipeTransfer.class",
             "com/cultivera/cvera/compat/curios/HeadFeeding.class",
             "com/cultivera/cvera/compat/curios/CuriosSlots.class",
+            "com/cultivera/cvera/compat/curios/FlaskHeadset.class",
+            "com/cultivera/cvera/compat/curios/FlaskRenderer.class",
+            "assets/cvera/textures/item/meal_flask.png",
+            "assets/cvera/textures/entity/meal_flask.png",
             "com/cultivera/cvera/compat/probe/TopProcess.class",
             "com/cultivera/cvera/compat/probe/JadeProcess.class",
             "com/cultivera/cvera/compat/probe/JadeDisplay$Client.class",
@@ -53,6 +57,9 @@ def inspect(mc):
             "waila_plugins.json",
             "cvera_curios/pack.mcmeta",
             "com/cultivera/cvera/machine/MachineNode.class",
+            "com/cultivera/cvera/machine/MachinePreset.class",
+            "com/cultivera/cvera/machine/PresetPage.class",
+            "com/cultivera/cvera/client/screen/PresetPanel.class",
             "LICENSE",
             "COPYING",
             "NOTICE.md",
@@ -76,8 +83,13 @@ def inspect(mc):
         assert all(
             probe[key].replace(".", "/") + ".class" in names for key in ("common", "client")
         )
-        for locale in ("zh_cn", "en_us"):
+        folder = "advancements" if loader == "forge" else "advancement"
+        root = json.loads(archive.read(f"data/cvera/{folder}/root.json"))
+        # Minecraft also uses the root advancement's title for the tab.
+        title = root["display"]["title"]["translate"]
+        for locale, name in (("zh_cn", "农厨纪元"), ("en_us", "Cultivera")):
             labels = json.loads(archive.read(f"assets/cvera/lang/{locale}.json"))
+            assert labels[title] == labels["itemGroup.cvera"] == name, (mc, locale, title)
             assert labels["config.jade.plugin_cvera.process"]
             assert labels["config.waila.plugin_cvera"]
         forbidden = {p.stem for p in (ROOT / "src/qa").rglob("*.java")}
@@ -130,6 +142,30 @@ def inspect(mc):
         machines = json.loads(archive.read("cvera_layouts.json"))
         if len(machines) != 14:
             raise ValueError("Machine layout count")
+        for part in ("KitchenMotion", "KitchenFrame", "KitchenRenderer"):
+            assert f"com/cultivera/cvera/machine/{part}.class" in names
+        for appliance in machines:
+            cookware = appliance in ("electric_board", "electric_pot", "electric_skillet")
+            if cookware:
+                assert machines[appliance]["outline"]
+            for variant in ("", "_active"):
+                model = json.loads(
+                    archive.read(f"assets/cvera/models/block/{appliance}{variant}.json")
+                )
+                if cookware:
+                    assert model["elements"]
+                    top = appliance + (variant or "_top")
+                    assert model["textures"]["top"] == "cvera:block/" + top
+                else:
+                    assert model["textures"]["front"] == "cvera:block/" + appliance + variant
+                for texture in set(model["textures"].values()):
+                    assert "assets/cvera/textures/" + texture.split(":")[1] + ".png" in names
+            sprite = f"assets/cvera/textures/block/{appliance}_active.png"
+            assert json.loads(archive.read(sprite + ".mcmeta"))["animation"]["frametime"] > 0
+            png = archive.read(sprite)
+            width = int.from_bytes(png[16:20], "big")
+            height = int.from_bytes(png[20:24], "big")
+            assert height > width > 0 and height % width == 0
         kitchen = {
             "soil_enricher",
             "kitchen_base",

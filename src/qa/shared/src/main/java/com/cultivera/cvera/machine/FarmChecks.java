@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -75,6 +76,7 @@ public final class FarmChecks {
     /** Tests retained samples, exact water boundaries, mode lock, juicing and casing tags. */
     public static void check(ServerLevel server, BlockPos pos) {
         checkReactions();
+        cropGrowth(server, pos.above(4).south(2));
         var grape = Content.item("grape");
         var crop = ((BlockItem) Content.item("grape_seeds")).getBlock();
         var root = pos.above(4);
@@ -146,6 +148,46 @@ public final class FarmChecks {
         com.mojang.logging.LogUtils.getLogger()
                 .info(
                         "CVERA FARM OK water 249/250, booster 99/100, FE 19200/57600, juice 250 mB, shaper 1 can");
+    }
+
+    private static void cropGrowth(ServerLevel server, BlockPos root) {
+        var corn = ((BlockItem) Content.item("corn_kernels")).getBlock();
+        var start = corn.defaultBlockState().setValue(CropBlock.AGE, 3);
+        var top = root.above();
+        server.setBlockAndUpdate(root.below(), Blocks.FARMLAND.defaultBlockState());
+        server.setBlockAndUpdate(root, start);
+        try (var probe = new CropGrowthProbe(server, root)) {
+            test(server.getRawBrightness(root, 0) >= 9, "Dark crop growth fixture");
+            start.randomTick(server, root, RandomSource.create(320L));
+            test(
+                    probe.pre == 1 && probe.post == 0 && server.getBlockState(root) == start,
+                    "Denied crop growth changed the root or fired a post event");
+            probe.allow = true;
+            server.setBlockAndUpdate(top, Blocks.STONE.defaultBlockState());
+            start.randomTick(server, root, RandomSource.create(0L));
+            test(
+                    probe.pre == 1 && probe.post == 0 && server.getBlockState(top).is(Blocks.STONE),
+                    "Forced growth bypassed an obstructed upper segment");
+            server.removeBlock(top, false);
+            start.randomTick(server, root, RandomSource.create(0L));
+            var upper = server.getBlockState(top);
+            test(
+                    probe.pre == 2
+                            && probe.post == 1
+                            && probe.previous == start
+                            && server.getBlockState(root).getValue(CropBlock.AGE) == 4
+                            && upper.is(corn)
+                            && upper.getValue(CropBlock.AGE) == 4,
+                    "Forced growth did not mature both segments in one event pair");
+            upper.randomTick(server, top, RandomSource.create(320L));
+            test(
+                    probe.pre == 2 && probe.post == 1 && server.getBlockState(top) == upper,
+                    "Upper segment tick grew the crop twice");
+        } finally {
+            server.removeBlock(root, false);
+            server.removeBlock(top, false);
+            server.removeBlock(root.below(), false);
+        }
     }
 
     /** Samples real vanilla chest loot tables to confirm active cans drop without breaking loot. */

@@ -6,6 +6,7 @@ import com.cultivera.cvera.protocol.CatalogFrame;
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import org.slf4j.LoggerFactory;
 
 /**
@@ -18,6 +19,7 @@ public final class Catalogs {
     private static UUID serverSession = UUID.randomUUID(), clientSession;
     private static byte[] full, delta;
     private static String channel;
+    private static Consumer<CatalogSnapshot> packaging = ignored -> {};
     private static final List<BiConsumer<Side, CatalogSnapshot>> listeners =
             new CopyOnWriteArrayList<>();
 
@@ -68,6 +70,11 @@ public final class Catalogs {
         return compiler().plan;
     }
 
+    /** Physical seed item for a built-in crop, including when its harvest profile is disabled. */
+    public static String fieldSeed(String block) {
+        return Objects.requireNonNull(compiler().fieldSeeds.get(block), block);
+    }
+
     /** Latest server generation or the launch plan before server initialization. */
     public static CatalogSnapshot server() {
         var s = server;
@@ -95,6 +102,14 @@ public final class Catalogs {
     public static synchronized void bind(RegistryView registry) {
         validated = compiler().reload(Map.of(), registry, 0);
         frozen = registry;
+    }
+
+    // Commit packaging before exposing a generation to listeners or the network. Conflicting
+    // mappings may veto publication. A null argument withdraws this owner's tables on disconnect.
+    static synchronized void bind(RegistryView registry, Consumer<CatalogSnapshot> install) {
+        bind(registry);
+        install.accept(active());
+        packaging = install;
     }
 
     /** Read-only physical registry used when checking stored IDs before invoking game decoders. */
@@ -150,6 +165,7 @@ public final class Catalogs {
                 previous == null
                         ? initial
                         : CatalogFrame.encode(channel(), serverSession, previous, next);
+        packaging.accept(next);
         full = initial;
         delta = changes;
         publish(Side.SERVER, next);
@@ -169,6 +185,7 @@ public final class Catalogs {
     public static synchronized void receive(byte[] body, RegistryView registry) {
         var update = CatalogFrame.decode(channel(), body, clientSession, client());
         var snapshot = compiler().synchronizedView(update, registry);
+        if (server == null) packaging.accept(snapshot);
         clientSession = update.session();
         publish(Side.CLIENT, snapshot);
     }
@@ -180,6 +197,16 @@ public final class Catalogs {
             full = null;
             delta = null;
         } else clientSession = null;
+        if (side == Side.SERVER || server == null) {
+            var remaining = side == Side.SERVER ? client() : baseline();
+            try {
+                packaging.accept(remaining);
+            } catch (RuntimeException conflict) {
+                packaging.accept(null);
+                LoggerFactory.getLogger(Catalogs.class)
+                        .error("Withdrew conflicting packaging recipes on disconnect", conflict);
+            }
+        }
         publish(side, null);
     }
 }

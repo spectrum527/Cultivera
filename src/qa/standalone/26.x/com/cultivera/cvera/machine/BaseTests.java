@@ -42,6 +42,21 @@ public final class BaseTests {
                         new TestData<>(environment, Identifier.parse("cvera:farm"), 150, 0, true)));
     }
 
+    static void nutrition(
+            net.minecraft.world.item.ItemStack stack, int hunger, int tenths, boolean always) {
+        var p = stack.get(net.minecraft.core.component.DataComponents.FOOD);
+        FarmChecks.test(
+                p != null
+                        && p.nutrition() == hunger
+                        && Math.abs(p.saturation() - tenths / 10f) < .001
+                        && p.canAlwaysEat() == always,
+                "Food component " + stack);
+        FarmChecks.test(
+                stack.has(net.minecraft.core.component.DataComponents.CONSUMABLE)
+                        && stack.has(net.minecraft.core.component.DataComponents.USE_REMAINDER),
+                "Missing consumption components " + stack);
+    }
+
     static int offerEnergy(MachineNode node, boolean simulate) {
         var side =
                 net.minecraft.core.Direction.valueOf(

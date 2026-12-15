@@ -34,6 +34,18 @@ python3 tools/test_viewers.py 26.2 both --wikiera --transfer
 
 配方查看器脚本分别启动 JEI 与 EMI。加 `--wikiera` 前准备好对应平台的百科纪元构建。1.x 的 JEI 测试使用 MezzConfig 0.7.3，26.1.2 使用 0.7.1，可传 `--mezz-config /path/to/file.jar` 或放入 `.deps/mezz_config-DbkwO49N.jar`。26.2 使用 JEI 内置的 MezzConfig。脚本用数据包暂时关闭葡萄样本，核对配方减少两条及恢复，再点击加号核对转移前后的玩家背包和真实机器槽位。文件版本见[联动说明](optional.md)。
 
+## 包装食品
+
+运行 `python3 tools/test_optional.py 26.2 ecolera --standalone` 可在临时世界逐个检查有机发酵机的输入、返壳、堵塞保护和产气量。换成其他四个游戏版本也可运行。需要相邻环保纪元仓库中对应版本的 4.0.0 构建。
+
+在 Forge 1.20.1 或 NeoForge 1.21.1 上，可在独立 GameTest 中用 AppleSkin 的查询接口逐项检查营养值。例如用下列命令运行 NeoForge 1.21.1，把路径替换为本机的 AppleSkin 文件。测试专用依赖不会写入发行包。
+
+```bash
+./gradlew --offline -Pcvera.qa=true -Pcvera.omit=farmersdelight \
+  -Pcvera.appleskin=/path/to/appleskin-neoforge-mc1.21-3.0.9.jar \
+  :neoforge:1.21.1:runGameTestServer
+```
+
 ## 成品专服
 
 把加载器目录、测试环境已接受的 EULA 文件和对应 Java 路径替换为本机路径。Forge 使用 Java 17，NeoForge 1.21.1 使用 Java 21，26.x 使用 Java 25。以下示例适合 macOS 与 Linux。
@@ -42,7 +54,7 @@ python3 tools/test_viewers.py 26.2 both --wikiera --transfer
 python3 tools/test_packaged.py 1.20.1 --loader /path/to/server --eula /path/to/server/eula.txt --java /path/to/java17/bin/java --processes
 ```
 
-脚本会在 `build/evidence/packaged/` 下新建世界，只监听本机回环地址。脚本加载农厨与配套机电成品，执行两次重载，用控制台准备输入并复核游戏刻推进后的库存、液体与电量。三个 1.x 版本默认加载农夫乐事，检查 11 项。追加 `--omit farmersdelight` 或运行 26.x 时检查 9 项基础加工。将 `--processes` 改为 `--omit mhera` 可核对机电纪元缺失时的加载器提示。
+脚本会在 `build/evidence/packaged/` 下新建世界，只监听本机回环地址。脚本加载农厨与配套机电成品，执行两次重载，用控制台准备输入并复核游戏刻推进后的库存、液体与电量。三个 1.x 版本默认加载农夫乐事，检查 13 项。其中两组厨锅分别按格配料和按预设连续制作番茄酱，检查碗、缓存、成品及底座耗电。追加 `--omit farmersdelight` 或运行 26.x 时检查 9 项基础加工。将 `--processes` 改为 `--omit mhera` 可核对机电纪元缺失时的加载器提示。
 
 ## 双语界面
 

@@ -7,7 +7,6 @@ import com.cultivera.cvera.cellar.Cellar;
 import com.cultivera.cvera.flask.MealFlask;
 import com.cultivera.cvera.food.Processing;
 import com.cultivera.cvera.food.Serving;
-import com.cultivera.cvera.integration.machinera.CanningBridge;
 import com.cultivera.cvera.machine.MachineLayout;
 import com.cultivera.cvera.machine.Machines;
 import com.machinera.mhera.content.FluidFuelRegistry;
@@ -134,7 +133,6 @@ public final class Content {
         FarmRecipes.register();
         Processing.register();
         Cellar.register();
-        Catalogs.watch((side, snapshot) -> CanningBridge.install(Catalogs.active()));
     }
 
     private static void serving(
@@ -148,7 +146,6 @@ public final class Content {
 
     static void ready() {
         var catalog = Catalogs.active();
-        CanningBridge.install(catalog);
         com.mojang.logging.LogUtils.getLogger()
                 .info(
                         "Cultivera ready: {} samples, {} cans, {} meal fluids, {} vintages.",
@@ -158,7 +155,7 @@ public final class Content {
                         catalog.wines().size());
     }
 
-    /** Plain edible item. Packaged food uses custom consumption to prevent re-canning. */
+    /** Plain edible item. Saturation is measured in points, not the food builder's modifier. */
     public static Item edible(String path, int hunger, float saturation) {
         return new Item(GameBindings.item(path).food(Ingredients.food(hunger, saturation)));
     }

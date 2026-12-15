@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Mill §<link;cvera:sorghum#overview;Sorghum> in a §<link;cvera:food_processor#overview;Food Processor> at one grain per portion of flour. Combine 2 flour and 250 mB of water in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to make 2 §<link;cvera:sorghum_dough#overview;Sorghum Dough>."
+          "text": "Mill §<link;cvera:sorghum#overview;Sorghum> in a §<link;cvera:food_processor#overview;Food Processor> at one grain per portion of flour. Combine 2 flour and 250 mB of water in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to make 2 portions of §<link;cvera:sorghum_dough#overview;Sorghum Dough>."
         }
       ]
     }

@@ -12,6 +12,7 @@ final class RecipeTransfer {
 
     static boolean accepts(MachineMenu menu, String machine, RecipePages.Page page) {
         if (!menu.layout().path().equals(machine)
+                || menu.value(MachineMenu.Field.PRESET) != 0
                 || menu.value(MachineMenu.Field.LOCKS) != 0
                 || !menu.getCarried().isEmpty()
                 || menu.layout().kitchen() && menu.value(MachineMenu.Field.ATTACHED) == 0)

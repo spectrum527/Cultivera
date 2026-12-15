@@ -45,6 +45,9 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class MachineNode extends MachineHost
         implements WorldPowerPort, EuBuffer, FluidContentsProvider, MenuProvider {
     final MachineLayout layout;
+    final List<Integer> ingredients;
+    final int holdingSlot;
+    final int vesselSlot;
     final SimpleContainer inventory;
     final MachineTank[] tanks;
     final MachineInput input = new MachineInput(this);
@@ -64,11 +67,15 @@ public final class MachineNode extends MachineHost
     int mode, redstone;
     int batches = 1;
     String filter = "";
+    boolean preset;
     MachineStatus status = MachineStatus.IDLE;
 
     MachineNode(BlockPos pos, BlockState state) {
         super(pos, state);
         layout = ((MachineBlock) state.getBlock()).layout;
+        ingredients = layout.group("ingredient");
+        holdingSlot = layout.group("holding").stream().findFirst().orElse(-1);
+        vesselSlot = layout.group("dish").stream().findFirst().orElse(-1);
         routes = new FaceRoutes(layout);
         inventory =
                 new SimpleContainer(layout.kitchen() ? layout.materials() : layout.size()) {
@@ -346,10 +353,11 @@ public final class MachineNode extends MachineHost
     }
 
     MachineStatus missing() {
+        if (preset && selectedPreset() == null) return MachineStatus.INVALID;
         if (layout.path().equals("electric_board") && inventory.getItem(1).isEmpty())
             return MachineStatus.NEED_TOOL;
-        if (layout.path().equals("electric_pot") && !inventory.getItem(6).isEmpty())
-            return !batch.dish.isEmpty() && !same(batch.dish, inventory.getItem(7))
+        if (holdingSlot >= 0 && !inventory.getItem(holdingSlot).isEmpty())
+            return !batch.dish.isEmpty() && !same(batch.dish, inventory.getItem(vesselSlot))
                     ? MachineStatus.NEED_DISH
                     : MachineStatus.BLOCKED;
         if (layout.path().equals("organic_chamber") && amount(0) < 250)
@@ -357,7 +365,7 @@ public final class MachineNode extends MachineHost
         if (mode == 2
                 && (layout.path().equals("organic_chamber")
                         || layout.path().equals("soil_enricher"))) return MachineStatus.NEED_BOOST;
-        return MachineStatus.IDLE;
+        return MachineRecipes.missing(input);
     }
 
     /** Number of paid ticks in the current operation. */
@@ -390,13 +398,47 @@ public final class MachineNode extends MachineHost
         return insert(slot, stack, false);
     }
 
+    /** Current preselected recipe ID. An empty ID means ordinary slot-based operation. */
+    public String presetId() {
+        return preset ? filter : "";
+    }
+
+    java.util.Map<String, MachinePreset> presets() {
+        return level instanceof ServerLevel server
+                ? MachineRecipes.presets(server, layout)
+                : java.util.Map.of();
+    }
+
+    MachinePreset selectedPreset() {
+        return preset ? presets().get(filter) : null;
+    }
+
+    /**
+     * Select a server recipe before loading the buffer, or clear it with an empty ID. Call on the
+     * server thread after checking the caller's access. Never discards a paid batch or food.
+     */
+    public boolean selectPreset(String id) {
+        if (!(level instanceof ServerLevel)
+                || isRemoved()
+                || isolated()
+                || !layout.hasPresets()
+                || batch.busy()
+                || id == null
+                || !id.isEmpty() && !presets().containsKey(id)) return false;
+        if (holdingSlot >= 0 && !inventory.getItem(holdingSlot).isEmpty()) return false;
+        filter = id;
+        preset = !id.isEmpty();
+        changed();
+        return true;
+    }
+
     // A locked pot can require the same ingredient in multiple distinct slots. A pipe may
     // repeatedly offer a whole stack to the first matching slot. Accept only that slot's share.
     int portion(int slot, ItemStack stack) {
-        if (!layout.path().equals("electric_pot") || filter.isEmpty() || slot >= 6)
+        if (preset || holdingSlot < 0 || filter.isEmpty() || !ingredients.contains(slot))
             return stack.getCount();
         int matched = 0, total = stack.getCount();
-        for (int other = 0; other < 6; other++) {
+        for (int other : ingredients) {
             var stored = inventory.getItem(other);
             if (!stored.isEmpty() && !same(stored, stack) || !accepts(other, stack)) continue;
             matched++;
@@ -411,7 +453,8 @@ public final class MachineNode extends MachineHost
     int itemLimit(int slot, ItemStack stack) {
         var spec = layout.slots().get(slot);
         int physical = Math.min(spec.limit(), stack.getMaxStackSize());
-        if (!spec.input() || stack.isEmpty() || spec.role().equals("dish")) return physical;
+        if (!spec.input() || stack.isEmpty() || spec.role().equals("dish") || preset)
+            return physical;
         return Math.max(
                 0,
                 Math.min(
@@ -451,6 +494,15 @@ public final class MachineNode extends MachineHost
         var spec = layout.slots().get(slot);
         if (spec.output() || spec.role().equals("holding")) return false;
         if (batch.locksItem(slot) && !same(stack, inventory.getItem(slot))) return false;
+        if (preset && spec.input()) {
+            var selected = selectedPreset();
+            try {
+                return selected != null && selected.accepts(this, slot, stack);
+            } catch (RuntimeException | LinkageError error) {
+                MachineRecipes.failed(filter, "preset admission", error);
+                return false;
+            }
+        }
         return switch (spec.role()) {
             case "battery" -> FeItems.canDischarge(stack);
             case "upgrade" -> upgrade(stack);
@@ -591,8 +643,8 @@ public final class MachineNode extends MachineHost
         if (layout.passive() && (batch.sealed() || amount(0) > 0 || amount(1) > 0)) {
             data = saveMachine(this::encode);
             data.remove("inventory");
-        } else if (layout.path().equals("electric_pot") && !inventory.getItem(6).isEmpty()) {
-            data.put("holding", encode(inventory.getItem(6)));
+        } else if (holdingSlot >= 0 && !inventory.getItem(holdingSlot).isEmpty()) {
+            data.put("holding", encode(inventory.getItem(holdingSlot)));
             if (!batch.dish.isEmpty()) data.put("serving", encode(batch.dish));
         }
         if (!data.isEmpty()) {
@@ -606,13 +658,13 @@ public final class MachineNode extends MachineHost
         if (data.isEmpty()) return;
         if (layout.path().equals(SaveTags.getString(data, "machine"))) {
             loadMachine(data, this::decode);
-        } else if (layout.path().equals("electric_pot") && data.contains("holding")) {
+        } else if (holdingSlot >= 0 && data.contains("holding")) {
             if (Quarantine.unavailable(data)) {
                 isolated = data.copy();
                 changed();
                 return;
             }
-            inventory.setItem(6, decode(SaveTags.getCompound(data, "holding")));
+            inventory.setItem(holdingSlot, decode(SaveTags.getCompound(data, "holding")));
             if (data.contains("serving"))
                 batch.dish = decode(SaveTags.getCompound(data, "serving"));
         }
@@ -628,6 +680,7 @@ public final class MachineNode extends MachineHost
         data.putInt("batches", batches);
         data.putInt("redstone", redstone);
         data.putString("filter", filter);
+        if (preset) data.putBoolean("preset", true);
         data.putLong("fe", energy.stored());
         for (var channel : Channel.values()) data.putInt(channel.name(), routes.packed(channel));
         var items = new CompoundTag();
@@ -645,15 +698,13 @@ public final class MachineNode extends MachineHost
 
     void loadMachine(CompoundTag data, Function<CompoundTag, ItemStack> decode) {
         if (data.isEmpty()) return;
-        if (!data.contains("machine")
-                && layout.path().equals("electric_pot")
-                && data.contains("holding")) {
+        if (!data.contains("machine") && holdingSlot >= 0 && data.contains("holding")) {
             if (Quarantine.unavailable(data)) {
                 isolated = data.copy();
                 return;
             }
             isolated = null;
-            inventory.setItem(6, decode.apply(SaveTags.getCompound(data, "holding")));
+            inventory.setItem(holdingSlot, decode.apply(SaveTags.getCompound(data, "holding")));
             if (data.contains("serving"))
                 batch.dish = decode.apply(SaveTags.getCompound(data, "serving"));
             return;
@@ -671,6 +722,7 @@ public final class MachineNode extends MachineHost
                         : 1;
         redstone = Math.max(0, Math.min(2, SaveTags.getInt(data, "redstone")));
         filter = SaveTags.getString(data, "filter");
+        preset = layout.hasPresets() && !filter.isEmpty() && SaveTags.getBoolean(data, "preset");
         energy.restore(SaveTags.getLong(data, "fe"));
         for (var channel : Channel.values())
             if (data.contains(channel.name()))

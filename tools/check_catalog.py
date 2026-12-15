@@ -27,6 +27,9 @@ def check_screens(machines):
             name,
         )
         width, height = layout["size"]
+        for box in layout.get("outline", []):
+            require(len(box) == 6 and all(0 <= box[i] < box[i + 3] <= 16 for i in range(3)),
+                    (name, "outline", box))
         occupied = set()
         counts = Counter()
 
@@ -52,7 +55,7 @@ def check_screens(machines):
                 18 * slot["rows"],
             )
         # The atlas is sampled pixel-for-pixel. Include the tank caps and barrel valve in hit tests.
-        native = {"energy": (11, 53), "progress": (21, 15), "rounds": (61, 58)}
+        native = {"energy": (11, 53), "progress": (21, 15), "rounds": (61, 58), "presets": (80, 190)}
         for gauge in layout["gauges"]:
             if gauge["role"] not in {"status", "dock"}:
                 expected = native.get(gauge["role"], (19, 58))

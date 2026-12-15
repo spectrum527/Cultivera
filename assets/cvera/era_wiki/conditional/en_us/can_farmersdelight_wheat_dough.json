@@ -24,11 +24,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Besides canning it yourself, you can also find this can in village, shipwreck, dungeon, mineshaft, temple, and ruin loot chests."
+          "text": "Besides canning it yourself, you can also find this can in village, shipwreck, and dungeon loot chests, as well as in mineshafts, temples, and ruins."
         },
         {
           "type": "paragraph",
-          "text": "You can also turn the same ingredient into §<link;cvera:bottle_juice_farmersdelight_wheat_dough#overview;Wheat Dough Juice (Farmer's Delight)> and §<link;cvera:bottle_sauce_farmersdelight_wheat_dough#overview;Wheat Dough Purée (Farmer's Delight)>."
+          "text": "The same ingredient can also be turned into §<link;cvera:bottle_juice_farmersdelight_wheat_dough#overview;Wheat Dough Juice (Farmer's Delight)> and §<link;cvera:bottle_sauce_farmersdelight_wheat_dough#overview;Wheat Dough Purée (Farmer's Delight)>."
         }
       ]
     },
@@ -42,7 +42,7 @@
         },
         {
           "type": "paragraph",
-          "text": "You can eat this even at full hunger to top up saturation or trigger its effect. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
+          "text": "You can eat this even at full hunger to top up saturation, though its drawback still applies. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
         }
       ]
     }

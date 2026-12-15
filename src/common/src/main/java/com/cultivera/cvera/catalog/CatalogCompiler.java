@@ -6,6 +6,7 @@ import com.cultivera.cvera.api.*;
 import com.cultivera.cvera.catalog.Profiles.*;
 import com.cultivera.cvera.catalog.Profiles.Process;
 import com.cultivera.cvera.compat.optional.Modules;
+import com.cultivera.cvera.machine.MachineLayout;
 import com.google.gson.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -20,6 +21,7 @@ final class CatalogCompiler {
     final Modules modules;
     final Extensions extensions;
     private final Map<String, JsonObject> defaults = new TreeMap<>();
+    final Map<String, String> fieldSeeds;
     private final Set<String> buffs = new TreeSet<>();
     private static final org.slf4j.Logger LOG = LoggerFactory.getLogger(CatalogCompiler.class);
     private static final String NONE = "cvera:none";
@@ -49,6 +51,18 @@ final class CatalogCompiler {
             unique(defaults, id, profile);
             if (profile.has("buff")) buffs.add(string(profile, "buff"));
         }
+        // Keep the physical planting items independent of optional harvest overrides.
+        var seeds = new TreeMap<String, String>();
+        for (var profile : defaults.values()) {
+            if (!string(profile, "kind").equals("crop")) continue;
+            var block = string(profile, "block");
+            if (block.startsWith("cvera:")) {
+                var seed = string(profile, "seed");
+                require(seed.startsWith("cvera:"), seed);
+                unique(seeds, block, seed);
+            }
+        }
+        fieldSeeds = Map.copyOf(seeds);
         var claimed = new HashSet<String>();
         for (var entry : extensions.profiles.entrySet()) {
             try {
@@ -220,7 +234,6 @@ final class CatalogCompiler {
         final Map<String, Set<String>> tags = new TreeMap<>();
         final Map<CatalogSnapshot.Source, Set<String>> substitutes = new HashMap<>();
         final Map<String, String> profiles = new TreeMap<>();
-        final Set<String> imported = new TreeSet<>();
         private final Set<String> fillKeys = new HashSet<>();
         private final Set<String> packages = new HashSet<>(), barrelProducts = new HashSet<>();
         private final Map<String, List<Effect>> actions = new TreeMap<>();
@@ -281,7 +294,6 @@ final class CatalogCompiler {
                                 number(p, "saturation_tenths"),
                                 NONE,
                                 ""));
-                imported.add(fluid);
             }
         }
 
@@ -296,6 +308,16 @@ final class CatalogCompiler {
         private boolean machine(String key) {
             return (machines.containsKey(key) || extensions.machines().containsKey(key))
                     && (registry == null || registry.block(key));
+        }
+
+        // Each native fluid ingredient or product must fit one physical tank in a single batch.
+        // Addon-owned machines validate their own storage through MachineProcess.accepts.
+        private void requireTank(String machine, boolean input, int mb, String recipe) {
+            if (mb == 0 || !machines.containsKey(machine)) return;
+            var layout = MachineLayout.get(machine.substring("cvera:".length()));
+            require(
+                    layout.tanks().stream().anyMatch(t -> t.input() == input && mb <= t.capacity()),
+                    recipe + " (" + machine + ", " + mb + " mB " + (input ? "in" : "out") + ")");
         }
 
         private Set<String> members(Ingredient ingredient) {
@@ -414,6 +436,10 @@ final class CatalogCompiler {
                             && (crop.profile().equals("cvera:annual")
                                     || extensions.crops().containsKey(crop.profile())),
                     crop.block());
+            var planted = fieldSeeds.get(crop.block());
+            require(
+                    planted == null || planted.equals(crop.seed()) && crop.maxAge() == 7,
+                    crop.block());
             if (!item(crop.seed())
                     || !item(crop.produce())
                     || registry != null && !registry.block(crop.block())) return false;
@@ -487,7 +513,9 @@ final class CatalogCompiler {
                             fluid = string(r, "fluid"),
                             bottle = string(r, "bottle");
                     if (!machine(m) || !fluid(fluid) || !item(bottle)) continue;
-                    int count = number(r, "count"), mb = number(r, "amount_mb");
+                    int count = number(r, "count"),
+                            mb = number(r, "amount_mb"),
+                            water = number(r, "water_mb");
                     require(
                             mb % 250 == 0 && (effect.equals(NONE) || count == 1 && mb == 250),
                             input);
@@ -495,8 +523,13 @@ final class CatalogCompiler {
                             switch (m) {
                                 case "cvera:juicer" -> "juice";
                                 case "cvera:food_processor" -> "sauce";
-                                default -> m;
+                                default -> {
+                                    require(extensions.machines().containsKey(m), input);
+                                    yield m;
+                                }
                             };
+                    requireTank(m, true, water, input);
+                    requireTank(m, false, mb, input);
                     int servings = mb / 250;
                     int servingHunger = Math.min(20, hunger * count / servings);
                     require(servingHunger > 0, input);
@@ -506,7 +539,7 @@ final class CatalogCompiler {
                                     type,
                                     input,
                                     count,
-                                    number(r, "water_mb"),
+                                    water,
                                     mb,
                                     bottle,
                                     servingHunger,
@@ -528,12 +561,14 @@ final class CatalogCompiler {
         private boolean porridge(JsonObject p) {
             var grain = ingredient(p.getAsJsonObject("grain"));
             String key = string(p, "fluid"), bowl = string(p, "bowl"), effect = string(p, "effect");
-            int mb = number(p, "amount_mb");
+            int mb = number(p, "amount_mb"), water = number(p, "water_mb");
             require(mb % 250 == 0, key);
             if (!available(grain)
                     || !fluid(key)
                     || !item(bowl)
                     || !machine("cvera:porridge_cooker")) return false;
+            requireTank("cvera:porridge_cooker", true, water, key);
+            requireTank("cvera:porridge_cooker", false, mb, key);
             var nutrition = p.getAsJsonObject("nutrition");
             if (effect.equals("farmersdelight:comfort") && !modules.enabled("farmersdelight"))
                 effect = NONE;
@@ -551,7 +586,7 @@ final class CatalogCompiler {
                             "porridge",
                             grain.tag() ? "#" + grain.key() : grain.key(),
                             grain.count(),
-                            number(p, "water_mb"),
+                            water,
                             mb,
                             bowl,
                             number(nutrition, "hunger"),
@@ -625,8 +660,12 @@ final class CatalogCompiler {
                                             && outLiquids == 0;
                             default -> false;
                         };
-                require(fits && value.fePerTick() > 0, id);
+                require(fits, id);
             }
+            if (machines.containsKey(machine) && machines.get(machine).supply().consumesFe())
+                require(value.fePerTick() > 0, id);
+            for (var f : value.fluids()) requireTank(machine, true, f.amountMb(), id);
+            for (var f : value.fluidOutputs()) requireTank(machine, false, f.amountMb(), id);
             processes.computeIfAbsent(machine, k -> new ArrayList<>()).add(value);
             return true;
         }
@@ -635,7 +674,6 @@ final class CatalogCompiler {
             String id = string(p, "id"), buff = string(p, "buff");
             boolean still = p.has("input_mb");
             int amount = number(p, "output_mb");
-            require(!still || amount <= number(p, "input_mb"), id);
             require(buffs.contains(buff) || extensions.effects().containsKey(buff), buff);
             var mashes = data.getAsJsonObject("mashes");
             List<Ingredient> ingredients =
@@ -645,6 +683,14 @@ final class CatalogCompiler {
                                     : List.of())
                             : map(p.getAsJsonArray("ingredients"), this::ingredient);
             if (!ingredients.stream().allMatch(this::available)) return false;
+            if (still) {
+                int input = number(p, "input_mb");
+                require(amount <= input && number(p, "fe_per_tick") > 0, id);
+                // A mash is also a barrel recipe. Each sealed batch produces exactly 1000 mB.
+                require(ingredients.isEmpty() || input == 1000, id);
+                requireTank("cvera:distiller", true, input, id);
+                requireTank("cvera:distiller", false, amount, id);
+            }
             int duration = 0, grade = 0;
             var products = new ArrayList<String>();
             var grades = new ArrayList<Wine>();

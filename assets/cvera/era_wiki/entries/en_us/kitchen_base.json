@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The base reserves 32,000 FE. Connect power on any face except the top. Only the appliance above consumes FE."
+          "text": "The base stores 32,000 FE and accepts power on any face except the top. The base itself draws no power; consumption depends on the appliance placed above it."
         },
         {
           "type": "paragraph",
-          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;I/O Upgrade>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, and §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>. Each I/O Upgrade multiplies the input limit by 4, up to four upgrades. Each storage upgrade adds 40,000 FE. For item automation, you can install §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, and §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>."
+          "text": "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker>, §<link;mhera:transformer_upgrade#overview;I/O Upgrade>, §<link;mhera:energy_storage_upgrade#overview;Energy Storage>, and §<link;mhera:redstone_inverter_upgrade#overview;Redstone Inverter>. Each I/O Upgrade multiplies the input limit by 4 (up to four), and each Energy Storage upgrade adds 40,000 FE. For item automation, you can install §<link;mhera:pulling_upgrade#overview;Pulling>, §<link;mhera:advanced_pulling_upgrade#overview;Advanced Pulling>, §<link;mhera:ejector_upgrade#overview;Ejector>, and §<link;mhera:advanced_ejector_upgrade#overview;Advanced Ejector>."
         }
       ]
     },

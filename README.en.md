@@ -4,7 +4,7 @@
 
 ![Cultivera (农厨纪元) project cover](assets/brand/cover.png)
 
-> `main` tracks 4.x. Use `Legacy` for 3.9.9. Migrate a separate copy of any older world offline first.
+> `main` tracks 4.x. Use `Legacy` for 3.9.9. Keep the original world and upgrade a copy on the same Minecraft and loader versions. Machinera 4.0.0 [backs up and migrates the copy](https://github.com/spectrum527/Machinera/blob/v4.0.0/tools/migration/README.md) on first opening a 3.2.5 or 3.9.9 world.
 
 Cultivera (`cvera`) connects crops, automated kitchens and brewing to Machinera’s power grid and pipes. Version **4.0.0** includes five crops, nine machines and their containers in the base mod. Installing Farmer’s Delight enables all fourteen machines.
 
@@ -71,7 +71,7 @@ All five targets support JEI, EMI, Curios, Jade, The One Probe, WTHIT, Wikiera a
 - The Organic Chamber keeps its soil and sample. For grapes, each 300-tick cycle uses 250 mB of water and 19,200 FE for a net gain of one bunch. Adding 100 mB of slurry raises the net gain to three bunches and the energy cost to 57,600 FE; water is still consumed.
 - Two bunches of grapes make 250 mB of juice. Use Machinera’s fluid canning machine or the canning machine’s bottling mode to fill glass bottles; drinking returns the bottle. A dining bottle holds 8,000 mB of one food fluid and does not consume fluid when hunger is full or the remainder cannot fill both values.
 - The Can Shaper presses a tin or iron shell into a recyclable empty can. A Cultivera empty can can hold a golden carrot and is returned after eating. Six Machinera empty tin cans can still make six filled tin cans.
-- With Farmer’s Delight, place an Electric Pot, Electric Board or Electric Skillet directly above the Kitchen Base. For tomato sauce, place tomatoes in two ingredient slots and add a bowl; without a bowl the sauce remains in the pot. The base supplies a battery slot, upgrade slots and automation access from below.
+- With Farmer’s Delight, place an Electric Pot, Electric Board or Electric Skillet directly above the Kitchen Base. Choose a recipe in the pot’s right panel. Put 4 tomatoes in one buffer slot and 2 bowls in the container slot to make 2 servings of tomato sauce. Feed ingredients from above, containers from the left and collect meals below the base. The pot waits for enough containers and output space for a full batch. Switch to Free cooking to fill slots individually or transfer recipes from JEI or EMI. This mode holds cooked food until a container arrives.
 - Four bunches of grapes and 1,000 mB of water make a batch of red wine. A wooden barrel takes 6,000 ticks per cycle and an iron barrel takes 4,500, for up to three cycles. Quality progresses through Standard, Premium and Reserve; higher quality extends the benefit duration without increasing the amount of wine or power output.
 
 [Add-on development and data packs](docs/catalog.md) · [Optional integrations and save safety](docs/optional.md) · [Testing](docs/testing.md)

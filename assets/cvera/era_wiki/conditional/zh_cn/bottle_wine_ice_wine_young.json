@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "每批需要 4 串冰葡萄和 1,000 mB 水。把目标品质设为「标准」并发酵 1 轮，用§<link;cvera:barrel#overview;酒桶>一共需要 6,000 刻（5 分钟），改用§<link;cvera:iron_barrel#overview;铁皮酒桶>则只需 4,500 刻（3 分 45 秒）。"
+          "text": "每批需要 4 串冰葡萄和 1,000 mB 水。把目标品质设为“标准”并发酵 1 轮，用§<link;cvera:barrel#overview;酒桶>一共需要 6,000 刻（5 分钟），改用§<link;cvera:iron_barrel#overview;铁皮酒桶>则只需 4,500 刻（3 分 45 秒）。"
         },
         {
           "type": "paragraph",

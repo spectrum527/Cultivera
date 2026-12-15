@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 106,
   "title": "全自动电煎锅",
-  "summary": "一次煎烤一件食材，支持所有能在农夫乐事原版煎锅上使用的营火配方。",
+  "summary": "一次煎烤一件食材，支持农夫乐事煎锅可用的全部营火配方。",
   "icon": "cvera:electric_skillet",
   "tags": [
     "机器与厨具"
@@ -32,7 +32,7 @@
         },
         {
           "type": "paragraph",
-          "text": "厨具本体不能直接接电线，电池和各类升级都要装在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>里。"
+          "text": "厨具本体不能直接接线，电池和各类升级都要装在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>里。"
         }
       ]
     },

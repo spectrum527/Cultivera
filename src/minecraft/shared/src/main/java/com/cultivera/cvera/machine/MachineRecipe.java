@@ -1,5 +1,7 @@
 package com.cultivera.cvera.machine;
 
+import java.util.Map;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 
 /** Pure resolver on the logical server. Never modify the world or roll probabilities here. */
@@ -7,6 +9,15 @@ import net.minecraft.world.item.ItemStack;
 public interface MachineRecipe {
     /** Returns the complete cost and maximum yield, or null if this request cannot run. */
     MachinePlan resolve(MachineInput in);
+
+    /**
+     * Recipes available before materials arrive, keyed by the same IDs returned by resolve. The
+     * server rebuilds the list on recipe reload or provider changes. A preset supplies matching and
+     * display data only. The normal resolver remains authoritative at commit.
+     */
+    default Map<String, MachinePreset> presets(ServerLevel level) {
+        return Map.of();
+    }
 
     /** Physical admission check. The default accepts ordinary, unmodified input stacks only. */
     default boolean accepts(String role, ItemStack stack) {
@@ -31,7 +42,10 @@ public interface MachineRecipe {
         return role.equals("water") && id.equals("minecraft:water");
     }
 
-    /** Override this to provide the player with a precise missing-resource hint. */
+    /**
+     * Report a missing resource when no plan matches. Return need_water, need_boost, need_tool,
+     * need_dish or no_power for a related recipe and idle for an unrelated input.
+     */
     default String missing(MachineInput in) {
         return "idle";
     }

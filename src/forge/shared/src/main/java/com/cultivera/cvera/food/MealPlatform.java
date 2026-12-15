@@ -17,8 +17,9 @@ public final class MealPlatform {
 
     private MealPlatform() {}
 
-    /** Installs one effect per distinct supported wine style, never per grade. */
+    /** Registers the can availability condition and one effect per supported wine style. */
     public static void register(IEventBus bus) {
+        CanCondition.register(bus);
         DeferredRegister<MobEffect> effects =
                 DeferredRegister.create(
                         net.minecraftforge.registries.ForgeRegistries.MOB_EFFECTS, "cvera");

@@ -7,25 +7,37 @@ import net.minecraft.world.level.Level;
 /** Read-only view valid during the resolver call. Indices follow the logical layout. */
 public final class MachineInput {
     private final MachineNode node;
+    private final ItemStack[] arranged;
 
     MachineInput(MachineNode node) {
+        this(node, null);
+    }
+
+    MachineInput(MachineNode node, ItemStack[] arranged) {
         this.node = node;
+        this.arranged = arranged;
+    }
+
+    private ItemStack stack(int slot) {
+        return arranged != null && slot < arranged.length && arranged[slot] != null
+                ? arranged[slot]
+                : node.inventory.getItem(slot);
     }
 
     /** Read one entire input stack without sharing a mutable server reference. */
     public ItemStack item(int slot) {
-        return node.inventory.getItem(slot).copy();
+        return stack(slot).copy();
     }
 
     /** Qualified registry ID of one input. */
     public String id(int slot) {
-        var s = node.inventory.getItem(slot);
+        var s = stack(slot);
         return s.isEmpty() ? "" : MachineAutomation.id(s);
     }
 
     /** True only for a nonempty stack with exactly the default data. */
     public boolean standard(int slot) {
-        return standard(node.inventory.getItem(slot));
+        return standard(stack(slot));
     }
 
     /** Compares NBT on Forge or all components on NeoForge, ignoring only the quantity. */

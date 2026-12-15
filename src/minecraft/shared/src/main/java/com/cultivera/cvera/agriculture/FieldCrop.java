@@ -79,8 +79,13 @@ final class FieldCrop extends CropBody {
     @Override
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         if (state.getValue(TOP) || !fertile(world, pos, state)) return;
-        if (random.nextInt((int) (25f / growth(world, pos, state)) + 1) == 0)
-            advance(world, pos, state, 1);
+        boolean roll = random.nextInt((int) (25f / growth(world, pos, state)) + 1) == 0;
+        // A growth listener may replace the crop or change its surroundings.
+        if (CropGrowth.allow(world, pos, state, roll)
+                && world.getBlockState(pos) == state
+                && advance(world, pos, state, 1)) {
+            CropGrowth.after(world, pos, state);
+        }
     }
 
     @Override
@@ -95,17 +100,18 @@ final class FieldCrop extends CropBody {
             advance(server, pos, state, 2 + server.getRandom().nextInt(3));
     }
 
-    private void advance(ServerLevel level, BlockPos pos, BlockState observed, int steps) {
-        if (!fertile(level, pos, observed)) return;
+    private boolean advance(ServerLevel level, BlockPos pos, BlockState observed, int steps) {
+        if (!fertile(level, pos, observed)) return false;
         BlockPos root = observed.getValue(TOP) ? pos.below() : pos;
         var plant = level.getBlockState(root);
-        int next = Math.min(7, getAge(plant) + steps);
+        int next = Math.min(getMaxAge(), getAge(plant) + steps);
         if (next >= 4 && !supported(level, root)) next = 3;
-        if (next <= getAge(plant)) return;
+        if (next <= getAge(plant)) return false;
         var grown = plant.setValue(AGE, next);
-        level.setBlock(root, grown, Block.UPDATE_CLIENTS);
+        if (!level.setBlock(root, grown, Block.UPDATE_CLIENTS)) return false;
         if (tall && next >= 4)
             level.setBlock(root.above(), grown.setValue(TOP, true), Block.UPDATE_CLIENTS);
+        return true;
     }
 
     void removed(BlockState state, Level level, BlockPos pos) {

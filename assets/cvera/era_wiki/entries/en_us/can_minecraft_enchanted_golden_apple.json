@@ -23,11 +23,11 @@
         },
         {
           "type": "paragraph",
-          "text": "You also have a very small chance to find this can directly in dungeon, mineshaft, desert pyramid, woodland mansion, ruined portal, bastion treasure, and ancient city chests."
+          "text": "You also have a very small chance to find this can directly in dungeon, mineshaft, and desert pyramid chests, as well as in woodland mansions, ruined portals, bastion treasure rooms, and ancient cities."
         },
         {
           "type": "paragraph",
-          "text": "You can also turn the same ingredient into §<link;cvera:bottle_juice_minecraft_enchanted_golden_apple#overview;Enchanted Golden Apple Juice> and §<link;cvera:bottle_sauce_minecraft_enchanted_golden_apple#overview;Enchanted Golden Apple Purée>."
+          "text": "The same ingredient can also be turned into §<link;cvera:bottle_juice_minecraft_enchanted_golden_apple#overview;Enchanted Golden Apple Juice> and §<link;cvera:bottle_sauce_minecraft_enchanted_golden_apple#overview;Enchanted Golden Apple Purée>."
         }
       ]
     },
@@ -41,7 +41,7 @@
         },
         {
           "type": "paragraph",
-          "text": "You can eat this even at full hunger to top up saturation or trigger its effect. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
+          "text": "You can eat this even at full hunger to top up saturation or trigger its effects. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
         }
       ]
     }

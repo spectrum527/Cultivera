@@ -22,20 +22,20 @@ public final class CanningBridge {
 
     private CanningBridge() {}
 
-    /** Checks the actual API at mod construction. Older 3.1.0 builds lack the bottling hook. */
+    /** Checks the actual packaging API at mod construction. */
     public static void requireApi() {
         try {
             ContainerFillingProvider.mappings();
         } catch (NoClassDefFoundError | NoSuchMethodError missing) {
             throw new IllegalStateException(
                     "Cultivera needs Machinera with the ContainerFillingProvider API. "
-                            + "Install Machinera 3.2.5 or later. "
-                            + "农厨纪元需要带定量装瓶接口的机电纪元，请安装 3.2.5 或更高版本。",
+                            + "Install Machinera 4.x. "
+                            + "农厨纪元需要带定量装瓶接口的机电纪元，请安装 4.x。",
                     missing);
         }
     }
 
-    /** Replaces only Cultivera-owned recipes, after setup or publication on the game thread. */
+    /** Replace both tables on the game thread before publishing the matching catalog. */
     public static synchronized void install(CatalogSnapshot catalog) {
         var cans =
                 catalog.cans().values().stream()
@@ -68,7 +68,7 @@ public final class CanningBridge {
                 Map.of(WorkshopRecipe.DEFAULT_CANNING_INPUTS, 3));
     }
 
-    /** Withdraws both tables when the last local owner of the active session leaves. */
+    /** Withdraw both tables if a session cannot restore the baseline packaging on disconnect. */
     public static synchronized void clear() {
         ContainerFillingProvider.replace(OWNER, List.of());
         WorkshopRecipeRegistry.clearDynamicRecipes(OWNER);

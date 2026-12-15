@@ -3,10 +3,13 @@ package com.cultivera.cvera.kitchen;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.machine.MachineInput;
 import com.cultivera.cvera.machine.MachinePlan;
+import com.cultivera.cvera.machine.MachinePreset;
 import com.cultivera.cvera.machine.MachineRecipe;
 import com.cultivera.cvera.machine.MachineRecipes;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.function.Supplier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -86,13 +89,57 @@ public final class KitchenRecipes {
     }
 
     private static final class Pot extends Appliance {
+        private static ItemStack vessel(CookingPotRecipe recipe, ItemStack result) {
+            var dish = recipe.getOutputContainer();
+            return single(dish.isEmpty() ? result.getCraftingRemainingItem() : dish);
+        }
+
+        @Override
+        public Map<String, MachinePreset> presets(ServerLevel level) {
+            var entries = new TreeMap<String, MachinePreset>();
+            for (var entry : KitchenPlatform.all(level, ModRecipeTypes.COOKING.get())) {
+                try {
+                    var recipe = entry.recipe();
+                    var result = KitchenPlatform.preview(recipe, level);
+                    if (result.isEmpty()) continue;
+                    var parts = new ArrayList<MachinePreset.Part>();
+                    for (var ingredient : recipe.getIngredients()) {
+                        var options = ingredient.getItems();
+                        if (options.length == 0) break;
+                        parts.add(new MachinePreset.Part(options[0], ingredient::test));
+                    }
+                    if (!parts.isEmpty() && parts.size() == recipe.getIngredients().size())
+                        entries.put(
+                                entry.id(),
+                                new MachinePreset(parts, result, vessel(recipe, result)));
+                } catch (RuntimeException | LinkageError ex) {
+                    MachineRecipes.failed(entry.id(), "cooking preview", ex);
+                }
+            }
+            Catalogs.extensions()
+                    .kitchens()
+                    .forEach(
+                            (id, handler) -> {
+                                try {
+                                    if (handler instanceof ItemStackKitchenAdapter adapter
+                                            && adapter.machine().equals("electric_pot")) {
+                                        var preset = adapter.preset();
+                                        if (preset != null) entries.putIfAbsent(id, preset);
+                                    }
+                                } catch (RuntimeException | LinkageError ex) {
+                                    MachineRecipes.failed(id, "kitchen preview", ex);
+                                }
+                            });
+            return entries;
+        }
+
         @Override
         boolean acceptsNative(MachineInput in, int slot, String role, ItemStack stack) {
             for (var candidate : KitchenPlatform.all(in.level(), ModRecipeTypes.COOKING.get())) {
                 if (!candidate.selected(in.filter())) continue;
                 var recipe = candidate.recipe();
                 if (role.equals("dish")) {
-                    var dish = recipe.getOutputContainer();
+                    var dish = vessel(recipe, KitchenPlatform.preview(recipe, in.level()));
                     if (!dish.isEmpty() && KitchenPlatform.same(stack, dish)) return true;
                 } else if (role.equals("ingredient")) {
                     var ingredients = recipe.getIngredients();
@@ -112,12 +159,10 @@ public final class KitchenRecipes {
             if (ingredients.stream().allMatch(ItemStack::isEmpty)) return null;
             var meal = KitchenPlatform.cook(in.level(), ingredients, selection(in));
             if (meal == null || meal.result().isEmpty()) return null;
-            var dish = meal.recipe().getOutputContainer();
-            if (dish.isEmpty()) dish = meal.result().getCraftingRemainingItem();
             var plan =
                     MachinePlan.of(meal.id(), meal.recipe().getCookTime(), power(in))
                             .give("holding", meal.result())
-                            .serve(single(dish));
+                            .serve(vessel(meal.recipe(), meal.result()));
             for (int i = 0; i < 6; i++) {
                 var item = ingredients.get(i);
                 if (item.isEmpty()) continue;

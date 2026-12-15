@@ -170,7 +170,37 @@ public final class WorkshopChecks {
                         && !menu.getSlot(shell).hasItem(),
                 "one can cost");
         menu.getSlot(OUTPUT).remove(1);
+        if (path.equals("classic_canner")) {
+            menu.getSlot(food).set(stack(CANNED, 1));
+            check(
+                    !menu.getSlot(shell).mayPlace(stack("mhera:tin_can", 6)),
+                    "tin after packed food");
+            menu.getSlot(food).set(ItemStack.EMPTY);
+        }
         check(items.insertItem(shell, stack("mhera:tin_can", 6), false).isEmpty(), "insert tin");
+        for (var id :
+                java.util.List.of(
+                        CANNED,
+                        "cvera:bottle/juice/cvera/grape",
+                        "cvera:bottle/sauce/minecraft/apple",
+                        "cvera:bowl/corn_porridge",
+                        "cvera:tomato_noodles")) {
+            var packed = stack(id, 1);
+            check(
+                    !packed.isEmpty()
+                            && !menu.getSlot(food).mayPlace(packed)
+                            && !items.insertItem(food, packed, true).isEmpty(),
+                    "re-canning " + id + " in " + path);
+        }
+        // Simulate a pair from an existing save, bypassing both current admission checks.
+        menu.getSlot(food).set(stack(CANNED, 1));
+        tick(node, 101);
+        check(
+                menu.energy() == 1200 && !menu.getSlot(OUTPUT).hasItem(),
+                "re-canning from save " + path);
+        expect(menu.getSlot(food).getItem(), CANNED, 1);
+        expect(menu.getSlot(shell).getItem(), "mhera:tin_can", 6);
+        menu.getSlot(food).set(ItemStack.EMPTY);
         check(items.insertItem(food, stack(CARROT, 1), false).isEmpty(), "insert tin food");
         tick(node, 100);
         expect(menu.getSlot(OUTPUT).getItem(), "mhera:filled_tin_can", 6);
