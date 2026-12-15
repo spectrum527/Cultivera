@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -21,19 +22,42 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A registered physical Cultivera machine, queried by probe and viewer integrations. */
 public final class MachineBlock extends MachineLoot implements EntityBlock, WrenchTarget {
     static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     final MachineLayout layout;
+    private final java.util.Map<Direction, VoxelShape> outlines =
+            new java.util.EnumMap<>(Direction.class);
 
     MachineBlock(Properties props, MachineLayout layout) {
-        super(props);
+        super(layout.outline().isEmpty() ? props : props.noOcclusion());
         this.layout = layout;
+        for (var box : layout.outline()) {
+            for (var face :
+                    java.util.List.of(
+                            Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)) {
+                outlines.merge(
+                        face,
+                        box(box.x(), box.y(), box.z(), box.endX(), box.endY(), box.endZ()),
+                        Shapes::or);
+                box = box.clockwise();
+            }
+        }
         registerDefaultState(
                 defaultBlockState()
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
                         .setValue(ACTIVE, false));
+    }
+
+    @Override
+    public VoxelShape getShape(
+            BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return outlines.getOrDefault(
+                state.getValue(BlockStateProperties.HORIZONTAL_FACING), Shapes.block());
     }
 
     @Override
@@ -71,7 +95,7 @@ public final class MachineBlock extends MachineLoot implements EntityBlock, Wren
         if (node.layout.path().equals("porridge_cooker")
                 && player.getItemInHand(hand).is(net.minecraft.world.item.Items.BOWL)
                 && node.fluidPort(face, 1)
-                && MachineAccess.allowsOutput(node, face)
+                && MachineAccess.permits(node, face, MachineAccess.Channel.FLUID, false)
                 && node.amount(1) >= 250) {
             var liquid = com.cultivera.cvera.catalog.Catalogs.active().liquids().get(node.fluid(1));
             if (liquid != null && liquid.type().equals("porridge")) {

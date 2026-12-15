@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>正上方，再放入待切食材和配方要求对应的工具就能开始工作。机器只在完成切割时扣除工具耐久，工具上的时运等附魔以及概率掉落的副产物都会完整保留。用刀切§<link;cvera:flax#overview;亚麻茎>可以得到 2 份§<link;cvera:flax_fiber#overview;亚麻纤维>，处理稻穗时记得给稻草留出输出槽位。"
+          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>正上方，再放入待切食材和配方对应的工具就能开始工作。机器只在完成切割时扣除工具耐久，工具上的时运等附魔以及概率掉落的副产物都会完整保留。用刀切§<link;cvera:flax#overview;亚麻茎>可以得到 2 份§<link;cvera:flax_fiber#overview;亚麻纤维>，处理稻穗时记得给稻草留出输出槽位。"
         }
       ]
     },
@@ -32,7 +32,7 @@
         },
         {
           "type": "paragraph",
-          "text": "厨具本体不能直接接电线，电池和各类升级都要装在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>里。"
+          "text": "厨具本体不能直接接线，电池和各类升级都要装在下方的§<link;cvera:kitchen_base#overview;厨房机器供电底座>里。"
         }
       ]
     },

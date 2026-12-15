@@ -12,7 +12,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.TreeMap;
+import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -22,6 +25,17 @@ public final class MachineRecipes {
     private static final Map<String, Family> RESOLVERS = new ConcurrentHashMap<>();
     private static final Set<String> WARNED = ConcurrentHashMap.newKeySet();
     private static final Family EMPTY = new Family(null, List.of());
+
+    private record Book(MachineRecipe family, Map<String, MachinePreset> recipes) {}
+
+    private static final Map<ServerLevel, Map<String, Book>> BOOKS = new WeakHashMap<>();
+
+    static {
+        Catalogs.watch(
+                (side, snapshot) -> {
+                    if (side == Catalogs.Side.SERVER) BOOKS.clear();
+                });
+    }
 
     private MachineRecipes() {}
 
@@ -108,6 +122,62 @@ public final class MachineRecipes {
         return RESOLVERS.getOrDefault(layout.path(), EMPTY);
     }
 
+    // Hints cannot claim that a machine is running, change its reservation or block a recipe.
+    static MachineStatus missing(MachineInput input) {
+        var family = RESOLVERS.getOrDefault(input.layout().path(), EMPTY);
+        if (family.nativeRecipe() != null) {
+            var hint = hint(family.nativeRecipe().missing(input));
+            if (hint != MachineStatus.IDLE) return hint;
+        }
+        for (var entry : family.extras()) {
+            if (!input.filter().isEmpty() && !input.filter().startsWith(entry.namespace()))
+                continue;
+            try {
+                var hint = hint(entry.extension().missing(input));
+                if (hint != MachineStatus.IDLE) return hint;
+            } catch (RuntimeException | LinkageError error) {
+                failed(entry.key(), "missing", error);
+            }
+        }
+        return MachineStatus.IDLE;
+    }
+
+    private static MachineStatus hint(String name) {
+        if (name == null) return MachineStatus.IDLE;
+        return switch (name) {
+            case "need_water" -> MachineStatus.NEED_WATER;
+            case "need_boost" -> MachineStatus.NEED_BOOST;
+            case "need_tool" -> MachineStatus.NEED_TOOL;
+            case "need_dish" -> MachineStatus.NEED_DISH;
+            case "no_power" -> MachineStatus.NO_POWER;
+            default -> MachineStatus.IDLE;
+        };
+    }
+
+    /** Server-thread view shared by menus, item admission and work reservations until reload. */
+    public static Map<String, MachinePreset> presets(ServerLevel level, MachineLayout layout) {
+        if (!layout.hasPresets()) return Map.of();
+        var cache = BOOKS.computeIfAbsent(level, ignored -> new java.util.HashMap<>());
+        var family = forLayout(layout);
+        var book = cache.get(layout.path());
+        if (book == null || book.family() != family) {
+            int slots =
+                    Math.min(
+                            layout.group("ingredient").size(), PresetPage.VESSEL - PresetPage.SIZE);
+            var entries = new TreeMap<>(family.presets(level));
+            entries.entrySet()
+                    .removeIf(
+                            e ->
+                                    e.getKey().length() > 512
+                                            || !e.getKey().contains(":")
+                                            || GameBindings.parse(e.getKey()) == null
+                                            || e.getValue().parts().size() > slots);
+            book = new Book(family, java.util.Collections.unmodifiableMap(entries));
+            cache.put(layout.path(), book);
+        }
+        return book.recipes();
+    }
+
     private record Entry(
             String key,
             String namespace,
@@ -170,6 +240,25 @@ public final class MachineRecipes {
     }
 
     private record Family(MachineRecipe nativeRecipe, List<Entry> extras) implements MachineRecipe {
+        @Override
+        public Map<String, MachinePreset> presets(ServerLevel level) {
+            var entries = new TreeMap<String, MachinePreset>();
+            if (nativeRecipe != null) entries.putAll(nativeRecipe.presets(level));
+            for (var entry : extras) {
+                try {
+                    Map.copyOf(entry.extension().presets(level))
+                            .forEach(
+                                    (key, preset) -> {
+                                        if (key.startsWith(entry.namespace()))
+                                            entries.putIfAbsent(key, preset);
+                                    });
+                } catch (RuntimeException | LinkageError error) {
+                    failed(entry.key(), "presets", error);
+                }
+            }
+            return entries;
+        }
+
         private boolean selected(MachineInput in, MachinePlan plan) {
             return plan != null
                     && (in.filter().isEmpty() || in.filter().equals(plan.id))
@@ -237,7 +326,8 @@ public final class MachineRecipes {
         }
     }
 
-    static void failed(String owner, String phase, Throwable error) {
+    /** Report a failing provider once for each phase, without taking unrelated recipes offline. */
+    public static void failed(String owner, String phase, Throwable error) {
         if (WARNED.add(owner + "/" + phase))
             LogUtils.getLogger()
                     .warn("Isolated machine extension {} during {}", owner, phase, error);

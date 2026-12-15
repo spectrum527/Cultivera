@@ -2,6 +2,7 @@ package com.cultivera.cvera.catalog;
 
 import com.cultivera.cvera.api.RegistryView;
 import com.cultivera.cvera.compat.curios.CuriosSlots;
+import com.cultivera.cvera.compat.curios.FlaskRenderer;
 import com.cultivera.cvera.compat.curios.HeadFeeding;
 import com.cultivera.cvera.flask.MealFlask;
 import com.cultivera.cvera.protocol.CatalogFrame;
@@ -81,6 +82,9 @@ public final class CatalogEvents implements RegistryView {
                                     com.cultivera.cvera.compat.probe.TopProcess::new));
         if (Catalogs.modules().enabled("curios")) {
             CuriosSlots.install(bus);
+            bus.addListener(
+                    (net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) ->
+                            event.enqueueWork(FlaskRenderer::register));
             game.addListener(
                     net.minecraftforge.eventbus.api.EventPriority.LOWEST,
                     (net.minecraftforge.event.TickEvent.PlayerTickEvent event) -> {

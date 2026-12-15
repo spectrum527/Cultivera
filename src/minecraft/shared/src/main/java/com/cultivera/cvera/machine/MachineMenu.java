@@ -42,7 +42,10 @@ public final class MachineMenu extends AbstractContainerMenu {
         YIELD,
         GRADE,
         BATCHES,
-        OPENED
+        OPENED,
+        PRESET,
+        PAGE,
+        PAGES
     }
 
     private final int[][] words = new int[Field.values().length][4];
@@ -54,6 +57,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     private final MachineNode supply;
     private final Player opener;
     private final MachineLayout layout;
+    private final PresetPage book;
     private final int facing;
     private final int powerFacing;
 
@@ -66,6 +70,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         this.node = machine;
         this.supply = machine == null ? null : machine.supply();
         this.layout = layout;
+        this.book = layout.hasPresets() ? new PresetPage(machine) : null;
         this.opener = player.player;
         facing = MachineAccess.front(node).ordinal();
         powerFacing = MachineAccess.front(supply).ordinal();
@@ -135,6 +140,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         }
         for (var field : Field.values())
             for (int half = 0; half < 4; half++) word(field, half, () -> readField(field));
+        if (book != null) book.bind(this::addDataSlot);
         // Data slots are sent in registration order, including the initial full snapshot.
         // Publish the staged unsigned words only when the final sequence slot arrives.
         addDataSlot(
@@ -204,6 +210,9 @@ public final class MachineMenu extends AbstractContainerMenu {
                 yield bits;
             }
             case FILTER -> node.filter.isEmpty() ? 0 : 1;
+            case PRESET -> book == null ? 0 : book.update(node);
+            case PAGE -> book == null ? 0 : book.page();
+            case PAGES -> book == null ? 0 : book.pages();
             case ATTACHED -> supply == null ? 0 : 1;
             case ITEM -> node.routes.packed(Channel.ITEM);
             case FLUID -> node.routes.packed(Channel.FLUID);
@@ -241,10 +250,16 @@ public final class MachineMenu extends AbstractContainerMenu {
         return layout;
     }
 
+    /** Optional server-synchronized recipe browser for this layout. */
+    public PresetPage book() {
+        return book;
+    }
+
     @Override
     public boolean stillValid(Player player) {
         if (node == null) return true;
         if (node.isolated()
+                || book != null && !book.valid(node)
                 || opener != player
                 || !MachineAccess.mayConfigure(node, player)
                 || node.supply() != supply
@@ -269,7 +284,9 @@ public final class MachineMenu extends AbstractContainerMenu {
             for (int pass = 0; pass < 2 && !stack.isEmpty(); pass++)
                 for (int i = 0; i < layout.size() && !stack.isEmpty(); i++) {
                     var slot = slots.get(i);
-                    if (!slot.mayPlace(stack) || slot.hasItem() != (pass == 1)) continue;
+                    boolean mergeFirst = node != null && node.preset;
+                    if (!slot.mayPlace(stack) || slot.hasItem() != (pass == (mergeFirst ? 0 : 1)))
+                        continue;
                     var prior = slot.getItem();
                     if (!prior.isEmpty() && !MachineHost.same(prior, stack)) continue;
                     int amount =
@@ -325,7 +342,9 @@ public final class MachineMenu extends AbstractContainerMenu {
                 supply.setChanged();
             }
             case 2 -> {
-                if (!node.filter.isEmpty()) node.filter = "";
+                if (node.preset) {
+                    if (!node.selectPreset("")) return false;
+                } else if (!node.filter.isEmpty()) node.filter = "";
                 else {
                     if (node.batch.recipe().isEmpty()) return false;
                     node.filter = node.batch.recipe();
@@ -344,7 +363,8 @@ public final class MachineMenu extends AbstractContainerMenu {
                 node.batch.open();
             }
             default -> {
-                return false;
+                if (book == null || !getCarried().isEmpty() || !book.click(node, button))
+                    return false;
             }
         }
         node.changed();

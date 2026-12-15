@@ -1,7 +1,7 @@
 """Write data pack entries for a single loader and Minecraft release."""
 
 import json
-from catalog_data import SOURCE, read
+from catalog_data import SOURCE, food_products, read
 from guide import MILESTONES
 import sys
 from pathlib import Path
@@ -49,6 +49,16 @@ def tag(kind, key, values, ns="cvera"):
 tag("item", "soil_nutrients", ["minecraft:bone_meal", "minecraft:rotten_flesh"])
 tag("item", "milling/wheat", ["minecraft:wheat"])
 tag("item", "milling/sorghum", ["cvera:sorghum"])
+# Keep packaged food out of the generic tin-can fallback, including optional products.
+cans, liquids = food_products(read("foods"))
+tag(
+    "item",
+    "exclude_from_food_canning",
+    ["cvera:tomato_noodles"]
+    + [optional(can["id"]) for can in cans]
+    + [optional(liquid["package"]) for liquid in liquids],
+    "mhera",
+)
 tag("block", "rich_farmland", [optional("farmersdelight:rich_soil_farmland")])
 tag("block", "trellises", [optional("farmersdelight:rope")])
 

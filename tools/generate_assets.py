@@ -3,6 +3,8 @@
 from catalog_data import GRADES, food_products, read, wine_grades
 from food_art import food, food_fluid, packaged
 import guide
+import kitchen_models
+import machine_animation
 import hashlib
 import json
 import math
@@ -22,6 +24,12 @@ item_art = {}
 def save(name, data):
     path = assets / (name + ".json")
     path.parent.mkdir(exist_ok=True, parents=True)
+    if name.startswith("models/block/electric_") and "elements" in data:
+        # Keep each authored cuboid on one line in the generated block model.
+        header = {key: value for key, value in data.items() if key != "elements"}
+        parts = ",\n    ".join(json.dumps(p, separators=(",", ":")) for p in data["elements"])
+        path.write_text(json.dumps(header, indent=2)[:-2] + ',\n  "elements": [\n    ' + parts + '\n  ]\n}\n', encoding="utf8")
+        return
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
 
 
@@ -137,33 +145,6 @@ facades = {
         "...++...",
         "..++....",
     ],
-    "electric_pot": [
-        "...oo...",
-        "..++++..",
-        ".oooooo.",
-        "o++++++o",
-        ".o====o.",
-        ".oooooo.",
-        "..++++..",
-    ],
-    "electric_board": [
-        "......oo",
-        "....ooo.",
-        "...oo...",
-        "..oo....",
-        ".o..~~~.",
-        "========",
-        "o......o",
-    ],
-    "electric_skillet": [
-        ".++..++.",
-        ".+....+.",
-        "..====..",
-        "o====ooo",
-        ".ooooo..",
-        "..+.+...",
-        ".+++++..",
-    ],
     "can_shaper": [
         "..oooo..",
         "..o++o..",
@@ -250,20 +231,12 @@ def machine(path, group, active, side="front"):
             "food_processor",
             "organic_chamber",
             "soil_enricher",
-            "electric_pot",
             "can_shaper",
             "porridge_cooker",
         ]:
             d.rectangle((5, 5, 10, 10), edge)
             d.rectangle((6, 6, 9, 9), dark)
             d.line((5, 11, 11, 11), high)
-        elif path == "electric_board":
-            d.rectangle((2, 3, 13, 12), "#d19857", outline="#795339")
-            for y in (5, 8, 10):
-                d.line((4, y, 11, y), "#b27a43")
-        elif path == "electric_skillet":
-            d.ellipse((2, 2, 13, 13), dark, outline=light)
-            d.rectangle((12, 7, 15, 8), dark)
         else:
             d.ellipse((5, 5, 10, 10), outer, outline=high)
             d.rectangle((7, 7, 8, 8), accent)
@@ -293,9 +266,6 @@ def machine(path, group, active, side="front"):
             4,
             4,
         )
-        if active:
-            d.point((11, 3), "#fff9dd")
-            d.point((4, 3), "#ffe481")
     for x, y in [(1, 1), (14, 1), (1, 14), (14, 14)]:
         d.point((x, y), outer)
     return img
@@ -305,23 +275,40 @@ loc("itemGroup.cvera", "农厨纪元", "Cultivera")
 for m in read("machines"):
     p = m["id"]
     loc("block.cvera." + p, m["zh"], label(p))
-    for face in ["side", "top"]:
-        sprite("block/" + p + "_" + face, machine(p, m["group"], False, face))
+    cookware = p in kitchen_models.BUILDERS
+    if cookware:
+        kitchen_models.sheets(p, sprite, pixels)
+        (assets / "textures/block" / (p + "_active.png.mcmeta")).write_text(
+            '{"animation":{"frametime":3}}\n', encoding="utf8"
+        )
+    else:
+        for face in ["side", "top"]:
+            sprite("block/" + p + "_" + face, machine(p, m["group"], False, face))
     states = {}
     for active in (False, True):
         name = p + ("_active" if active else "")
-        sprite("block/" + name, machine(p, m["group"], active))
-        save(
-            "models/block/" + name,
-            {
-                "parent": "minecraft:block/orientable",
-                "textures": {
-                    "front": "cvera:block/" + name,
-                    "top": "cvera:block/" + p + "_top",
-                    "side": "cvera:block/" + p + "_side",
+        if cookware:
+            save("models/block/" + name, kitchen_models.Appliance(p, active).model())
+        else:
+            front = machine(p, m["group"], active)
+            if active:
+                front = machine_animation.strip(p, front)
+                (assets / "textures/block" / (name + ".png.mcmeta")).write_text(
+                    json.dumps({"animation": {"frametime": machine_animation.TIMING[p]}}) + "\n",
+                    encoding="utf8",
+                )
+            sprite("block/" + name, front)
+            save(
+                "models/block/" + name,
+                {
+                    "parent": "minecraft:block/orientable",
+                    "textures": {
+                        "front": "cvera:block/" + name,
+                        "top": "cvera:block/" + p + "_top",
+                        "side": "cvera:block/" + p + "_side",
+                    },
                 },
-            },
-        )
+            )
         for rot, face in enumerate(("north", "east", "south", "west")):
             states[f"facing={face},active={str(active).lower()}"] = {
                 "model": "cvera:block/" + name,
@@ -356,6 +343,80 @@ def drink_effect(source):
     return im
 
 
+def meal_flask():
+    # The steel ramp matches Machinera's fluid cell. Keep the gauge above the fill bar.
+    palette = {
+        "#": "#28303b", "s": "#4e5b6b", "m": "#7e8e9f", "b": "#b2c0ce",
+        "L": "#e9f1f7", "W": "#ffffff",
+        "c": "#744027", "C": "#b56c36", "d": "#edac61",
+        "a": "#c96112", "o": "#ff9e22", "y": "#ffda44", "Y": "#fff6ae",
+        "g": "#28541a", "G": "#65ac3f", "l": "#c5ef79",
+    }
+    icon = start()
+    pixels(icon, [
+        "........#####...",
+        "....####msmsm#..",
+        "...#WLLLm#..#s#.",
+        "...#Lbmbs#...#m#",
+        "....#sss#....#s#",
+        "..##WLLbm##..#L#",
+        ".#WLs###sbs#.#d#",
+        ".#Lb#Wyo#ms#.#C#",
+        ".#Lb#yoo#Gl#.##.",
+        ".#dC#yoY#lG#....",
+        ".#Cc#yoo#gs#....",
+        ".#Lb#ooY#ms#....",
+        ".#bm#oaa#bs#....",
+        ".#ssm###mss#....",
+        ".#LWLbbbmms#....",
+        "..#########.....",
+    ], palette)
+
+    # Unfold each FlaskHeadset cuboid using Minecraft's west/north/east/south UV order.
+    atlas = Image.new("RGBA", (64, 64))
+
+    def box(u, v, w, h, depth, sides, top="b", base="s"):
+        assert len(sides) == h and all(len(row) == 2 * (w + depth) for row in sides)
+        pixels(atlas, [(top * w + base * w)] * depth, palette, u + depth, v)
+        pixels(atlas, sides, palette, u, v + depth)
+
+    # Linen band, stitched edge and catches.
+    box(0, 0, 19, 3, 1, [
+        "cCCmmmCCdCdCdCdCmmmCC" + "C" * 19,
+        "CCdL#bCCCCCCCCCCL#bCd" + "C" * 19,
+        "cccsssccccccccccssscc" + "c" * 19,
+    ], "C", "c")
+    box(0, 4, 1, 3, 17, [
+        "CdCdCdCdmmmCdCdCdC" * 2,
+        "CCCCCCCCL#bCCCCCCC" * 2,
+        "ccccccccsssccccccc" * 2,
+    ], "C", "c")
+
+    # The outer sight glass and the front leaf clasp are visible from different angles.
+    box(0, 24, 6, 9, 8, [
+        "ssssssss" + "smbbms" + "sm####ms" + "smbbms",
+        "mmssssmm" + "bLbbms" + "Lb#Wyo#s" + "bLbbms",
+        "mmssssmm" + "bLgggs" + "Lb#yoo#s" + "bLbbms",
+        "CCCCCCCC" + "dglGgC" + "dC#yoY#c" + "dCCCCc",
+        "cccccccc" + "cGggcc" + "Cc#yoo#c" + "CccccC",
+        "mmssssmm" + "mLbbms" + "Lb#ooY#s" + "bLbbms",
+        "mmssssmm" + "mLbbms" + "Lb#ooo#s" + "bLbbms",
+        "mmssssmm" + "mbbbms" + "bm#oaY#s" + "mbbbms",
+        "ssssssss" + "smbbms" + "sm####ms" + "smbbms",
+    ])
+    box(32, 24, 7, 2, 9, [
+        "mbbbbbbbm" + "bWLLbbm" + "bWLLLbbmm" + "bLLbbmm",
+        "sssssssss" + "mbbmms#" + "mbbmmmss#" + "mbbmms#",
+    ])
+    box(40, 0, 4, 2, 4, ["Lbmb" * 4, "ms#s" * 4], "L", "#")
+    box(40, 6, 3, 3, 2, ["dCCCd" * 2, "CC#CC" * 2, "ccccc" * 2], "d", "c")
+    box(40, 11, 2, 2, 7, ["smsmsmsms" * 2, "#" * 18], "m", "#")
+    box(32, 35, 7, 2, 2, ["msmsmsmsm" * 2, "#" * 18], "m", "#")
+    box(50, 35, 3, 3, 3, ["dCC" * 4, "C#C" * 4, "ccc" * 4], "d", "c")
+    sprite("entity/meal_flask", atlas)
+    return icon
+
+
 def produce(name):
     if name == "empty_can":
         return packaged("can", name)
@@ -383,13 +444,7 @@ def produce(name):
             for x, y in ((7, 3), (12, 4), (10, 1)):
                 d.ellipse((x - 1, y - 1, x + 1, y + 1), "#88acfc")
     elif name == "meal_flask":
-        d.rounded_rectangle((3, 2, 12, 14), 2, "#73888e", dark)
-        d.rectangle((4, 4, 11, 12), "#40979c", outline=light)
-        d.rectangle((6, 1, 9, 2), "#d2dad5", outline=dark)
-        d.line((5, 7, 10, 7), "#95ebda")
-        d.line([(2, 11), (1, 5), (4, 3), (10, 3), (14, 8), (14, 12)], "#9a632e")
-        d.line((7, 6, 7, 10), "#f5cf8e")
-        d.line((6, 8, 9, 8), "#f5cf8e")
+        return meal_flask()
     else:
         return food(name)
     return im

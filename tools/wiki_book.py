@@ -376,14 +376,14 @@ class Book:
                         f"The base below powers this appliance at {draw} FE/t before upgrades.",
                     )
                     upgrades = self.t(
-                        "厨具本体不能直接接电线，电池和各类升级都要装在下方的{kitchen_base}里。",
-                        "Install cables, batteries and upgrades on the {kitchen_base} underneath.",
+                        "厨具本体不能直接接线，电池和各类升级都要装在下方的{kitchen_base}里。",
+                        "Install cables, batteries, and upgrades on the {kitchen_base} underneath.",
                     )
                 else:
                     if key == "organic_chamber":
                         limit = self.t(
                             "耗电随样本种类和产量变化。普通葡萄耗电 64 FE/t，增效后为 192 FE/t。输入上限为基础功耗的 64 倍，最低 4,096 FE/t。",
-                            "Grapes cost 64 FE/t normally and 192 FE/t when boosted. The input limit is 64 times the base draw, with a minimum of 4,096 FE/t.",
+                            "Power draw depends on the sample and yield. Grapes cost 64 FE/t normally and 192 FE/t when boosted. The input limit is 64 times the base draw, with a minimum of 4,096 FE/t.",
                         )
                     elif draw:
                         limit = self.t(
@@ -393,7 +393,7 @@ class Book:
                     else:
                         limit = self.t(
                             "底座自带 32,000 FE 储备，顶面不接线。底座本身不耗电，功耗取决于正上方的厨具。",
-                            "The base reserves 32,000 FE. Connect power on any face except the top. Only the appliance above consumes FE.",
+                            "The base stores 32,000 FE and accepts power on any face except the top. The base itself draws no power; consumption depends on the appliance placed above it.",
                         )
                     gauges = {g["role"] for g in self.layouts[key]["gauges"]}
                     has_fluid_in = bool(
@@ -403,13 +403,14 @@ class Book:
                         gauges & {"juice", "sauce", "porridge", "spirit", "ethanol"}
                     )
                     core_cn = (
-                        "四个升级槽支持{mhera:overclocker_upgrade}和{mhera:transformer_upgrade}，"
-                        "也可以安装{mhera:energy_storage_upgrade}或{mhera:redstone_inverter_upgrade}。每片 I/O升级将输入上限提高至原来的 4 倍，最多 4 片。每片储能升级增加 40,000 FE。"
+                        "四个升级槽支持{mhera:overclocker_upgrade}和 {mhera:transformer_upgrade}，"
+                        "也可以安装{mhera:energy_storage_upgrade}或{mhera:redstone_inverter_upgrade}。"
+                        "每片 I/O升级会把输入上限提高至原来的 4 倍（最多 4 片），储能升级每片增加 40,000 FE。"
                     )
                     core_en = (
                         "The four upgrade slots accept {mhera:overclocker_upgrade}, "
                         "{mhera:transformer_upgrade}, {mhera:energy_storage_upgrade}, "
-                        "and {mhera:redstone_inverter_upgrade}. Each I/O Upgrade multiplies the input limit by 4, up to four upgrades. Each storage upgrade adds 40,000 FE."
+                        "and {mhera:redstone_inverter_upgrade}. Each I/O Upgrade multiplies the input limit by 4 (up to four), and each Energy Storage upgrade adds 40,000 FE."
                     )
                     item_cn = (
                         "做自动化时兼容物品抽入（{mhera:pulling_upgrade}、{mhera:advanced_pulling_upgrade}）"
@@ -424,7 +425,7 @@ class Book:
                         upgrades = self.t(
                             core_cn
                             + item_cn
-                            + "，流体接口也能装{mhera:fluid_pulling_upgrade}与{mhera:fluid_ejector_upgrade}。",
+                            + "，流体接口还可以安装{mhera:fluid_pulling_upgrade}和{mhera:fluid_ejector_upgrade}。",
                             core_en
                             + " "
                             + item_en
@@ -434,7 +435,7 @@ class Book:
                         upgrades = self.t(
                             core_cn
                             + item_cn
-                            + "，进液还能装{mhera:fluid_pulling_upgrade}。",
+                            + "，输入流体时还可以安装{mhera:fluid_pulling_upgrade}。",
                             core_en
                             + " "
                             + item_en
@@ -444,7 +445,7 @@ class Book:
                         upgrades = self.t(
                             core_cn
                             + item_cn
-                            + "，排液还能装{mhera:fluid_ejector_upgrade}。",
+                            + "，输出流体时还可以安装{mhera:fluid_ejector_upgrade}。",
                             core_en
                             + " "
                             + item_en
@@ -597,14 +598,16 @@ class Book:
                         f"在 {vers} 中{act_zh}会获得 {duration} 秒{name}效果"
                     )
                     clauses_en.append(
-                        f"In {vers}, {gerund_low_en} this grants {name} for {duration} seconds."
+                        f"In {vers}, {gerund_low_en} this grants {name} for {duration} seconds"
                     )
                 else:
                     clauses_zh.append(f"在 {vers} 中则会获得 {duration} 秒{name}效果")
                     clauses_en.append(
-                        f"In {vers}, it grants {name} for {duration} seconds."
+                        f"while in {vers} it grants {name} for {duration} seconds"
                     )
-            lines.append(self.t("，".join(clauses_zh) + "。", " ".join(clauses_en)))
+            lines.append(
+                self.t("，".join(clauses_zh) + "。", ", ".join(clauses_en) + ".")
+            )
 
         return self.t("", " ").join(lines)
 
@@ -617,7 +620,7 @@ class Book:
         others = self.join(links)
         return self.t(
             f"用同一种原料还可以制作{others}。",
-            f"You can also turn the same ingredient into {others}.",
+            f"The same ingredient can also be turned into {others}.",
         )
 
     def supplier(self, key):
@@ -626,8 +629,8 @@ class Book:
     def can_loot_note(self, source):
         if source == "minecraft:enchanted_golden_apple":
             return self.t(
-                "地牢、废弃矿井、沙漠神殿、林地府邸、废弃传送门、猪灵堡垒宝藏室和远古城市的战利品箱里也有极低概率直接开出这种罐头。",
-                "You also have a very small chance to find this can directly in dungeon, mineshaft, desert pyramid, woodland mansion, ruined portal, bastion treasure, and ancient city chests.",
+                "这种罐头有极低概率直接出现在地牢、废弃矿井或沙漠神殿的战利品箱里，林地府邸和废弃传送门，以及猪灵堡垒宝藏室和远古城市的箱子里也一样。",
+                "You also have a very small chance to find this can directly in dungeon, mineshaft, and desert pyramid chests, as well as in woodland mansions, ruined portals, bastion treasure rooms, and ancient cities.",
             )
         if source in (
             "minecraft:chorus_fruit",
@@ -644,13 +647,13 @@ class Book:
             "kaleidoscope_tavern:gold_grape",
         ):
             return self.t(
-                "地牢、神殿、沉船宝藏、埋藏的宝藏、要塞、下界遗迹、远古城市和末地城等战利品箱里也有机会直接找到它。",
-                "You can also find this can in dungeon, temple, treasure, stronghold, Nether, ancient city, and end city loot chests.",
+                "地牢、神殿和要塞的战利品箱里也有机会直接找到它，沉船宝藏和埋藏的宝藏，以及下界遗迹、远古城市和末地城等箱子里也一样。",
+                "You can also find this can in dungeon, temple, and stronghold loot chests, as well as in treasure, Nether, ancient city, and end city chests.",
             )
         if source == "minecraft:poisonous_potato":
             return self.t(
-                "沉船补给箱、废弃矿井、地牢和林地府邸的箱子里偶尔也能翻到它。",
-                "It also turns up occasionally in shipwreck supply, mineshaft, dungeon, and woodland mansion chests.",
+                "沉船补给箱和废弃矿井里偶尔也能翻到它，地牢和林地府邸的箱子里同样如此。",
+                "It also turns up occasionally in shipwreck supply and mineshaft chests, as well as in dungeons and woodland mansions.",
             )
         if source in (
             "minecraft:dried_kelp",
@@ -660,17 +663,17 @@ class Book:
             "farmersdelight:cooked_salmon_slice",
         ):
             return self.t(
-                "村庄渔夫小屋、沉船、海底废墟和埋藏的宝藏等战利品箱里也有机会直接开出它。",
-                "You can also find this can in village fisher, shipwreck, ocean ruin, and buried treasure chests.",
+                "村庄渔夫小屋和沉船的战利品箱里也有机会直接开出它，海底废墟和埋藏的宝藏等箱子里同样如此。",
+                "You can also find this can in village fisher and shipwreck chests, as well as in ocean ruins and buried treasure.",
             )
         if source == "kaleidoscope_tavern:ice_grape":
             return self.t(
-                "雪屋、雪原和针叶林村庄、远古城市冰窖以及海底废墟等箱子里也有机会直接开出它。",
-                "You can also find this can in igloo, snowy and taiga village, ancient city ice box, and ocean ruin chests.",
+                "雪屋、雪原和针叶林村庄的箱子里也有机会直接开出它，远古城市冰窖和海底废墟等箱子里同样如此。",
+                "You can also find this can in igloo, snowy village, and taiga village chests, as well as in ancient city ice boxes and ocean ruins.",
             )
         return self.t(
-            "除了自己加工，探索村庄、沉船、地牢、矿井、神殿或各类遗迹的战利品箱时也有机会直接找到它。",
-            "Besides canning it yourself, you can also find this can in village, shipwreck, dungeon, mineshaft, temple, and ruin loot chests.",
+            "除了自己加工，村庄、沉船和地牢的战利品箱里也有机会直接找到它，矿井、神殿和各类遗迹的箱子里同样如此。",
+            "Besides canning it yourself, you can also find this can in village, shipwreck, and dungeon loot chests, as well as in mineshafts, temples, and ruins.",
         )
 
     def canned(self, row):
@@ -694,11 +697,23 @@ class Book:
             "minecraft:stick": ("和原料原本带的木棍", " and the original stick"),
             "": ("", ""),
         }[food["return_item"]][self.i]
+        effect_entries = self.effects.get(source, [])
         effect = self.effects_for(source, verb="eat")
-        if effect:
+        harmful = bool(effect_entries) and all(
+            e.get("handler") == "cvera:magic_damage"
+            or e.get("effect") in NEGATIVE_EFFECTS
+            for e in effect_entries
+        )
+        multi = sum(1 for e in effect_entries if not e.get("versions")) > 1
+        if harmful:
+            use = self.t(
+                f"即使饱食度已经满到 20 也能吃下去补足饱和度，不过上面的负面影响同样会生效。吃完后会退回{{empty_can}}{returned}。",
+                f"You can eat this even at full hunger to top up saturation, though its drawback still applies. Finishing it returns the {{empty_can}}{returned}.",
+            )
+        elif effect:
             use = self.t(
                 f"即使饱食度已经满到 20 也能吃下去，方便补足饱和度或触发上面的效果。吃完后会退回{{empty_can}}{returned}。",
-                f"You can eat this even at full hunger to top up saturation or trigger its effect. Finishing it returns the {{empty_can}}{returned}.",
+                f"You can eat this even at full hunger to top up saturation or trigger {'its effects' if multi else 'its effect'}. Finishing it returns the {{empty_can}}{returned}.",
             )
         else:
             use = self.t(
@@ -791,7 +806,7 @@ class Book:
                     )
                 else:
                     prep = self.t(
-                        f"把{process}切到「制酱」模式，放入 {qty}就能打出 {amount} mB {fluid_zh}，正好够装一瓶。",
+                        f"把{process}切到“制酱”模式，放入 {qty}就能打出 {amount} mB {fluid_zh}，正好够装一瓶。",
                         f"Set a {process} to Purée mode and load {qty} to make {amount} mB of purée, enough for one bottle.",
                     )
                 remainder = self.foods[source]["return_item"]
@@ -813,27 +828,27 @@ class Book:
                     else self.t("甜浆果", "Sweet Berry")
                 )
                 prep = self.t(
-                    f"这种果汁由森罗酒馆产出，把它的{fruit}汁原液通过管道或容器送到灌装设备即可装瓶。用本模组榨汁机榨原版浆果得到的是{{bottle/juice/minecraft/{berry}}}，这两种汁液属于不同流体，需要分开存放。",
+                    f"这种果汁由森罗酒馆产出，把它的{fruit}汁原液通过管道或容器送到灌装设备即可装瓶。用农厨纪元的榨汁机榨原版浆果得到的是{{bottle/juice/minecraft/{berry}}}，这两种汁液属于不同流体，需要分开存放。",
                     f"This juice comes from Kaleidoscope Tavern. Pipe or transfer its {fruit} Juice to a bottling machine to fill bottles. Pressing vanilla berries in Cultivera's juicer produces {{bottle/juice/minecraft/{berry}}} instead, so keep the two fluids in separate tanks.",
                 )
                 tags.append(fruit)
             use = self.t(
                 f"把原液送进{{mhera:fluid_bottler}}（或{{mhera:canner}}的灌装模式）即可灌装到玻璃瓶里，{'喝完' if is_juice else '食用后'}会退回空玻璃瓶。也可以直接灌进{{meal_flask}}随身携带。",
-                f"Bottle the liquid in a {{mhera:fluid_bottler}} or using the filling mode of a {{mhera:canner}}; {'drinking' if is_juice else 'finishing'} it returns the empty glass bottle. You can also load the liquid into a {{meal_flask}}.",
+                f"Use a {{mhera:fluid_bottler}} or the filling mode of a {{mhera:canner}} to bottle the liquid; {'drinking' if is_juice else 'finishing'} it returns the empty glass bottle. You can also load the liquid into a {{meal_flask}}.",
             )
             effect = self.effects_for(source, verb="drink" if is_juice else "eat")
         extras = {
             "cvera:sauce/cvera/grape": (
                 "装有农夫乐事时，把 250 mB 葡萄酱和 2 份面团送进{mhera:chemical_reaction_pool}，就能做出 2 个{grape_roll_dough}。",
-                "With Farmer's Delight installed, combine 250 mB of this purée with 2 wheat dough in a {mhera:chemical_reaction_pool} to make 2 {grape_roll_dough}.",
+                "With Farmer's Delight installed, combine 250 mB of this purée with 2 wheat dough in a {mhera:chemical_reaction_pool} to make 2 portions of {grape_roll_dough}.",
             ),
             "cvera:sauce/minecraft/cooked_beef": (
                 "装有农夫乐事时，把 250 mB 牛肉酱、1 根{corn}和 1 份面团送进{mhera:chemical_reaction_pool}，就能拌出 2 份{corn_beef_patty_mix}。",
-                "With Farmer's Delight installed, combine 250 mB of this purée with 1 {corn} and 1 wheat dough in a {mhera:chemical_reaction_pool} to make 2 {corn_beef_patty_mix}.",
+                "With Farmer's Delight installed, combine 250 mB of this purée with 1 {corn} and 1 wheat dough in a {mhera:chemical_reaction_pool} to make 2 portions of {corn_beef_patty_mix}.",
             ),
             "cvera:juice/farmersdelight/tomato": (
                 "把 250 mB 番茄汁、1 份生意面和 1 个洋葱送进{mhera:chemical_reaction_pool}，就能配出 1 份{tomato_noodle_mix}。",
-                "Combine 250 mB of this juice with 1 raw pasta and 1 onion in a {mhera:chemical_reaction_pool} to make 1 {tomato_noodle_mix}.",
+                "Combine 250 mB of this juice with 1 raw pasta and 1 onion in a {mhera:chemical_reaction_pool} to make 1 portion of {tomato_noodle_mix}.",
             ),
             "cvera:sauce/farmersdelight/tomato": (
                 "把 250 mB 鲜番茄酱和 1 只空碗送进{mhera:chemical_reaction_pool}，可以直接盛成 1 碗农夫乐事番茄酱。",
@@ -901,7 +916,7 @@ class Book:
         rounds = self.t(f"{n} 轮", f"{n} round" if n == 1 else f"{n} rounds")
         if route == "ferment":
             process = self.t(
-                f"每批需要 {batch_text}。把目标品质设为「{grade_name}」并发酵 {rounds}，用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
+                f"每批需要 {batch_text}。把目标品质设为“{grade_name}”并发酵 {rounds}，用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
                 f"Each batch takes {batch_text}. Set the target grade to {grade_name} and ferment for {rounds}; a {{barrel}} takes {wood_dur}, while an {{iron_barrel}} takes {iron_dur}.",
             )
             output = self.t(
@@ -915,7 +930,7 @@ class Book:
                 )
         elif route == "mash":
             process = self.t(
-                f"先在酒桶里放入 {batch_text}，把目标品质设为「{grade_name}」并发酵 {rounds}，酿出 1,000 mB 酒醪。用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
+                f"先在酒桶里放入 {batch_text}，把目标品质设为“{grade_name}”并发酵 {rounds}，酿出 1,000 mB 酒醪。用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
                 f"First ferment {batch_text} for {rounds} at the {grade_name} grade to make 1,000 mB of mash. A {{barrel}} takes {wood_dur}, and an {{iron_barrel}} takes {iron_dur}.",
             )
             output = self.t(
@@ -925,7 +940,7 @@ class Book:
         else:
             base_link = self.link("bottle/wine/" + route + "/" + grade)
             process = self.t(
-                f"先按红葡萄酒的配方，用 {batch_text}把酒酿到「{grade_name}」品质（发酵 {rounds}）。用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
+                f"先按红葡萄酒的配方，用 {batch_text}把酒酿到“{grade_name}”品质（发酵 {rounds}）。用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
                 f"Start by brewing {base_link} from {batch_text} over {rounds}. That takes {wood_dur} in a {{barrel}}, or {iron_dur} in an {{iron_barrel}}.",
             )
             output = self.t(

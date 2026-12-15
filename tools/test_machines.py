@@ -78,7 +78,7 @@ def run(mc, capture, language, standalone=False):
         ):
             print(line, flush=True)
     expected = (
-        ["CVERA CAPTURE OK 14", "CVERA CAPTURE client control acknowledged"]
+        ["CVERA CAPTURE OK 14", "CVERA CAPTURE client control acknowledged", "CVERA PRESET CLIENT OK"]
         if capture
         else ["CVERA LIVE NETWORK", "CVERA MACHINE SPI OK", "required tests passed"]
     )

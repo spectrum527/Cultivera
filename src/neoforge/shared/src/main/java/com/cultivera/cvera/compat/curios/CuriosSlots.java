@@ -15,7 +15,7 @@ import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 public final class CuriosSlots {
     private CuriosSlots() {}
 
-    /** Mounts the low-priority head binding only when its exact dependency is available. */
+    /** Mounts the low-priority head binding only when a compatible Curios version is available. */
     public static void install(IEventBus bus) {
         bus.addListener(
                 AddPackFindersEvent.class,

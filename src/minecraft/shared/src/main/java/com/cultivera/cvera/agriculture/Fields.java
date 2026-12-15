@@ -20,8 +20,7 @@ public final class Fields {
             BiFunction<String, Supplier<Block>, Supplier<? extends Block>> blocks) {
         for (var species : List.of("grape", "hops", "flax", "sorghum", "corn")) {
             String path = species + "_crop";
-            var profile = Catalogs.plan().crops().get("cvera:" + path);
-            String seed = profile.seed().substring(6);
+            String seed = Catalogs.fieldSeed("cvera:" + path).substring("cvera:".length());
             var crop = blocks.apply(path, () -> new FieldCrop(species, seed));
             blocks.apply(
                     "wild_" + species,

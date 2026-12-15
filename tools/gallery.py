@@ -48,7 +48,7 @@ def data():
                 supply=m["supply"],
                 draw=m["fe_per_tick"],
                 ticks=m["ticks"],
-                image=picture(TEXTURES / f"block/{key}_active.png"),
+                image=picture(TEXTURES / f"block/{key}.png"),
             )
         )
     for i, entry in enumerate(items):

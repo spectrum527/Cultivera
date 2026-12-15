@@ -6,6 +6,7 @@ import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -88,11 +89,17 @@ final class PanelCaptureStages {
                     mc.player.closeContainer();
                     timeout = 0;
                     stage = 6;
+                } else if (Catalogs.modules().enabled("curios")) {
+                    mc.player.closeContainer();
+                    mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                    mc.options.fov().set(30);
+                    timeout = 0;
+                    stage = 8;
                 } else {
                     stage = -1;
                     mc.stop();
                 }
-            } else if (stage == 6
+            } else if ((stage == 6 || stage == 8)
                     && BaseShot.screen(mc)
                             instanceof net.minecraft.client.gui.screens.PauseScreen) {
                 BaseShot.show(mc, null);
@@ -109,6 +116,21 @@ final class PanelCaptureStages {
                     && Files.isRegularFile(Path.of("screenshots/probe.png"))
                     && Files.size(Path.of("screenshots/probe.png")) > 1024) {
                 LogUtils.getLogger().info("CVERA PROBE CAPTURE OK barrel");
+                stage = -1;
+                mc.stop();
+            } else if (stage == 8 && BaseShot.screen(mc) == null && timeout > 20) {
+                FarmChecks.test(
+                        top.theillusivec4.curios.api.client.CuriosRendererRegistry.getRenderer(
+                                                com.cultivera.cvera.Content.item("meal_flask"))
+                                        .orElse(null)
+                                instanceof com.cultivera.cvera.compat.curios.FlaskRenderer,
+                        "Missing Curios meal flask renderer");
+                BaseShot.save(mc, "meal_flask.png");
+                stage = 9;
+            } else if (stage == 9
+                    && Files.isRegularFile(Path.of("screenshots/meal_flask.png"))
+                    && Files.size(Path.of("screenshots/meal_flask.png")) > 1024) {
+                LogUtils.getLogger().info("CVERA FLASK CAPTURE OK");
                 stage = -1;
                 mc.stop();
             }

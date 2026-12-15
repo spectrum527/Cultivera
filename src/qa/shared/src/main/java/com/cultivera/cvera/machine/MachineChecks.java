@@ -237,6 +237,11 @@ public final class MachineChecks {
         var plugin = new Fixture();
         try (var registration =
                 MachineRecipes.contribute("can_shaper", "fixture:flint", 5, plugin)) {
+            tick(1);
+            check(node.status() == MachineStatus.NEED_TOOL, "missing extension hint");
+            plugin.hint = "running";
+            tick(1);
+            check(node.status() == MachineStatus.IDLE, "invalid extension status");
             check(
                     input.insertItem(0, flint, true).isEmpty() && node.item(0).isEmpty(),
                     "addon simulation");
@@ -289,6 +294,12 @@ public final class MachineChecks {
     private static final class Fixture implements MachineRecipes.Extension {
         private int started, finished;
         private boolean allow, readOnly;
+        private String hint = "need_tool";
+
+        @Override
+        public String missing(MachineInput in) {
+            return hint;
+        }
 
         @Override
         public Spec spec() {

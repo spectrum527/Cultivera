@@ -62,11 +62,14 @@ record MachineTransfers(MachineNode node) implements MachineAutomation.FluidTran
                             if (from.isEmpty()) continue;
                             var rest = job.insert(slot, from, false);
                             if (!rest.isEmpty()
-                                    && job.layout.path().equals("electric_pot")
+                                    && !job.preset
+                                    && job.holdingSlot >= 0
                                     && !job.filter.isEmpty()
-                                    && slot < 6) {
-                                for (int other = 0; other < 6 && !rest.isEmpty(); other++)
-                                    if (other != slot && node.itemPort(face, other, true))
+                                    && job.ingredients.contains(slot)) {
+                                for (int other : job.ingredients)
+                                    if (!rest.isEmpty()
+                                            && other != slot
+                                            && node.itemPort(face, other, true))
                                         rest = job.insert(other, rest, false);
                             }
                             if (!rest.isEmpty()) {

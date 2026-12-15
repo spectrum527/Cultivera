@@ -122,9 +122,55 @@ final class PanelCaptureStages {
                             && mc.screen != null) {
                         if (menu.slots.size() != menu.layout().slots().size())
                             throw new IllegalStateException("Slot count " + PANELS.get(step));
-                        stage = 6;
+                        stage = menu.book() == null ? 6 : 12;
                         wait = 10;
                     }
+                }
+                case 12 -> {
+                    var menu = (MachineMenu) mc.player.containerMenu;
+                    var sauce = WorkshopPlatform.itemStack("farmersdelight:tomato_sauce", 1);
+                    for (int i = 0; i < PresetPage.SIZE; i++) {
+                        if (!menu.book().icon(i).is(sauce.getItem())) continue;
+                        click(mc, 186 + i % 4 * 20, 28 + i / 4 * 20);
+                        wait = 8;
+                        stage = 13;
+                        return;
+                    }
+                    if (menu.value(MachineMenu.Field.PAGE) + 1
+                            >= menu.value(MachineMenu.Field.PAGES))
+                        throw new IllegalStateException("Missing tomato sauce preset");
+                    click(mc, 247, 107);
+                    wait = 6;
+                }
+                case 13 -> {
+                    var menu = (MachineMenu) mc.player.containerMenu;
+                    if (menu.value(MachineMenu.Field.PRESET) <= 0
+                            || !menu.book()
+                                    .icon(PresetPage.VESSEL)
+                                    .is(net.minecraft.world.item.Items.BOWL)
+                            || menu.getSlot(0).hasItem())
+                        throw new IllegalStateException("Empty pot selection failed");
+                    for (int i = 0; i < 2; i++)
+                        mc.gameMode.handleInventoryMouseClick(
+                                menu.containerId,
+                                menu.layout().size() + i,
+                                0,
+                                net.minecraft.world.inventory.ClickType.QUICK_MOVE,
+                                mc.player);
+                    stage = 14;
+                    wait = 12;
+                }
+                case 14 -> {
+                    var menu = (MachineMenu) mc.player.containerMenu;
+                    if (menu.getSlot(0).getItem().getCount() != 8
+                            || menu.getSlot(7).getItem().getCount() != 4
+                            || menu.value(MachineMenu.Field.PROGRESS) <= 0)
+                        throw new IllegalStateException("Preset buffer quick move failed");
+                    LogUtils.getLogger()
+                            .info(
+                                    "CVERA PRESET CLIENT OK empty selection, stacked ingredients, bowls and progress");
+                    stage = 6;
+                    wait = 104;
                 }
                 case 6 -> {
                     if (!(mc.player.containerMenu instanceof MachineMenu menu)
@@ -283,13 +329,8 @@ final class PanelCaptureStages {
                     default -> "";
                 };
         if (path.equals("electric_pot")) {
-            node.filter = "farmersdelight:cooking/tomato_sauce";
-            var pile = WorkshopPlatform.itemStack(sample, 8);
-            var port = new NativeItems(node, net.minecraft.core.Direction.UP);
-            for (int slot = 0; slot < 6 && !pile.isEmpty(); slot++)
-                pile = port.insertItem(slot, pile, false);
-            if (!pile.isEmpty() || node.item(0).getCount() != 4 || node.item(1).getCount() != 4)
-                throw new IllegalStateException("Locked ingredient split");
+            player.getInventory().setItem(9, WorkshopPlatform.itemStack(sample, 8));
+            player.getInventory().setItem(10, WorkshopPlatform.itemStack("minecraft:bowl", 4));
         } else if (!sample.isEmpty())
             node.put(
                     0,
@@ -316,8 +357,6 @@ final class PanelCaptureStages {
                     default -> "";
                 };
         if (!second.isEmpty()) node.put(1, WorkshopPlatform.itemStack(second, 1));
-        if (path.equals("electric_pot"))
-            node.put(7, WorkshopPlatform.itemStack("minecraft:bowl", 4));
         if (layout.passive()) node.mode = 2;
         int ticks =
                 layout.passive()

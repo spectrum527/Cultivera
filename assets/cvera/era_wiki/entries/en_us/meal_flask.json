@@ -26,7 +26,7 @@
         },
         {
           "type": "paragraph",
-          "text": "With Curios installed, equip the flask in a functional head slot and sneak-right-click to toggle automatic feeding; cosmetic slots do nothing. Any status effects or side effects from the underlying food still apply."
+          "text": "With Curios installed, equip the flask in a functional Head slot for automatic feeding. Cosmetic slots only display the flask. Sneak and right-click with the flask in hand to toggle automatic feeding. Both beneficial and harmful food effects still apply."
         }
       ]
     },

@@ -33,7 +33,7 @@ ARTICLES = {
         (
             "成熟葡萄藤可以反复采摘，每次能收 2 到 3 串，既能直接吃，也能榨汁、制酱或酿酒。",
             "用{grape_seeds}种出藤蔓后，等成熟了右键采摘，每次会收获 2 到 3 串葡萄。采完后植株会退回第 4 阶段，不用重新播种，过一段时间还会再次结果。直接吃一串可以恢复 2 点饱食度和 1.2 点饱和度。",
-            "2 串葡萄可以放进{juicer}榨出{bottle/juice/cvera/grape|葡萄汁}，或者在{food_processor}里打成{bottle/sauce/cvera/grape|葡萄酱}，葡萄酱还能用来制作{grape_roll_dough}。攒够 4 串葡萄并配上 1,000 mB 水送进{barrel}，就能酿出一批{bottle/wine/red_wine/young|红葡萄酒}。",
+            "2 串葡萄可以放进{juicer}榨出 250 mB {bottle/juice/cvera/grape|葡萄汁}，或者在{food_processor}里打成{bottle/sauce/cvera/grape|葡萄酱}，葡萄酱还能用来制作{grape_roll_dough}。攒够 4 串葡萄并配上 1,000 mB 水送进{barrel}，就能酿出一批{bottle/wine/red_wine/young|红葡萄酒}。",
         ),
         (
             "A ripe grape vine can be picked repeatedly for 2 to 3 grapes at a time, and the fruit works for eating, juicing, pureeing, or brewing.",
@@ -49,7 +49,7 @@ ARTICLES = {
         ),
         (
             "Planting stock for hops, gathered from wild vines near rivers and swamps or bought from apprentice farmers.",
-            "Gather wild hops near rivers and swamps to get a rhizome, or buy one from an apprentice farmer villager. Plant it on farmland next to a wooden fence or beneath a Farmer's Delight rope. Past stage 3 the vine needs that support to grow, and bone meal cannot skip the check.",
+            "Gather wild hops near rivers and swamps to get a rhizome, or buy one from an apprentice farmer villager. Plant it on farmland next to a wooden fence or beneath a Farmer's Delight rope. Past stage 3 the vine needs that support to grow, and bone meal cannot bypass this requirement.",
             "Right-click the mature vine to pick {hops} repeatedly. Break the root block if you want to recover the rhizome and replant it elsewhere.",
         ),
     ),
@@ -126,14 +126,14 @@ ARTICLES = {
         (
             "Eat corn raw, roast it over a campfire, cook porridge, mix patty filling, or ferment mash for whiskey.",
             "Grow corn from {corn_kernels}. Eating a fresh ear restores 2 hunger and 1.2 saturation, while roasting it over a campfire turns it into much more filling {roasted_corn}.",
-            "Two ears cook into two bowls of {bowl/corn_porridge|corn porridge} in a {porridge_cooker}, and one ear goes into a batch of two {corn_beef_patty_mix|corn beef patty mixes}. Four ears ferment into mash in a {barrel} so a {distiller} can turn it into {bottle/wine/corn_whiskey/young|Corn Whiskey}.",
+            "Two ears and 500 mB of water cook into two bowls of {bowl/corn_porridge|corn porridge} in a {porridge_cooker}, and one ear goes into a batch of two {corn_beef_patty_mix|corn beef patty mixes}. Four ears ferment into mash in a {barrel} so a {distiller} can turn it into {bottle/wine/corn_whiskey/young|Corn Whiskey}.",
         ),
     ),
     "sorghum": (
         (
             "高粱不需要单独拆种子，采下来就能直接种，每株成熟后能收 3 到 5 粒。",
             "在热带草原可以找到野生高粱，也能向学徒级农民村民购买。高粱和玉米一样会长到两格高，种在耕地上时记得给正上方留出一格空位，收割后留 1 粒接着种就行。",
-            "把高粱放进处于干磨模式的{food_processor}里可以磨成{sorghum_flour}，用 2 粒还能在{porridge_cooker}里煮出两碗{bowl/sorghum_porridge|高粱粥}。攒够 4 粒放进{barrel}发酵成酒醪，再经{distiller}蒸馏，就能得到{bottle/wine/sorghum_spirit/young|高粱烧}。",
+            "在干磨模式的{food_processor}里可以把高粱磨成{sorghum_flour}，用 2 粒还能在{porridge_cooker}里煮出两碗{bowl/sorghum_porridge|高粱粥}。攒够 4 粒放进{barrel}发酵成酒醪，再经{distiller}蒸馏，就能得到{bottle/wine/sorghum_spirit/young|高粱烧}。",
         ),
         (
             "Plant sorghum directly without separate seeds; each mature stalk yields 3 to 5 grains.",
@@ -155,16 +155,16 @@ ARTICLES = {
     ),
     "meal_flask": (
         (
-            "能装 8,000 mB 果蔬汁、酱料或粥的随身餐瓶，每次喝下去都会把饱食度和饱和度一次性补满。",
+            "随身餐瓶可装 8,000 mB 果蔬汁、酱料或粥，每次喝下去都会把饱食度和饱和度一次性补满。",
             "合成餐瓶时必须使用完全排空的{mhera:fluid_cell}。做好后，用{mhera:canner}的灌装模式往里注入一种果汁、酱料或粥就能使用。想换别的食物时必须先把瓶里剩下的液体排空，各种酒类也不能装进餐瓶。",
-            "只要饱食度低于 20，长按右键就能喝。餐瓶会分别算补满饱食度和补满饱和度需要多少液体，按更费液体的那一项一次性扣除，不足 1 mB 按 1 mB 算。如果里面的液体带有特殊效果（比如粥或金苹果汁），用量会按 250 mB 一整份向上取整。比如饱食度 14、饱和度 5 时，喝苹果汁要消耗 1,563 mB。剩的液体不够一次性补满时不会扣液；饱食度已经满到 20 时，就算饱和度见底也不能单独补。",
-            "如果安装了 Curios，可以把餐瓶戴在功能头饰槽里，潜行右键就能开关自动进食，戴在外观槽里不会生效。原料原本带的食用效果（包括正面增益和负面效果）在用餐瓶喝的时候照常触发。",
+            "只要饱食度低于 20，长按右键就能喝。餐瓶会分别计算补满饱食度和补满饱和度所需的液体量，按较多的一项一次性扣除，并按整数 mB 向上取整。如果里面的液体带有特殊效果（比如粥或金苹果汁），用量会按 250 mB 一整份向上取整。比如饱食度 14、饱和度 5 时，喝苹果汁要消耗 1,563 mB。剩下的液体不够一次性补满时不会饮用；饱食度已经满到 20 时，就算饱和度见底也不能单独补。",
+            "安装 Curios 后，把餐瓶放进“首饰”栏的功能槽就能自动进食。外观槽只显示餐瓶。手持餐瓶时，潜行右键可开关自动进食。原料的增益和负面效果都会保留。",
         ),
         (
             "Holds 8,000 mB of juice, purée, or porridge, and refills both hunger and saturation to full in one drink.",
             "Use a completely empty {mhera:fluid_cell} when crafting the flask. Fill it with one kind of juice, purée, or porridge using the filling mode of a {mhera:canner}. Empty the flask before switching to another food. Alcohol cannot be loaded into it.",
             "Hold right-click whenever your hunger is below 20. The flask checks how much liquid it takes to fill your hunger and how much it takes to fill your saturation, then draws the larger amount rounded up to the next mB. If the liquid has a special effect, such as porridge or golden apple juice, the dose rounds up to full 250 mB servings instead. For example, at 14 hunger and 5 saturation, apple juice costs 1,563 mB. If not enough liquid remains for a full refill, it drinks nothing, and you cannot drink at 20 hunger just to top up saturation.",
-            "With Curios installed, equip the flask in a functional head slot and sneak-right-click to toggle automatic feeding; cosmetic slots do nothing. Any status effects or side effects from the underlying food still apply.",
+            "With Curios installed, equip the flask in a functional Head slot for automatic feeding. Cosmetic slots only display the flask. Sneak and right-click with the flask in hand to toggle automatic feeding. Both beneficial and harmful food effects still apply.",
         ),
     ),
     "ethanol_cell": (
@@ -203,7 +203,7 @@ ARTICLES.update(
             ),
             (
                 "Dry-milled from wheat; mix it with water to make dough.",
-                "Switch a {food_processor} to milling mode and load wheat. Each wheat yields 1 flour with no water required.",
+                "Switch a {food_processor} to Mill mode and load wheat. Each wheat yields 1 flour with no water required.",
                 "When Farmer's Delight is installed, combine 2 wheat flour and 250 mB of water in a {mhera:chemical_reaction_pool} to get 2 wheat dough, ready for {grape_roll_dough} or {corn_beef_patty_mix}.",
             ),
         ),
@@ -214,7 +214,7 @@ ARTICLES.update(
             ),
             (
                 "Milled from sorghum grain as the first step toward sorghum flatbread.",
-                "Mill {sorghum} in a {food_processor} at one grain per portion of flour. Combine 2 flour and 250 mB of water in a {mhera:chemical_reaction_pool} to make 2 {sorghum_dough}.",
+                "Mill {sorghum} in a {food_processor} at one grain per portion of flour. Combine 2 flour and 250 mB of water in a {mhera:chemical_reaction_pool} to make 2 portions of {sorghum_dough}.",
             ),
         ),
         "sorghum_dough": (
@@ -281,7 +281,7 @@ ARTICLES.update(
         ),
         "tomato_noodles": (
             (
-                "一碗恢复 8 点饱食度和 6 点饱和度的面条，吃完会退回空碗。",
+                "煮熟的番茄汤面，每碗恢复 8 点饱食度和 6 点饱和度，吃完会退回空碗。",
                 "把 1 份{tomato_noodle_mix}放进农夫乐事厨锅或{electric_pot}，煮 200 刻（10 秒）就能做好。如果界面显示面已经煮熟却取不出来，检查一下餐具格里有没有放空碗。",
             ),
             (
@@ -316,8 +316,8 @@ MACHINES = {
     "organic_chamber": (
         (
             "不用消耗样本和泥土，只要通水和通电就能持续培育出更多作物。",
-            "在两个保留格里各放 1 份普通样本（不能带附魔或自定义数据）和 1 块泥土，这两格里的物品不会被消耗。机器每轮消耗 250 mB 水产出 1 份作物；如果额外供入 100 mB {mhera:fertilizer_slurry}，单轮产量会提高到 3 份。装有环保纪元时，也可以用培养液代替肥浆，但两种增效液共用同一个储罐，换液前要先排空。",
-            "以{grape}为例，每轮耗时 300 刻（15 秒），普通批次耗电 19,200 FE，增效批次耗电 57,600 FE。界面里有三档模式可选。选「自动」会在开工时判断增效液够不够，中途补液只会从下一批生效；选「不增效」只用水跑普通批次；选「等待增效」则会一直等到增效液凑够 100 mB 再开始。",
+            "在两个保留格里各放 1 份普通样本（不能带附魔或自定义数据）和 1 块泥土，这两格里的物品不会被消耗。机器每轮消耗 250 mB 水产出 1 份作物；如果额外供入 100 mB {mhera:fertilizer_slurry}，单轮产量会提高到 3 份。装有环保纪元时，也可以用培养液代替肥浆，但两种增效液共用同一个储罐，更换增效液前要先排空。",
+            "以{grape}为例，每轮耗时 300 刻（15 秒），普通批次耗电 19,200 FE，增效批次耗电 57,600 FE。界面里有三档模式可选。“自动”模式会在开工时判断增效液够不够，中途补充只会从下一批生效；“不增效”只用水运行普通批次，“等待增效”则会等到增效液凑够 100 mB 再开始。",
         ),
         (
             "Uses water and power to grow extra crops without consuming the sample or dirt.",
@@ -328,7 +328,7 @@ MACHINES = {
     "soil_enricher": (
         (
             "消耗泥土和有机料，用电批量生产农夫乐事的沃土。",
-            "放入 1 块泥土，再配 1 份腐肉或骨粉，机器每 1,800 刻（90 秒）会消耗它们产出 1 块沃土。如果开工时槽里有 100 mB {mhera:fertilizer_slurry}或环保纪元的培养液，同一批就能产出 2 块沃土，而且不额外增加时间和耗电。",
+            "放入 1 块泥土，再配 1 份腐肉或骨粉，机器每 1,800 刻（90 秒）会消耗它们产出 1 块沃土。如果开工时储罐里有 100 mB {mhera:fertilizer_slurry}或环保纪元的培养液，同一批就能产出 2 块沃土，而且不额外增加时间和耗电。",
             "育肥机不需要供水，但每次加工都会把泥土用掉。如果你想保留泥土来反复复制植物样本，应该改用{organic_chamber}。",
         ),
         (
@@ -341,7 +341,7 @@ MACHINES = {
         (
             "用来给正上方的一台电动厨具供电，并统一管理电池、升级和物品进出料。",
             "把{electric_pot}、{electric_board}或{electric_skillet}直接放在供电底座正上方，再把电网电缆接到供电底座的侧面或底面就能开工。实际配方和耗电量由上方厨具决定，拆掉底座后厨具会立刻暂停。",
-            "电池槽和升级槽都集中在底座里。做自动化时，把漏斗或管道接在底座的底面或侧面，就能穿过底座读写上方厨具的物品槽。",
+            "电池槽和升级槽都集中在底座里。做自动化时，把漏斗或管道接在底座的底面或侧面，就能通过底座存取上方厨具里的物品。",
         ),
         (
             "Supplies power to one electric kitchen appliance placed on top and handles its battery, upgrades, and item transport.",
@@ -352,19 +352,21 @@ MACHINES = {
     "electric_pot": (
         (
             "接在供电底座上使用的自动厨锅，按农夫乐事原配方炖菜、自动盛碗并退回原料残留容器。",
-            "需要放在{kitchen_base}正上方才能通电工作。它有 6 个原料格，烹饪时长沿用农夫乐事原本的配方。如果配方需要多份同种食材，要把它们分开放进不同格子，比如做番茄酱时，2 个番茄要分占两格，同时在餐具格里放入空碗。",
-            "如果菜已经煮好但餐具格里没碗，成品会先留在锅内暂存，等你补齐餐具后自动盛出来。用{tomato_noodle_mix}煮{tomato_noodles}时，也别忘了在餐具格放碗。",
+            "把厨锅放在{kitchen_base}正上方。在右侧预设菜谱中点选菜品，按下方提示把食材放入左边 6 个缓存格，餐具放进餐具格。同种食材可以叠放。做番茄酱时，放入一叠 4 个番茄和 2 只碗就能连续做 2 份。",
+            "默认从厨锅上方送入食材，从左侧送入餐具，从底座下方取出成品，从右侧取回余物。预设模式会等食材、餐具和输出空间都够了再开工。每批完成时统一消耗食材并装盘，烹饪时长沿用原配方。",
+            "点“自由烹饪”可恢复按格配料，同种食材按配方份数分格放。缺少餐具时，煮好的菜先留在锅里，补上餐具就会盛出。切换菜谱前需结束当前批次并盛出余餐。",
         ),
         (
             "Runs Farmer's Delight cooking pot recipes automatically, serving finished dishes into containers and keeping leftover items.",
-            "Set the pot on top of a {kitchen_base} to power it. It has six ingredient slots and keeps each recipe's original cook time. Place duplicate ingredients in separate slots; for tomato sauce, put one tomato in each of two slots and add a bowl to the container slot.",
-            "If no container is available when cooking finishes, the food waits inside the pot and portions itself out as soon as containers arrive. Remember to stock bowls when cooking {tomato_noodle_mix} into {tomato_noodles}.",
+            "Place the pot on a {kitchen_base}. Select a dish on the right, then stock the six buffer slots and the separate container slot. You can stack identical ingredients. For example, one stack of 4 tomatoes and 2 bowls makes 2 servings of tomato sauce in consecutive batches.",
+            "By default, feed ingredients from above and containers from the left. Collect meals below the base and remainders on the right. Presets wait for all ingredients, containers, and output space before drawing power. The pot uses the original cooking time and consumes supplies when it serves the batch.",
+            "Choose Free cooking to place one ingredient per slot again. Finished food waits in the pot if you run out of containers. Finish the current batch and serve any remaining portions before changing recipes.",
         ),
     ),
     "electric_board": (
         (
             "按农夫乐事砧板配方自动切菜和拆解食材，工具附魔与概率副产物都会照常生效。",
-            "放在{kitchen_base}正上方，再放入待切食材和配方要求对应的工具就能开始工作。机器只在完成切割时扣除工具耐久，工具上的时运等附魔以及概率掉落的副产物都会完整保留。用刀切{flax}可以得到 2 份{flax_fiber}，处理稻穗时记得给稻草留出输出槽位。",
+            "放在{kitchen_base}正上方，再放入待切食材和配方对应的工具就能开始工作。机器只在完成切割时扣除工具耐久，工具上的时运等附魔以及概率掉落的副产物都会完整保留。用刀切{flax}可以得到 2 份{flax_fiber}，处理稻穗时记得给稻草留出输出槽位。",
         ),
         (
             "Automates Farmer's Delight cutting board recipes while keeping tool requirements, enchantments, and chance drops.",
@@ -373,7 +375,7 @@ MACHINES = {
     ),
     "electric_skillet": (
         (
-            "一次煎烤一件食材，支持所有能在农夫乐事原版煎锅上使用的营火配方。",
+            "一次煎烤一件食材，支持农夫乐事煎锅可用的全部营火配方。",
             "放在{kitchen_base}正上方就能供电运行。它比直接架营火快得多，比如把{corn}烤成{roasted_corn}，在营火上要等 600 刻（30 秒），用电煎锅只要 120 刻（6 秒）。只有烟熏炉才有的专属配方没法在这里加工。",
         ),
         (
@@ -405,9 +407,9 @@ MACHINES = {
     ),
     "food_processor": (
         (
-            "能在「制酱」和「干磨」两种模式间切换，分别用来打酱液和磨面粉。",
-            "切到「制酱」模式后，可以放入植物食材、熟肉或熟鱼来打酱，不需要加水。比如 2 串葡萄能打出 250 mB {bottle/sauce/cvera/grape|葡萄酱}，再送进{mhera:chemical_reaction_pool}就能做{grape_roll_dough}。",
-            "切到「干磨」模式后同样不用加水，每份小麦能磨出 1 份{wheat_flour}，每粒{sorghum}能磨出 1 份{sorghum_flour}。磨好的粉料从物品输出格取出，打好的酱料则从流体输出面抽取。",
+            "能在“制酱”和“干磨”两种模式间切换，分别用来打酱液和磨面粉。",
+            "切到“制酱”模式后，可以放入植物食材、熟肉或熟鱼来打酱，不需要加水。比如 2 串葡萄能打出 250 mB {bottle/sauce/cvera/grape|葡萄酱}，再送进{mhera:chemical_reaction_pool}就能做{grape_roll_dough}。",
+            "切到“干磨”模式后同样不用加水，每份小麦能磨出 1 份{wheat_flour}，每粒{sorghum}能磨出 1 份{sorghum_flour}。磨好的粉料从物品输出格取出，打好的酱料则从流体输出面抽取。",
         ),
         (
             "Switches between Purée mode for liquid sauces and Mill mode for dry flour.",
@@ -430,7 +432,7 @@ MACHINES = {
     "barrel": (
         (
             "不耗电的木质发酵桶，每批用 1,000 mB 水酿酒，酿到设定的目标品质后自动开阀出液。",
-            "往酒桶里放入配方要求的精确原料数量和 1,000 mB 水就会自动密封发酵，比如 4 串{grape}配水能酿出 1,000 mB 红葡萄酒。每轮发酵耗时 6,000 刻（5 分钟），最多可以连续发酵三轮，品质依次升为标准、佳品和典藏，到达你设定的目标品质后酒桶会自动开阀。",
+            "往酒桶里按配方精确放入原料和 1,000 mB 水就会自动密封发酵，比如 4 串{grape}配水能酿出 1,000 mB 红葡萄酒。每轮发酵耗时 6,000 刻（5 分钟），最多可以连续发酵三轮，品质依次升为标准、佳品和典藏，到达你设定的目标品质后酒桶会自动开阀。",
             "同一批酒只要取走了一部分，桶里剩下的酒就会锁定在当前品质，不会再继续升级。想一次多酿几批可以改用{iron_barrel}，而高粱和玉米酿出的酒醪不能直接饮用，需要送进{distiller}继续蒸馏。",
         ),
         (
@@ -443,7 +445,7 @@ MACHINES = {
         (
             "比普通酒桶更快、容量更大的铁皮酒桶，每轮只需 4,500 刻（3 分 45 秒），一次最多同时酿 4 批同种酒。",
             "使用前先在界面选好 1 到 4 批，再按对应倍数投入原料和水。比如一次酿 4 批红葡萄酒，就需要 16 串{grape}和 4,000 mB 水。多批酒会同步发酵，总耗时只取决于目标品质，不会因为批数增加而变慢。",
-            "和{barrel}一样，只要开始取液，剩余酒液的品质就会立刻锁定；想换别的配方酿造前，也必须先把上一批完全排空。",
+            "和{barrel}一样，只要开始取出酒液，桶里剩余酒液的品质就会立刻锁定；想换别的配方酿造前，也必须先把上一批完全排空。",
         ),
         (
             "Ferments one to four identical batches at once in 4,500 ticks (3 minutes 45 seconds) per round.",
@@ -466,7 +468,7 @@ MACHINES = {
     "rectifier": (
         (
             "从酿好的酒里提炼乙醇，每批处理 250 mB，产出量只看酒种不看品质。",
-            "不同的酒出醇率各不相同，比如每 250 mB 红葡萄酒能提炼 40 mB 乙醇，高粱烧则能提炼 100 mB。不论标准还是典藏，同种酒的乙醇产量都一样，提高品质只会延长喝下去的增益时间，所以打算做燃料的酒酿完第一轮就行。高粱和玉米酿出的酒醪不能直接精馏，要先经过{distiller}。",
+            "不同的酒能提炼出的乙醇量各不相同，比如每 250 mB 红葡萄酒能提炼 40 mB 乙醇，高粱烧则能提炼 100 mB。不论标准还是典藏，同种酒的乙醇产量都一样，提高品质只会延长喝下去的增益时间，所以打算做燃料的酒酿完第一轮就行。高粱和玉米酿出的酒醪不能直接精馏，要先经过{distiller}。",
             "攒够 1,000 mB 乙醇就能装满 1 个{ethanol_cell}或 1 只{ethanol_bucket}，拿去放进{mhera:semifluid_generator}发电。",
         ),
         (

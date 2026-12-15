@@ -36,11 +36,13 @@ python3 tools/export_optional.py /path/to/world-copy /path/to/optional-items.csv
 | --- | --- | --- | --- | --- |
 | Forge 1.19.2 | 关闭 | 关闭 | 5.1.6.4 | 4.0.0 |
 | Forge 1.20.1 | 1.7.0 | 1.2.0 | 5.14.1 | 4.0.0 |
-| NeoForge 1.21.1 | 1.7.0 | 1.2.0 | 9.6.0 | 4.0.0 |
+| NeoForge 1.21.1 | 1.7.0 | 1.2.0 | 9.6.0、9.6.1 | 4.0.0 |
 | NeoForge 26.1.2 | 关闭 | 关闭 | 15.0.0 | 4.0.0 |
 | NeoForge 26.2 | 关闭 | 关闭 | 16.0.0 | 4.0.0 |
 
-厨房和酒馆分别判断。缺硫磺效果只影响茶叶蛋酱。Curios 只检查功能头饰槽，按槽序选择第一只液量充足的餐瓶，十刻检查一次。装有环保纪元时，培养液可进入增效槽，肥浆始终可用。Jade、WTHIT 和 TOP 只追加加工状态、进度和品质，电量和流体由机电纪元提供。WTHIT 还需要对应端的 Bad Packets。
+餐瓶支持表中各版 Curios 的同系列补丁更新。把餐瓶放在“首饰”（`head`）功能槽后，每 10 刻按槽位顺序选第一只开启自动进食且液量足够的餐瓶。手持餐瓶时潜行右键切换自动进食。外观槽只显示餐瓶，隐藏功能槽的外观也不影响进食。
+
+在 1.20.1 和 1.21.1 上，森罗厨房 1.7.x 和森罗酒馆 1.2.x 可分别启用。只接受匹配加载器和游戏版本的正式补丁版本。联机时两端仍应安装相同版本。缺硫磺效果只影响茶叶蛋酱。装有环保纪元时，培养液可进入增效槽，肥浆始终可用。Jade、WTHIT 和 TOP 只追加加工状态、进度和品质，电量和流体由机电纪元提供。WTHIT 还需要对应端的 Bad Packets。
 
 ## 配方查看器与探针
 
@@ -65,6 +67,7 @@ python3 -B tools/optional_dependencies.py 26.1.2 26.2
 python3 -B tools/test_optional.py 26.1.2 curios jade top ecolera
 python3 -B tools/test_optional.py 26.2 curios wthit ecolera
 python3 -B tools/test_optional.py 26.2 curios jade --client
+python3 -B tools/test_optional.py 1.21.1 curios --standalone --client
 python3 -B tools/test_optional.py 1.20.1 curios top --client --standalone
 python3 -B tools/test_optional.py 1.20.1 --client
 python3 -B tools/test_optional.py 1.20.1 cookery
@@ -76,4 +79,4 @@ python3 -B tools/test_migration.py 1.20.1
 python3 -B tools/test_migration.py 1.21.1
 ```
 
-三个 1.x 版本默认以完整厨房环境运行，客户端用例启动到标题界面。追加 `--standalone` 或选择 26.x 时，客户端进入没有农夫乐事的临时世界，验证餐瓶能在真实玩家刻中自动补充饥饿值。选择探针后会额外瞄准装有标准红葡萄酒的酒桶，在测试目录下保存 `screenshots/probe.png`。分别运行 `jade`、`top`、`wthit` 可独立核对各自的悬浮提示。服务端用例检查实际注册、加工进度、功能槽及物料读写。
+三个 1.x 版本默认以完整厨房环境运行，客户端用例启动到标题界面。追加 `--standalone` 或选择 26.x 时，客户端进入没有农夫乐事的临时世界。启用 Curios 后会验证自动进食，未选探针时还会检查佩戴模型的注册并保存第三人称截图 `screenshots/meal_flask.png`。选择探针后会瞄准装有标准红葡萄酒的酒桶，保存 `screenshots/probe.png`。分别运行 `jade`、`top`、`wthit` 可独立核对各自的悬浮提示。服务端用例检查实际注册、加工进度、功能槽及物料读写。

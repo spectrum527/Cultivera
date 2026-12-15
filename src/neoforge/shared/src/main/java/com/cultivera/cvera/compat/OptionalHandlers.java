@@ -2,6 +2,7 @@ package com.cultivera.cvera.compat;
 
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.compat.curios.CuriosSlots;
+import com.cultivera.cvera.compat.curios.FlaskRenderer;
 import com.cultivera.cvera.compat.curios.HeadFeeding;
 import com.cultivera.cvera.flask.MealFlask;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,6 +23,9 @@ public final class OptionalHandlers {
                                     com.cultivera.cvera.compat.probe.TopProcess::new));
         if (Catalogs.modules().enabled("curios")) {
             CuriosSlots.install(bus);
+            bus.addListener(
+                    net.neoforged.fml.event.lifecycle.FMLClientSetupEvent.class,
+                    event -> event.enqueueWork(FlaskRenderer::register));
             game.addListener(
                     net.neoforged.bus.api.EventPriority.LOWEST,
                     net.neoforged.neoforge.event.tick.PlayerTickEvent.Post.class,

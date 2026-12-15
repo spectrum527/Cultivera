@@ -19,6 +19,9 @@ public final class KitchenChecks {
     /** Uses an isolated air volume of 7 by 2 by 7. Never called in packaged game builds. */
     public static void run(ServerLevel level, BlockPos origin) {
         tomato(level, origin);
+        preset(level, origin.south(4));
+        addon(level, origin.south(4).east(2));
+        removable(level, origin.south(4).east(4));
         board(level, origin.east(2));
         skillet(level, origin.east(4));
         var dumplings = new Pair(level, origin.south(2), "electric_pot");
@@ -58,6 +61,159 @@ public final class KitchenChecks {
                         "CVERA KITCHEN OK tomato sauce, dumplings, cider, stuffed pumpkin, rice, cabbage, worn tool, egg, ham");
     }
 
+    private static void preset(ServerLevel level, BlockPos pos) {
+        var pair = new Pair(level, pos, "electric_pot");
+        var pot = pair.top;
+        String recipe = "farmersdelight:cooking/tomato_sauce";
+        test(
+                !pot.selectPreset("unknown:recipe") && pot.selectPreset(recipe),
+                "preselect before loading");
+        var feed = new NativeItems(pot, Direction.UP);
+        var drain = new NativeItems(pair.base, Direction.DOWN);
+        var plate =
+                new NativeItems(
+                        pot,
+                        com.machinera.mhera.access.MachineAccess.worldSide(
+                                com.machinera.mhera.access.MachineAccess.front(pot), 2));
+        var tomatoes = WorkshopPlatform.itemStack("farmersdelight:tomato", 4);
+        test(
+                !feed.isItemValid(3, new ItemStack(Items.CARROT))
+                        && !feed.isItemValid(3, new ItemStack(Items.BOWL)),
+                "unrelated input");
+        test(
+                feed.insertItem(3, tomatoes, true).isEmpty() && pot.item(3).isEmpty(),
+                "simulation mutated pot");
+        test(feed.insertItem(3, tomatoes, false).isEmpty(), "single stack buffer");
+        pair.ticks(5);
+        pair.spent(0);
+        test(
+                pot.status() == MachineStatus.NEED_DISH && pot.item(3).getCount() == 4,
+                "missing vessel");
+        test(
+                !plate.isItemValid(7, new ItemStack(Items.GLASS_BOTTLE))
+                        && plate.insertItem(7, new ItemStack(Items.BOWL, 2), false).isEmpty(),
+                "vessel routing");
+        pot.inventory.setItem(8, new ItemStack(Items.STICK, 64));
+        pair.ticks(2);
+        pair.spent(0);
+        test(
+                pot.status() == MachineStatus.BLOCKED
+                        && drain.extractItem(8, 64, false).getCount() == 64,
+                "blocked output");
+        pair.ticks(50);
+        test(
+                pot.progress() == 50
+                        && pot.batch.locksItem(3)
+                        && pot.batch.locksItem(7)
+                        && !pot.selectPreset(""),
+                "preset reservation");
+        var saved = pot.saveMachine(pot::encode);
+        pot.loadMachine(saved, pot::decode);
+        test(pot.presetId().equals(recipe) && pot.progress() == 50, "preset reload");
+        pair.ticks(150);
+        pair.spent(4800);
+        pair.expect(8, "farmersdelight:tomato_sauce", 2);
+        test(
+                pot.item(3).isEmpty() && pot.item(6).isEmpty() && pot.item(7).isEmpty(),
+                "settle two batches");
+        test(
+                drain.extractItem(8, 2, false).getCount() == 2 && pot.selectPreset(""),
+                "export and clear");
+        LogUtils.getLogger()
+                .info(
+                        "CVERA PRESET OK 4 tomatoes + 2 bowls -> 2 sauces, 4800 FE, reload, sided extraction");
+    }
+
+    private static void addon(ServerLevel level, BlockPos pos) {
+        var pair = new Pair(level, pos, "electric_pot");
+        test(pair.top.selectPreset("cvera_qa:vegetable_pair"), "provider preset");
+        pair.put(0, "minecraft:beetroot");
+        pair.put(5, "minecraft:carrot");
+        pair.put(7, "minecraft:bowl");
+        pair.ticks(6);
+        pair.spent(0);
+        test(pair.top.status() == MachineStatus.NEED_DISH, "two portions require two vessels");
+        pair.put(7, "minecraft:bowl");
+        pair.ticks(4);
+        pair.spent(96);
+        pair.expect(8, "minecraft:cookie", 2);
+        pair.expect(9, "minecraft:glass_bottle", 1);
+        for (int slot : new int[] {0, 5, 6, 7})
+            test(pair.top.item(slot).isEmpty(), "unused addon ingredient or dish");
+        LogUtils.getLogger()
+                .info("CVERA ADDON PRESET OK overlapping inputs, two dishes, remainder");
+    }
+
+    private static void removable(ServerLevel level, BlockPos pos) {
+        var pair = new Pair(level, pos, "electric_pot");
+        var pot = pair.top;
+        String key = "fixture:temporary";
+        var recipe =
+                new MachineRecipes.Extension() {
+                    @Override
+                    public Spec spec() {
+                        return new Spec(
+                                1,
+                                1,
+                                0,
+                                0,
+                                Supply.APPLIANCE,
+                                java.util.Set.of("ingredient", "holding"),
+                                java.util.Set.of());
+                    }
+
+                    @Override
+                    public boolean accepts(String role, ItemStack stack) {
+                        return role.equals("ingredient") && stack.is(Items.FLINT);
+                    }
+
+                    @Override
+                    public java.util.Map<String, MachinePreset> presets(ServerLevel world) {
+                        return java.util.Map.of(
+                                key,
+                                new MachinePreset(
+                                        java.util.List.of(
+                                                new MachinePreset.Part(
+                                                        new ItemStack(Items.FLINT),
+                                                        s -> accepts("ingredient", s))),
+                                        new ItemStack(Items.STONE_BUTTON),
+                                        ItemStack.EMPTY));
+                    }
+
+                    @Override
+                    public MachinePlan resolve(MachineInput in) {
+                        return accepts("ingredient", in.item(0))
+                                ? MachinePlan.of(key, 3, 16)
+                                        .take(0, 1)
+                                        .give("holding", new ItemStack(Items.STONE_BUTTON))
+                                : null;
+                    }
+                };
+        test(!pot.selectPreset(key), "absent recipe");
+        try (var handle = MachineRecipes.contribute("electric_pot", key, 10, recipe)) {
+            test(pot.selectPreset(key), "dynamic recipe missing from cached menu");
+            pair.ticks(5);
+            pair.spent(0);
+            test(pot.put(4, new ItemStack(Items.FLINT, 2)).isEmpty(), "dynamic buffer");
+            pair.ticks(4);
+            pair.expect(8, "minecraft:stone_button", 1);
+            test(pot.progress() == 1, "second batch reserved");
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+        pair.ticks(3);
+        pair.spent(64);
+        pair.expect(4, "minecraft:flint", 1);
+        pair.expect(8, "minecraft:stone_button", 1);
+        test(
+                pot.status() == MachineStatus.INVALID
+                        && !pot.accepts(0, new ItemStack(Items.FLINT))
+                        && pot.selectPreset(""),
+                "removed recipe fell back to another recipe");
+        LogUtils.getLogger()
+                .info("CVERA PRESET REMOVAL OK no vessel, no extra debit, retained inputs");
+    }
+
     private static void tomato(ServerLevel level, BlockPos pos) {
         var pair = new Pair(level, pos, "electric_pot");
         pair.top.filter = "farmersdelight:cooking/tomato_sauce";
@@ -70,6 +226,9 @@ public final class KitchenChecks {
         test(pair.top.progress() == 99 && pair.top.item(6).isEmpty(), "Pot progress");
         pair.ticks(1);
         pair.expect(6, "farmersdelight:tomato_sauce", 1);
+        test(
+                !pair.top.selectPreset("farmersdelight:cooking/tomato_sauce"),
+                "bypassed unserved food");
         test(
                 pair.top.item(8).isEmpty() && !pair.base.itemPort(Direction.DOWN, 6, false),
                 "Pot bypassed bowl");

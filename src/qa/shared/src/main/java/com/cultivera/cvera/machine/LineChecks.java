@@ -4,6 +4,7 @@ import static com.cultivera.cvera.machine.FarmChecks.*;
 
 import com.cultivera.cvera.Content;
 import com.cultivera.cvera.catalog.Catalogs;
+import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
@@ -72,6 +73,15 @@ public final class LineChecks {
                         "Remainder " + recipe.source());
             }
             if (recipe.type().equals("porridge")) {
+                // The west liquid outlet must work even when item output on that face is blocked.
+                test(
+                        MachineAccess.set(
+                                        node,
+                                        MachineAccess.Channel.ITEM,
+                                        3,
+                                        MachineAccess.Mode.BLOCKED.ordinal())
+                                && !MachineAccess.allowsOutput(node, Direction.WEST),
+                        "Independent bowl outlet");
                 player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOWL));
                 player.setPos(site.getX() + .5, site.getY(), site.getZ() - .5);
                 test(

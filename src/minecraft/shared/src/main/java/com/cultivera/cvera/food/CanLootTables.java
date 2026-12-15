@@ -1,6 +1,7 @@
 package com.cultivera.cvera.food;
 
 import com.cultivera.cvera.catalog.Catalogs;
+import java.util.HashSet;
 import java.util.function.Function;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -23,9 +24,12 @@ public final class CanLootTables {
      * instances so loot table loading stays safe before item data components bind on 26.x.
      */
     public static void append(String lootTableId, LootTable table, Function<String, Item> items) {
-        var active = Catalogs.server().cans().keySet();
-        if (active.isEmpty()) return;
-        for (var spec : CanLoot.poolsFor(lootTableId, active)) {
+        if (!CanLoot.chests().contains(lootTableId)) return;
+        // Tables can load before the next catalog publishes. Bind candidates here, then check
+        // availability during the roll, before the game sums the weights of eligible entries.
+        var candidates = new HashSet<>(Catalogs.plan().cans().keySet());
+        candidates.addAll(Catalogs.server().cans().keySet());
+        for (var spec : CanLoot.poolsFor(lootTableId, candidates)) {
             if (table.getPool(spec.name()) != null) continue;
             var rolls =
                     spec.minRolls() == spec.maxRolls()
@@ -39,7 +43,10 @@ public final class CanLootTables {
             for (var entry : spec.entries()) {
                 var resolved = items.apply(entry.itemId());
                 if (resolved == null || resolved == Items.AIR) continue;
-                var item = LootItem.lootTableItem(resolved).setWeight(entry.weight());
+                var item =
+                        LootItem.lootTableItem(resolved)
+                                .setWeight(entry.weight())
+                                .when(() -> new ActiveCan(entry.itemId()));
                 if (entry.minCount() != 1 || entry.maxCount() != 1) {
                     var count =
                             entry.minCount() == entry.maxCount()

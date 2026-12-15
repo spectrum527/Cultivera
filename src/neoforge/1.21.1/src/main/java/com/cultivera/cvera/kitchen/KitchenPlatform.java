@@ -22,6 +22,10 @@ import vectorwing.farmersdelight.common.utility.ItemUtils;
 final class KitchenPlatform {
     private KitchenPlatform() {}
 
+    static ItemStack preview(Recipe<?> recipe, Level level) {
+        return recipe.getResultItem(level.registryAccess());
+    }
+
     static boolean same(ItemStack a, ItemStack b) {
         return ItemStack.isSameItemSameComponents(a, b);
     }

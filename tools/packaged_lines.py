@@ -67,6 +67,7 @@ def fixtures(mc, kitchen):
 
     grapes = {0: stack("cvera:grape"), 1: stack("minecraft:dirt")}
     tomato = stack("farmersdelight:tomato")
+    preset = 'preset:1b,filter:"farmersdelight:cooking/tomato_sauce"'
     carrot = stack("minecraft:golden_carrot", slot=1)
     water = 'fluid0:"minecraft:water",amount0:250'
     lines = [
@@ -146,6 +147,17 @@ def fixtures(mc, kitchen):
             [stack("mhera:tin_can", 6, 0), carrot],
             stack("mhera:filled_tin_can", 6, 9),
         ),
+        machine(11, "kitchen_base", 4800, {}, {}),
+        machine(
+            11,
+            "electric_pot",
+            0,
+            {3: stack("farmersdelight:tomato", 4), 7: stack("minecraft:bowl", 2)},
+            {8: stack("farmersdelight:tomato_sauce", 2)},
+            first=preset,
+            final=preset,
+            height=296,
+        ),
     ]
 
     return [
@@ -174,7 +186,7 @@ def check(mc, send, kitchen):
         elif block not in ("cvera:organic_chamber", "cvera:kitchen_base"):
             conditions += f' unless data block {pos} cvera.inventory."0"'
             if block == "cvera:electric_pot":
-                for slot in (1, 6, 7):
+                for slot in range(1, 8):
                     conditions += f' unless data block {pos} cvera.inventory."{slot}"'
         send(f"execute {conditions} run say CVERA_PRODUCTION_OK_{i:02}")
     send("say CVERA_PRODUCTION_FINISHED")

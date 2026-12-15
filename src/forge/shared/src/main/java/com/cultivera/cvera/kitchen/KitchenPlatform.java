@@ -19,6 +19,10 @@ import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 final class KitchenPlatform {
     private KitchenPlatform() {}
 
+    static ItemStack preview(Recipe<?> recipe, Level level) {
+        return RecipeOps.preview(recipe, level);
+    }
+
     static boolean same(ItemStack a, ItemStack b) {
         return ItemStack.isSameItemSameTags(a, b) && a.areCapsCompatible(b);
     }

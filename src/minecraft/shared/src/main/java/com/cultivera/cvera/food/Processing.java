@@ -2,7 +2,6 @@ package com.cultivera.cvera.food;
 
 import com.cultivera.cvera.GameBindings;
 import com.cultivera.cvera.catalog.Catalogs;
-import com.cultivera.cvera.catalog.Profiles;
 import com.cultivera.cvera.machine.MachineInput;
 import com.cultivera.cvera.machine.MachinePlan;
 import com.cultivera.cvera.machine.MachineRecipe;
@@ -29,20 +28,6 @@ public final class Processing implements MachineRecipe {
         MachineRecipes.bind("can_shaper", new Processing("can_shaper", "can"));
     }
 
-    private Profiles.Liquid liquid(String source) {
-        var catalog = Catalogs.active();
-        var result = catalog.liquid(type, source);
-        if (result == null && type.equals("porridge")) {
-            var rice = catalog.liquids().get("cvera:porridge/rice");
-            if (rice != null
-                    && catalog.accepts(
-                            rice.fluid(),
-                            new Profiles.Ingredient(rice.source(), rice.count(), false),
-                            source)) return rice;
-        }
-        return result;
-    }
-
     private static String flour(ItemStack stack) {
         if (stack.is(ItemTags.create(GameBindings.parse("cvera:milling/wheat"))))
             return "cvera:wheat_flour";
@@ -55,10 +40,11 @@ public final class Processing implements MachineRecipe {
     public boolean accepts(String role, ItemStack stack) {
         if (!MachineInput.standard(stack)) return false;
         String id = MachineAutomation.id(stack);
-        if (!Catalogs.active().processes(machine, id).isEmpty()) return true;
+        var catalog = Catalogs.active();
+        if (!catalog.processes(machine, id).isEmpty()) return true;
         if (type.equals("can"))
             return stack.is(ItemTags.create(GameBindings.parse("cvera:can_casings")));
-        return type.equals("sauce") && !flour(stack).isEmpty() || liquid(id) != null;
+        return type.equals("sauce") && !flour(stack).isEmpty() || catalog.liquid(type, id) != null;
     }
 
     @Override
@@ -117,7 +103,7 @@ public final class Processing implements MachineRecipe {
                             .take(0, 1)
                             .give("powder", powder, 1);
         }
-        var food = liquid(input);
+        var food = catalog.liquid(type, input);
         if (food == null
                 || food.count() < 1
                 || food.source().isEmpty()

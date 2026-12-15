@@ -26,6 +26,7 @@ final class MachineScreen extends MachineKeys {
     private final Area status;
     private final List<Area> main, ports;
     private final Area readout;
+    private final PresetPanel presets;
     private boolean sides, confirm;
     private int face;
     private int focus = -1;
@@ -42,6 +43,8 @@ final class MachineScreen extends MachineKeys {
             header.add(new Area("lock", 9, 4, 14, 12));
             header.add(new Area("cancel", 24, 4, 14, 12));
         }
+        presets = layout.hasPresets() ? new PresetPanel(menu, gauge("presets")) : null;
+        if (presets != null) presets.controls(header);
         ports = portControls(header);
         int x = status.x();
         if (layout.modes() > 1) {
@@ -105,6 +108,7 @@ final class MachineScreen extends MachineKeys {
     }
 
     private Component statusLabel(MachineStatus reason) {
+        if (reason == MachineStatus.IDLE && read(Field.PRESET) > 0) return t("waiting_ingredients");
         var label = t(reason.name().toLowerCase(Locale.ROOT)).copy();
         if (read(Field.YIELD) > 0) label.append(" ").append(t("net", read(Field.YIELD)));
         return label;
@@ -137,9 +141,10 @@ final class MachineScreen extends MachineKeys {
     @Override
     protected void paint(PanelCanvas c, int mouseX, int mouseY) {
         chassis(c, menu);
-        c.fittedText(title, imageWidth / 2, 6, 96, INK);
+        c.fittedText(title, 88, 6, 96, INK);
         for (var a : layout.gauges()) {
             switch (a.role()) {
+                case "presets" -> presets.paint(c);
                 case "energy" ->
                         power(c, a, menu.valueLong(Field.ENERGY), menu.valueLong(Field.CAPACITY));
                 case "progress" ->
@@ -222,6 +227,13 @@ final class MachineScreen extends MachineKeys {
     }
 
     private void paintControl(PanelCanvas c, Area a, boolean hover) {
+        if (a.role().equals("recipe")
+                || a.role().equals("previous")
+                || a.role().equals("next")
+                || a.role().equals("free")) {
+            presets.drawControl(c, a, hover);
+            return;
+        }
         boolean down =
                 switch (a.role()) {
                     case "ports" -> sides;
@@ -287,7 +299,13 @@ final class MachineScreen extends MachineKeys {
     }
 
     @Override
+    void drawIcons(PresetPanel.Painter painter) {
+        if (presets != null) presets.icons(painter);
+    }
+
+    @Override
     protected Component tooltipAt(int x, int y) {
+        if (presets != null && gauge("presets").contains(x, y)) return presets.tooltip(x, y);
         for (var control : controls()) {
             if (!control.contains(x, y)) continue;
             return switch (control.role()) {
@@ -309,7 +327,11 @@ final class MachineScreen extends MachineKeys {
         for (int i = 0; i < layout.size(); i++) {
             var s = layout.slots().get(i);
             if (x < s.x() || x >= s.x() + 16 || y < s.y() || y >= s.y() + 16) continue;
-            var result = t(s.role()).copy();
+            var result =
+                    t(read(Field.PRESET) != 0 && s.role().equals("ingredient")
+                                    ? "buffer"
+                                    : s.role())
+                            .copy();
             if (menu.locked(i)) result.append(" · ").append(t("locked"));
             else if (s.role().equals("sample") || s.role().equals("soil_kept"))
                 result.append(" · ").append(t("manual"));
@@ -366,6 +388,7 @@ final class MachineScreen extends MachineKeys {
                 case "cancel" -> 3;
                 case "mode" -> 0;
                 case "batches" -> 4;
+                case "recipe", "previous", "next", "free" -> presets.action(control);
                 case "valve" -> {
                     confirm = !confirm;
                     yield confirm ? -1 : 5;

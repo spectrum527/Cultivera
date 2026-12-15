@@ -23,11 +23,11 @@
         },
         {
           "type": "paragraph",
-          "text": "You can also find this can in dungeon, temple, treasure, stronghold, Nether, ancient city, and end city loot chests."
+          "text": "You can also find this can in dungeon, temple, and stronghold loot chests, as well as in treasure, Nether, ancient city, and end city chests."
         },
         {
           "type": "paragraph",
-          "text": "You can also turn the same ingredient into §<link;cvera:bottle_juice_minecraft_golden_apple#overview;Golden Apple Juice> and §<link;cvera:bottle_sauce_minecraft_golden_apple#overview;Golden Apple Purée>."
+          "text": "The same ingredient can also be turned into §<link;cvera:bottle_juice_minecraft_golden_apple#overview;Golden Apple Juice> and §<link;cvera:bottle_sauce_minecraft_golden_apple#overview;Golden Apple Purée>."
         }
       ]
     },
@@ -41,7 +41,7 @@
         },
         {
           "type": "paragraph",
-          "text": "You can eat this even at full hunger to top up saturation or trigger its effect. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
+          "text": "You can eat this even at full hunger to top up saturation or trigger its effects. Finishing it returns the §<link;cvera:empty_can#overview;Empty Can>."
         }
       ]
     }

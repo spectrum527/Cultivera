@@ -18,11 +18,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Set the pot on top of a §<link;cvera:kitchen_base#overview;Kitchen Base> to power it. It has six ingredient slots and keeps each recipe's original cook time. Place duplicate ingredients in separate slots; for tomato sauce, put one tomato in each of two slots and add a bowl to the container slot."
+          "text": "Place the pot on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Select a dish on the right, then stock the six buffer slots and the separate container slot. You can stack identical ingredients. For example, one stack of 4 tomatoes and 2 bowls makes 2 servings of tomato sauce in consecutive batches."
         },
         {
           "type": "paragraph",
-          "text": "If no container is available when cooking finishes, the food waits inside the pot and portions itself out as soon as containers arrive. Remember to stock bowls when cooking §<link;cvera:tomato_noodle_mix#overview;Tomato Noodle Mix> into §<link;cvera:tomato_noodles#overview;Tomato Noodles>."
+          "text": "By default, feed ingredients from above and containers from the left. Collect meals below the base and remainders on the right. Presets wait for all ingredients, containers, and output space before drawing power. The pot uses the original cooking time and consumes supplies when it serves the batch."
+        },
+        {
+          "type": "paragraph",
+          "text": "Choose Free cooking to place one ingredient per slot again. Finished food waits in the pot if you run out of containers. Finish the current batch and serve any remaining portions before changing recipes."
         }
       ]
     },
@@ -36,7 +40,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Install cables, batteries and upgrades on the §<link;cvera:kitchen_base#overview;Kitchen Base> underneath."
+          "text": "Install cables, batteries, and upgrades on the §<link;cvera:kitchen_base#overview;Kitchen Base> underneath."
         }
       ]
     },

@@ -113,6 +113,31 @@ class CatalogTest {
     }
 
     @Test
+    void curiosPatchUpdatesKeepTheHeadSlotOnlyOnTheMatchingGameVersion() {
+        Map.of(
+                        "1.19.2",
+                        "1.19.2-5.1.6.5",
+                        "1.20.1",
+                        "5.14.2+1.20.1",
+                        "26.1.2",
+                        "15.0.1+26.1.2",
+                        "26.2",
+                        "16.0.1+26.2")
+                .forEach(
+                        (mc, version) ->
+                                assertTrue(
+                                        new Modules(mc, Map.of("curios", version))
+                                                .enabled("curios"),
+                                        version));
+        for (String version : List.of("9.6.1+1.21.1", "9.6.1", "9.6.10-neoforge+mc1.21.1"))
+            assertTrue(new Modules("1.21.1", Map.of("curios", version)).enabled("curios"), version);
+        for (String version :
+                List.of("9.6.1+1.21.4", "9.6.1-beta", "9.6.", "9.60.1", "10.0.0", "unknown"))
+            assertFalse(
+                    new Modules("1.21.1", Map.of("curios", version)).enabled("curios"), version);
+    }
+
+    @Test
     void independentCatalogDoesNotResolveAbsentFarmersDelight() {
         for (String mc : List.of("1.19.2", "1.20.1", "1.21.1", "26.1.2", "26.2")) {
             var base = compiler(mc, Map.of());
@@ -236,6 +261,22 @@ class CatalogTest {
     }
 
     @Test
+    void matchingCookeryAndTavernPatchesKeepTheirIndependentCatalogs() {
+        for (String mc : List.of("1.20.1", "1.21.1")) {
+            String suffix = mc.equals("1.20.1") ? "-forge+mc1.20.1" : "-neoforge+mc1.21.1";
+            var base = compiler(mc, Map.of(COOKERY, "1.7.0", TAVERN, "1.2.0"));
+            var patched =
+                    compiler(mc, Map.of(COOKERY, "1.7.1" + suffix, TAVERN, "1.2.10" + suffix));
+            assertTrue(patched.modules.enabled(COOKERY));
+            assertTrue(patched.modules.enabled(TAVERN));
+            assertEquals(base.plan.products(), patched.plan.products());
+            assertFalse(new Modules(mc, Map.of(COOKERY, "1.7.1-beta")).enabled(COOKERY));
+            assertFalse(new Modules(mc, Map.of(TAVERN, "1.20.0")).enabled(TAVERN));
+            assertFalse(new Modules(mc, Map.of(TAVERN, "1.2.2-forge+mc1.19.2")).enabled(TAVERN));
+        }
+    }
+
+    @Test
     void brokenVersionsAndOneMissingEffectDoNotDropOtherBranches() {
         var reg = new Registry();
         var unknown =
@@ -245,7 +286,7 @@ class CatalogTest {
                                 "farmersdelight",
                                 "1.3.4",
                                 COOKERY,
-                                "1.7.1",
+                                "1.8.0",
                                 TAVERN,
                                 "1.2.0",
                                 "curios",
