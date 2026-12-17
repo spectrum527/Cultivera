@@ -128,7 +128,7 @@ def fixtures(mc, kitchen):
             {},
             {},
             'fluid0:"cvera:wine/red_wine/young",amount0:250',
-            'amount0:0,fluid1:"cvera:ethanol",amount1:40',
+            'amount0:0,fluid1:"mhera:ethanol",amount1:40',
         ),
         canner(
             8,

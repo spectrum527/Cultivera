@@ -49,6 +49,8 @@ The machine wall includes every machine available with Farmer’s Delight. Click
 
 ## Installation and compatibility
 
+The rectifier now produces Machinera ethanol (`mhera:ethanol`). Yields for each drink are unchanged. Update both mods together and use a Machinera build that includes ethanol. The rectifier converts stored ethanol and pending batches on load. Change the namespace for ethanol, its bucket and its cell to `mhera` in custom recipes.
+
 Install Cultivera and Machinera 4.x on both the client and server. **Farmer’s Delight is optional**; use the same mod choices and versions on both sides in multiplayer. Install only one Machinera file for the target version. The [dependency lock](gradle/dependencies.properties) records SHA-256 checksums.
 
 | Target | Java | Loader | Farmer’s Delight (optional) |

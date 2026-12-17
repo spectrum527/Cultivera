@@ -24,8 +24,8 @@ final class BaseChecks {
 
     static void ethanol(ServerLevel world, BlockPos pos, Player player) {
         var hand = InteractionHand.MAIN_HAND;
-        var bucket = Content.item("ethanol_bucket");
-        var fuel = WorkshopPlatform.fluid("cvera:ethanol", 1000).getFluid();
+        var bucket = WorkshopPlatform.itemStack("mhera:ethanol_bucket", 1).getItem();
+        var fuel = WorkshopPlatform.fluid("mhera:ethanol", 1000).getFluid();
         test(
                 fuel.getBucket() == bucket && bucket.getDefaultInstance().getMaxStackSize() == 1,
                 "Ethanol bucket registration");
@@ -37,14 +37,23 @@ final class BaseChecks {
         test(
                 rectifier.fill(0, "cvera:wine/red_wine/young", 1000, false) == 1000,
                 "Wine input rejected");
-        rectifier.tanks[1].fill("cvera:ethanol", 999, false);
+        var legacy = rectifier.saveMachine(rectifier::encode);
+        legacy.putString("fluid1", "cvera:ethanol");
+        legacy.putInt("amount1", 999);
+        rectifier.loadMachine(legacy, rectifier::decode);
+        test(
+                !rectifier.isolated()
+                        && rectifier.fluid(1).equals("mhera:ethanol")
+                        && rectifier.amount(1) == 999
+                        && rectifier.amount(0) == 1000,
+                "Legacy ethanol tank did not migrate intact");
         test(
                 !rectifier.exchangeHeldFluid(player, hand, Direction.UP)
                         && player.getItemInHand(hand).is(Items.BUCKET)
                         && rectifier.amount(0) == 1000
                         && rectifier.amount(1) == 999,
                 "Bucket took wine or a partial dose");
-        rectifier.tanks[1].fill("cvera:ethanol", 1, false);
+        rectifier.tanks[1].fill("mhera:ethanol", 1, false);
         test(
                 rectifier.exchangeHeldFluid(player, hand, Direction.UP)
                         && player.getItemInHand(hand).is(bucket)
@@ -60,12 +69,37 @@ final class BaseChecks {
                         && node.fluidContents().get(0).amount() == 1000
                         && player.getItemInHand(hand).is(Items.BUCKET),
                 "Generator did not receive a full bucket or return the empty bucket");
+        // A partially paid recipe must retain its energy and its exact output fingerprint.
+        charge(rectifier, 1280);
+        FarmChecks.run(world, rectifier, 1, 40);
+        test(rectifier.progress() == 40, "Missing half-finished ethanol batch");
+        var pending = rectifier.saveMachine(rectifier::encode);
+        var signature = com.cultivera.cvera.SaveTags.getCompound(pending, "signature");
+        test(
+                com.cultivera.cvera.SaveTags.getString(signature, "output1")
+                        .equals("mhera:ethanol"),
+                "Wrong rectifier output ID");
+        signature.putString("output1", "cvera:ethanol");
+        pending.putString("fluid1", "cvera:ethanol");
+        pending.putInt("amount1", 160);
+        rectifier.loadMachine(pending, rectifier::decode);
+        test(
+                !rectifier.isolated() && rectifier.progress() == 40 && rectifier.feStored() == 640,
+                "Saved rectifier progress was lost");
+        FarmChecks.run(world, rectifier, 41, 40);
+        test(
+                rectifier.fluid(1).equals("mhera:ethanol")
+                        && rectifier.amount(1) == 200
+                        && rectifier.amount(0) == 750
+                        && rectifier.feStored() == 0,
+                "Legacy rectifier failed to finish exactly once");
         player.setItemInHand(hand, ItemStack.EMPTY);
         FarmChecks.chestLoot(world, pos, player);
         ServingChecks.run(world, pos, player);
         FermenterChecks.run(world, pos.south(), player);
         LogUtils.getLogger()
-                .info("CVERA ETHANOL OK 999/1000 mB, retained wine, generator and empty bucket");
+                .info(
+                        "CVERA ETHANOL OK 999/1000 mB, retained wine, generator and empty bucket, legacy tank and batch");
     }
 
     private static void checkSingleUseBattery(ServerLevel world, BlockPos pos) {

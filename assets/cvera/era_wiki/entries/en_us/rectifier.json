@@ -22,7 +22,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Collect 1,000 mB of ethanol to fill an §<link;cvera:ethanol_cell#overview;Ethanol Cell> or an §<link;cvera:ethanol_bucket#overview;Ethanol Bucket> for a §<link;mhera:semifluid_generator#overview;Semifluid Generator>."
+          "text": "Fill a universal fluid cell or bucket with 1,000 mB of §<link;mhera:ethanol#overview;Ethanol>. A §<link;mhera:semifluid_generator#overview;Semifluid Generator> produces 96,000 FE from that amount."
         }
       ]
     },

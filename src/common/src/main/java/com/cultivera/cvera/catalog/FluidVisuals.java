@@ -29,15 +29,13 @@ public final class FluidVisuals {
         var found = ALL.get(path);
         if (found != null) return found;
         String style =
-                path.equals("ethanol")
-                        ? "ethanol"
-                        : path.startsWith("sauce/")
-                                ? "sauce"
-                                : path.startsWith("porridge/")
-                                        ? "porridge"
-                                        : path.startsWith("wine/")
-                                                ? "wine"
-                                                : path.startsWith("mash/") ? "mash" : "juice";
+                path.startsWith("sauce/")
+                        ? "sauce"
+                        : path.startsWith("porridge/")
+                                ? "porridge"
+                                : path.startsWith("wine/")
+                                        ? "wine"
+                                        : path.startsWith("mash/") ? "mash" : "juice";
         return appearance(style, 0xFFFFFFFF);
     }
 

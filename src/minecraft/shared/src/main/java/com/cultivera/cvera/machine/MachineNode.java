@@ -696,8 +696,25 @@ public final class MachineNode extends MachineHost
         return data;
     }
 
+    private static CompoundTag restoreEthanol(CompoundTag data) {
+        boolean tank = "cvera:ethanol".equals(SaveTags.getString(data, "fluid1"));
+        boolean batch =
+                "cvera:ethanol"
+                        .equals(
+                                SaveTags.getString(
+                                        SaveTags.getCompound(data, "signature"), "output1"));
+        if (!tank && !batch) return data;
+        var current = data.copy();
+        if (tank) current.putString("fluid1", "mhera:ethanol");
+        if (batch) SaveTags.getCompound(current, "signature").putString("output1", "mhera:ethanol");
+        return current;
+    }
+
     void loadMachine(CompoundTag data, Function<CompoundTag, ItemStack> decode) {
         if (data.isEmpty()) return;
+        // A saved rectifier uses plain IDs for both its output tank and pending batch.
+        // Upgrade these before checking for absent optional fluids or resuming the recipe.
+        if (layout.path().equals("rectifier")) data = restoreEthanol(data);
         if (!data.contains("machine") && holdingSlot >= 0 && data.contains("holding")) {
             if (Quarantine.unavailable(data)) {
                 isolated = data.copy();

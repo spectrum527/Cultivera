@@ -25,11 +25,10 @@ MATERIALS = {
     "flax_fiber",
     "linen_strap",
     "meal_flask",
-    "ethanol_cell",
-    "ethanol_bucket",
 }
 CRAFT = {"grape_seeds", "corn_kernels", "flax_fiber", "linen_strap", "meal_flask"}
 MACHINERA = {
+    "ethanol": ("乙醇", "Ethanol"),
     "solid_canner": ("固体装罐机", "Solid Canner"),
     "canner": ("流体/固体装罐机", "Canning Machine"),
     "fluid_bottler": ("流体装罐机", "Fluid Bottler"),

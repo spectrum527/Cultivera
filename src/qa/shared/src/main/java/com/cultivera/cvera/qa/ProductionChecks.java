@@ -163,15 +163,15 @@ final class ProductionChecks {
         expect(
                 WorkshopProbe.fill(node, "cvera:wine/red_wine/young", 250, true) == 0,
                 "Wine burned directly");
-        expect(WorkshopProbe.fill(node, "cvera:ethanol", 1000, true) == 1000, "Ethanol rejected");
-        var fuel = item("cvera:ethanol_cell");
+        expect(WorkshopProbe.fill(node, "mhera:ethanol", 1000, true) == 1000, "Ethanol rejected");
+        var fuel = item("mhera:ethanol_cell");
         expect(CellPlatform.contents(fuel).amount() == 1000, "Named cell amount");
         var port = WorkshopProbe.items(node, Direction.UP);
         expect(port.insertItem(0, fuel, false).isEmpty(), "Generator rejected named ethanol cell");
         for (int i = 0; i < 700; i++) ticker.tick(level, pos, node.getBlockState(), node);
         expect(
                 node.bufferedEu().stored() == 63936
-                        && WorkshopProbe.contains(node, 0, "cvera:ethanol", 334),
+                        && WorkshopProbe.contains(node, 0, "mhera:ethanol", 334),
                 "Generator burned through full buffer");
         double delivered = node.draw(63936);
         for (int i = 0; i < 334; i++) ticker.tick(level, pos, node.getBlockState(), node);

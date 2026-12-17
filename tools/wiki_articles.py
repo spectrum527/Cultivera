@@ -167,30 +167,6 @@ ARTICLES = {
             "With Curios installed, equip the flask in a functional Head slot for automatic feeding. Cosmetic slots only display the flask. Sneak and right-click with the flask in hand to toggle automatic feeding. Both beneficial and harmful food effects still apply.",
         ),
     ),
-    "ethanol_cell": (
-        (
-            "装有 1,000 mB 乙醇的流体单元，送进半流质发电机烧完可发出 96,000 FE。",
-            "把酿好的酒送进{rectifier}提取乙醇，再装进{mhera:fluid_cell}就能得到乙醇单元。以红葡萄酒为例，每 250 mB 能提炼出 40 mB 乙醇，装满一整个单元需要 25 份（6,250 mB）。",
-            "把乙醇单元放进{mhera:semifluid_generator}即可发电，烧完后会退回空的流体单元。这 96,000 FE 是发电机发出的总电量，算实际净收益时，记得扣除培育、蒸馏和精馏花掉的电。",
-        ),
-        (
-            "Holds 1,000 mB of ethanol and generates 96,000 FE when burned in a Semifluid Generator.",
-            "Run finished wine or spirits through a {rectifier} to extract ethanol, then fill a {mhera:fluid_cell}. Red wine yields 40 mB of ethanol per 250 mB, so a full cell takes 25 portions (6,250 mB).",
-            "Place the cell in a {mhera:semifluid_generator} to burn the fuel and get the empty cell back. The 96,000 FE figure is total generator output, so subtract any power spent on growing, distilling, and rectifying to find your net gain.",
-        ),
-    ),
-    "ethanol_bucket": (
-        (
-            "装有 1,000 mB 乙醇的铁桶，和乙醇单元的容量与发电量相同。",
-            "等{rectifier}的输出储罐攒够至少 1,000 mB 乙醇后，拿空铁桶右键机器就能打出一桶乙醇。它装的液量和 1 个{ethanol_cell}完全一样。",
-            "手持乙醇桶右键{mhera:semifluid_generator}，就能把乙醇倒进去并收回空铁桶，烧完同样可以发出 96,000 FE。",
-        ),
-        (
-            "Holds 1,000 mB of ethanol, matching the capacity and energy output of an ethanol cell.",
-            "Wait until the output tank of a {rectifier} holds at least 1,000 mB of ethanol, then right-click the machine with an empty bucket. One bucket holds the same amount as an {ethanol_cell}.",
-            "Right-click a {mhera:semifluid_generator} with the ethanol bucket to pour the fuel in and keep the empty bucket. Burning a full bucket generates 96,000 FE.",
-        ),
-    ),
 }
 
 ARTICLES.update(
@@ -469,12 +445,12 @@ MACHINES = {
         (
             "从酿好的酒里提炼乙醇，每批处理 250 mB，产出量只看酒种不看品质。",
             "不同的酒能提炼出的乙醇量各不相同，比如每 250 mB 红葡萄酒能提炼 40 mB 乙醇，高粱烧则能提炼 100 mB。不论标准还是典藏，同种酒的乙醇产量都一样，提高品质只会延长喝下去的增益时间，所以打算做燃料的酒酿完第一轮就行。高粱和玉米酿出的酒醪不能直接精馏，要先经过{distiller}。",
-            "攒够 1,000 mB 乙醇就能装满 1 个{ethanol_cell}或 1 只{ethanol_bucket}，拿去放进{mhera:semifluid_generator}发电。",
+            "储罐里每积攒 1,000 mB {mhera:ethanol}，就能装满一个通用流体单元或一只铁桶。在{mhera:semifluid_generator}中用完这份乙醇可发出 96,000 FE。",
         ),
         (
             "Refines finished wine or spirits into ethanol in 250 mB batches, with yield set by the drink type.",
             "Ethanol yield depends on the drink. For example, red wine yields 40 mB per 250 mB, while sorghum spirit yields 100 mB. Standard and Reserve bottles of the same drink give the exact same amount of ethanol because aging only extends the drinking buff, so there is no need to age fuel batches past the first round. Grain mash cannot go straight in and has to pass through a {distiller} first.",
-            "Collect 1,000 mB of ethanol to fill an {ethanol_cell} or an {ethanol_bucket} for a {mhera:semifluid_generator}.",
+            "Fill a universal fluid cell or bucket with 1,000 mB of {mhera:ethanol}. A {mhera:semifluid_generator} produces 96,000 FE from that amount.",
         ),
     ),
 }

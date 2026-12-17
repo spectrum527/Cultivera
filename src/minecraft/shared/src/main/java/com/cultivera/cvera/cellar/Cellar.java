@@ -90,7 +90,7 @@ public final class Cellar implements MachineRecipe {
                     ? null
                     : MachinePlan.of(liquid, spec.ticks(), spec.fePerTick())
                             .drain(0, 250)
-                            .fill(1, "cvera:ethanol", wine.ethanolMbPer250());
+                            .fill(1, "mhera:ethanol", wine.ethanolMbPer250());
         }
         if (path.equals("distiller")) {
             var still = catalog.stills().get(liquid);

@@ -22,7 +22,7 @@
         },
         {
           "type": "paragraph",
-          "text": "攒够 1,000 mB 乙醇就能装满 1 个§<link;cvera:ethanol_cell#overview;乙醇单元>或 1 只§<link;cvera:ethanol_bucket#overview;乙醇桶>，拿去放进§<link;mhera:semifluid_generator#overview;半流质发电机>发电。"
+          "text": "储罐里每积攒 1,000 mB §<link;mhera:ethanol#overview;乙醇>，就能装满一个通用流体单元或一只铁桶。在§<link;mhera:semifluid_generator#overview;半流质发电机>中用完这份乙醇可发出 96,000 FE。"
         }
       ]
     },

@@ -45,7 +45,7 @@ MILESTONES = [
     ),
     (
         "ethanol",
-        "ethanol_cell",
+        "mhera:ethanol_cell",
         "一单元的收成",
         "Fuel from the harvest",
         "收集一整单元乙醇，供半流质发电机使用",

@@ -9,7 +9,6 @@
 | cvera/blockstates/electric_board.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/blockstates/electric_pot.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/blockstates/electric_skillet.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/blockstates/ethanol.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/blockstates/flax_crop.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/blockstates/food_processor.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/blockstates/grape_crop.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
@@ -410,8 +409,6 @@
 | cvera/era_wiki/entries/en_us/electric_pot.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/en_us/electric_skillet.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/en_us/empty_can.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/era_wiki/entries/en_us/ethanol_bucket.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/era_wiki/entries/en_us/ethanol_cell.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/en_us/field.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/en_us/flax.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/en_us/flax_fiber.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
@@ -548,8 +545,6 @@
 | cvera/era_wiki/entries/zh_cn/electric_pot.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/zh_cn/electric_skillet.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/zh_cn/empty_can.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/era_wiki/entries/zh_cn/ethanol_bucket.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/era_wiki/entries/zh_cn/ethanol_cell.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/zh_cn/field.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/zh_cn/flax.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/era_wiki/entries/zh_cn/flax_fiber.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
@@ -604,7 +599,6 @@
 | cvera/models/block/electric_pot_active.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/block/electric_skillet.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/block/electric_skillet_active.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/models/block/ethanol.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/block/flax_crop_0.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/block/flax_crop_1.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/block/flax_crop_2.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
@@ -902,8 +896,6 @@
 | cvera/models/item/electric_pot.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/item/electric_skillet.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/item/empty_can.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/models/item/ethanol_bucket.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/models/item/ethanol_cell.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/item/flax.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/item/flax_fiber.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/models/item/flax_seeds.json | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
@@ -1032,10 +1024,6 @@
 | cvera/textures/block/kitchen_base_active.png.mcmeta | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/block/kitchen_base_side.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/block/kitchen_base_top.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/textures/block/liquid/ethanol_flow.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/textures/block/liquid/ethanol_flow.png.mcmeta | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/textures/block/liquid/ethanol_still.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/textures/block/liquid/ethanol_still.png.mcmeta | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/block/liquid/juice_flow.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/block/liquid/juice_flow.png.mcmeta | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/block/liquid/juice_still.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
@@ -1328,8 +1316,6 @@
 | cvera/textures/item/corn_beef_patty_mix.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/item/corn_kernels.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/item/empty_can.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/textures/item/ethanol_bucket.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
-| cvera/textures/item/ethanol_cell.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/item/flax.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/item/flax_fiber.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |
 | cvera/textures/item/flax_seeds.png | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 |

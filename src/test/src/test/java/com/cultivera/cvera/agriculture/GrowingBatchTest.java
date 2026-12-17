@@ -26,8 +26,8 @@ class GrowingBatchTest {
 
     @Test
     void pumpkinIsNotPricedAsGrapes() {
-        var pumpkin = new Profiles.Sample("minecraft:pumpkin", 1152, 250, 100, 300, 1, 3);
+        var pumpkin = new Profiles.Sample("minecraft:pumpkin", 1344, 250, 100, 300, 1, 3);
         var batch = GrowingBatch.chamber(pumpkin, 0, 250, 100, 100, "");
-        assertEquals(1036800, batch.power() * batch.duration());
+        assertEquals(1209600, batch.power() * batch.duration());
     }
 }

@@ -15,7 +15,7 @@ final class PanelCaptureStages {
     private static final List<String> ITEMS = List.of(
             "grape_seeds", "organic_chamber", "electric_pot", "can/minecraft/golden_apple",
             "bottle/juice/farmersdelight/cooked_rice", "bowl/corn_porridge",
-            "meal_flask", "bottle/wine/brandy/reserve", "ethanol_cell", "ethanol_bucket",
+            "meal_flask", "bottle/wine/brandy/reserve", "rectifier", "distiller",
             "bottle/sauce/kaleidoscope_cookery/tea_egg", "bottle/wine/ice_wine/aged");
     private static int stage, wait, elapsed, index, count;
 
@@ -48,9 +48,9 @@ final class PanelCaptureStages {
                 stage = 3;
             }
             if (stage == 3) {
-                if (count == 126 && (index==2 || index==4)) index++;
-                if (index == ITEMS.size() || (count < 269 && index == 10)) {
-                    int shots=count==126 ? 8 : index;
+                if (count == 124 && (index==2 || index==4)) index++;
+                if (index == ITEMS.size() || (count < 267 && index == 10)) {
+                    int shots=count==124 ? 8 : index;
                     if (!Files.isRegularFile(Path.of("screenshots/wiki",ITEMS.get(index-1).replace('/', '_') + ".png"))) return;
                     LogUtils.getLogger().info("CVERA WIKI PASS {} items {} captures {}", count, shots, wiki.repository().getLanguage());
                     stage = -1;

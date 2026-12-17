@@ -29,7 +29,7 @@ public final class WikiInventory {
         var pages = wiki.getEntries("cvera");
         // Stable block and ingredient IDs keep eleven manual pages for pre-existing worlds.
         boolean kitchen=com.cultivera.cvera.catalog.Catalogs.modules().enabled("farmersdelight");
-        if (items.size() < (kitchen ? 189 : 126) || pages.size() != items.size() + (kitchen ? 1 : 12))
+        if (items.size() < (kitchen ? 187 : 124) || pages.size() != items.size() + (kitchen ? 1 : 12))
             throw new IllegalStateException("Visible " + items.size() + " pages " + pages.size());
         var pattern = Pattern.compile("§<link;([^;]+);");
         int checked = 0;
