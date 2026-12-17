@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: spectrum527/Machinera
-          ref: 2f6b5c357f2ef4e7210f440dec52ade23f148a71
+          ref: c4852c5337a6f37c6c5095283e5b8a1001f1deb8
           path: build/dependencies/Machinera
           persist-credentials: false
       - name: Build the Wikiera API
