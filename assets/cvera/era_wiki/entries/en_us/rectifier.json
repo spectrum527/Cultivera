@@ -22,7 +22,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Fill a universal fluid cell or bucket with 1,000 mB of §<link;mhera:ethanol#overview;Ethanol>. A §<link;mhera:semifluid_generator#overview;Semifluid Generator> produces 96,000 FE from that amount."
+          "text": "Every 1,000 mB of §<link;mhera:ethanol#overview;Ethanol> collected in the tank fills a Universal Fluid Cell or a bucket. Burning that ethanol in a §<link;mhera:semifluid_generator#overview;Semifluid Generator> produces 96,000 FE."
         }
       ]
     },
