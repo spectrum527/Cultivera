@@ -352,7 +352,7 @@ public final class RecipePages {
                             List.of(),
                             List.of(new Fluid(wine.fluid(), 250)),
                             List.of(),
-                            List.of(new Fluid("cvera:ethanol", wine.ethanolMbPer250())),
+                            List.of(new Fluid("mhera:ethanol", wine.ethanolMbPer250())),
                             cost.ticks(),
                             cost.fePerTick(),
                             wine.ethanolMbPer250()

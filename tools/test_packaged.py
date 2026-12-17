@@ -28,6 +28,12 @@ def inspect(mc):
     metadata = "META-INF/" + ("neoforge." if loader == "neoforge" else "") + "mods.toml"
     with zipfile.ZipFile(jar) as archive:
         names = archive.namelist()
+        assert not any(p.endswith("/EthanolCell.class") or
+                       p.startswith(("assets/cvera/models/item/ethanol_", "assets/cvera/blockstates/ethanol.",
+                                     "assets/cvera/textures/block/liquid/ethanol_")) for p in names)
+        for lang in ("en_us", "zh_cn"):
+            page = archive.read(f"assets/cvera/era_wiki/entries/{lang}/rectifier.json")
+            assert b"mhera:ethanol#overview" in page and b"cvera:ethanol" not in page
         assert archive.testzip() is None and len(names) == len(set(names))
         for key in (
             metadata,

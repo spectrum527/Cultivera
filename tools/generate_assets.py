@@ -89,7 +89,6 @@ def swatch(key):
         ("rice flour onion sugar mushroom", "#dfcfb4"),
         ("mutton ham pork bacon salmon", "#ca7560"),
         ("cod fish chicken", "#ddac7b"),
-        ("ethanol", "#42b6b7"),
     ]:
         if any(s in k for s in words.split()):
             return shade
@@ -474,15 +473,6 @@ def _clamp(v, lo=0, hi=255):
     return max(lo, min(hi, int(round(v))))
 
 
-def _lerp_rgb(a, b, t):
-    t = max(0.0, min(1.0, t))
-    return (
-        _clamp(a[0] + (b[0] - a[0]) * t),
-        _clamp(a[1] + (b[1] - a[1]) * t),
-        _clamp(a[2] + (b[2] - a[2]) * t),
-    )
-
-
 def _det_noise(x, y, seed):
     h = (x * 374761393 + y * 668265263 + seed * 1442695041) & 0xFFFFFFFF
     h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
@@ -504,22 +494,8 @@ def animated_fluids():
         shutil.rmtree(folder)
     folder.mkdir(parents=True, exist_ok=True)
     frames = 32
-    ethanol_stops = [
-        colour("#285771"),
-        colour("#418399"),
-        colour("#61aabd"),
-        colour("#8bd9d9"),
-        colour("#cef9ed"),
-    ]
-
-    def ethanol_rgb(val):
-        u = max(0.0, min(1.0, val)) * (len(ethanol_stops) - 1)
-        idx = min(len(ethanol_stops) - 2, int(u))
-        return _lerp_rgb(ethanol_stops[idx], ethanol_stops[idx + 1], u - idx)
-
     # Style specs: (seed, still_frametime, flow_frametime, base_alpha)
     styles = {
-        "ethanol": (17, 2, 1, 224),
         "juice": (31, 2, 1, 240),
         "sauce": (47, 4, 3, 255),
         "porridge": (61, 4, 3, 255),
@@ -551,18 +527,6 @@ def animated_fluids():
                 for x in range(16):
                     ux = math.tau * x / 16.0
                     n = (_det_noise(x, y, seed) - 0.5) * 0.16
-                    if style == "ethanol":
-                        w = (
-                            0.48 * math.sin(ux + uy + phase)
-                            + 0.34 * math.cos(ux - 2.0 * uy - phase)
-                            + 0.18 * math.sin(2.0 * ux + uy + 2.0 * phase)
-                        )
-                        ridge = max(0.0, w - 0.55) / 0.45
-                        val = 0.50 + 0.36 * (w + n) + 0.18 * (ridge**1.4)
-                        rgb = ethanol_rgb(val)
-                        px_a = min(244, alpha + int(18 * ridge))
-                        still.putpixel((x, f * 16 + y), rgb + (px_a,))
-                        continue
                     if style == "juice":
                         w = (
                             0.46 * math.sin(ux + uy + phase)
@@ -648,13 +612,6 @@ def animated_fluids():
                         + 0.34 * math.cos(ux - 2.0 * uy + phase)
                         + 0.18 * math.sin(4.0 * ux + uy)
                     )
-                    if style == "ethanol":
-                        ridge = max(0.0, streak - 0.52) / 0.48
-                        val = 0.50 + 0.36 * (streak + n) + 0.18 * (ridge**1.4)
-                        rgb = ethanol_rgb(val)
-                        px_a = min(244, alpha + int(18 * ridge))
-                        flow.putpixel((x, f * 32 + y), rgb + (px_a,))
-                        continue
                     if style in ("juice", "wine"):
                         caustic = 20.0 * (max(0.0, streak - 0.44) / 0.56) ** 1.3
                         lum = _clamp(208 + (streak + n) * 44 + caustic, 156, 255)
@@ -681,35 +638,7 @@ def liquid(path, c, e, shade):
     loc("fluid.cvera." + path.replace("/", "."), c, e)
 
 
-def ethanol():
-    # Keep the metalwork in the base models. Only the fluid is painted here.
-    tones = dict(d="#285771", s="#418399", m="#61aabd", l="#8bd9d9", h="#cef9ed")
-    cell = start()
-    pixels(
-        cell,
-        ["hhll", "hmls", "hlls", "lmms", "mlmd", "hlms", "lmms", "lsld", "mlms", "lmss"],
-        tones, 6, 3,
-    )
-    item("ethanol_cell", "乙醇单元", "Ethanol Cell", cell, shell="mhera:items/cell/fluid_cell")
-
-    # Machinera uses three stepped rows inside the iron rim, lit from the upper left.
-    bucket = start()
-    pixels(bucket, [".ssmmlmss.", "smlhhmllms", "..mlmmms.."], tones, 3, 3)
-    item("ethanol_bucket", "乙醇桶", "Ethanol Bucket", bucket, shell="minecraft:item/bucket")
-    liquid("cvera:ethanol", "乙醇", "Ethanol", tones["m"])
-    loc("block.cvera.ethanol", "乙醇", "Ethanol")
-    save("blockstates/ethanol", {"variants": {"": {"model": "cvera:block/ethanol"}}})
-    save(
-        "models/block/ethanol",
-        {
-            "parent": "minecraft:block/block",
-            "textures": {"particle": "cvera:block/liquid/ethanol_still"},
-        },
-    )
-
-
 animated_fluids()
-ethanol()
 
 
 def provenance(key):

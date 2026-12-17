@@ -126,10 +126,7 @@ def _argb(hex_color, alpha="FF"):
 def fluid_visuals(liquids, drinks, wines):
     """Return {local_fluid_path: [style, argb_hex]} for every registered cvera fluid."""
     by_drink = {d["id"]: d for d in drinks}
-    visuals = {
-        # Pre-colored animated strip so world block particles match ethanol without a block color handler.
-        "ethanol": ["ethanol", "FFFFFFFF"],
-    }
+    visuals = {}
     for row in liquids:
         fid = row["id"]
         if not fid.startswith("cvera:"):

@@ -170,14 +170,17 @@ public final class MachineChecks {
         node.fill(0, WATER, 250, false);
         node.fill(1, BOOST, 100, false);
         tick(1);
+        int boostedDraw = 1344 * 3;
+        int reserve = 128_000;
+        int capacity = reserve + 300 * boostedDraw;
         check(
-                node.capacity() == 1164800
-                        && node.batch.draw == 3456
+                node.capacity() == capacity
+                        && node.batch.draw == boostedDraw
                         && node.receiveFe(513, true) == 513
                         && node.energy.stored() == 0
-                        && node.maxReceive() == 221184,
+                        && node.maxReceive() == 64L * boostedDraw,
                 "pumpkin capacity and lossless FE simulation");
-        for (int v : new int[] {32767, 32768, 65535, 65536, 1164800}) {
+        for (int v : new int[] {32767, 32768, 65535, 65536, 1_164_800, capacity}) {
             node.energy.restore(v);
             reload();
             check(node.energy.stored() == v, "FE persistence " + v);
@@ -186,8 +189,8 @@ public final class MachineChecks {
         power(40000);
         node.inventory.setItem(5, ItemStack.EMPTY);
         check(
-                node.capacity() == 1164800
-                        && node.energy.stored() == 1204800
+                node.capacity() == capacity
+                        && node.energy.stored() == capacity + 40_000
                         && node.receive(1) == 0,
                 "storage upgrade removal");
         tick(300);

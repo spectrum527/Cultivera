@@ -603,7 +603,6 @@ class CatalogTest {
                                         "1.2.0-forge+mc1.20.1"))
                         .plan;
         var expected = new TreeSet<String>();
-        expected.add("ethanol");
         full.liquids()
                 .keySet()
                 .forEach(
@@ -620,7 +619,8 @@ class CatalogTest {
                                 expected.add(wine.barrelProduct().substring(6));
                         });
         assertEquals(expected, FluidVisuals.all().keySet());
-        assertEquals(160, expected.size());
+        assertFalse(FluidVisuals.all().containsKey("ethanol"));
+        assertEquals(159, expected.size());
         for (var path : expected) {
             var visual = FluidVisuals.of(path);
             assertTrue(visual.still().endsWith("_still"), path);

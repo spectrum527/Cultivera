@@ -66,7 +66,7 @@ final class Harness {
                 || t.fill(WorkshopPlatform.fluid(APPLE, 1562), FluidAction.SIMULATE) != 1562
                 || amount(stack) != 0) throw new IllegalStateException("Flask simulation");
         t.fill(WorkshopPlatform.fluid(APPLE, 1562), FluidAction.EXECUTE);
-        if (t.fill(WorkshopPlatform.fluid("cvera:ethanol", 1), FluidAction.EXECUTE) != 0
+        if (t.fill(WorkshopPlatform.fluid("mhera:ethanol", 1), FluidAction.EXECUTE) != 0
                 || t.fill(WorkshopPlatform.fluid("cvera:juice/cvera/grape", 1), FluidAction.EXECUTE)
                         != 0
                 || t.drain(1, FluidAction.SIMULATE).getAmount() != 1

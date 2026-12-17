@@ -83,6 +83,13 @@ def check_costs(machines, samples, drinks, liquids):
             machines["organic_chamber"]["ticks"]
         )
 
+    # Per-copy budgets include 300 ticks, including when the chamber grows three at once.
+    for price, crops in ((672, ("potato", "carrot", "beetroot")),
+                         (336, ("beetroot_seeds", "melon_seeds", "pumpkin_seeds", "melon_slice")),
+                         (1344, ("pumpkin",))):
+        for crop in crops:
+            require(grow("minecraft:" + crop) == 300 * price, crop)
+
     for key in samples:
         require(
             grow(key) > 0

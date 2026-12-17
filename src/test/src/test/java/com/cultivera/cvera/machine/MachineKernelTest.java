@@ -129,6 +129,7 @@ class MachineKernelTest {
                     65535,
                     65536,
                     1164800,
+                    1_337_600,
                     Integer.MAX_VALUE,
                     4_000_000_000L,
                     Long.MAX_VALUE
@@ -143,6 +144,8 @@ class MachineKernelTest {
         }
         assertEquals(1164800, MachinePower.capacity(128000, 300, 3456, 0));
         assertEquals(1204800, MachinePower.capacity(128000, 300, 3456, 1));
+        assertEquals(1_337_600, MachinePower.capacity(128000, 300, 1344 * 3, 0));
+        assertEquals(1_377_600, MachinePower.capacity(128000, 300, 1344 * 3, 1));
         assertEquals(32000, MachinePower.capacity(32000, 0, 0, 0));
         assertEquals(
                 4611686014142788609L,

@@ -64,7 +64,7 @@ def run(args):
             stderr=subprocess.STDOUT,
         )
     text = log.read_text(errors="replace")
-    items, captures = (269, 12) if args.full else (126, 8) if args.standalone else (189, 10)
+    items, captures = (267, 12) if args.full else (124, 8) if args.standalone else (187, 10)
     marker = f"CVERA WIKI PASS {items} items {captures} captures {args.language}"
     shots = list((home / "screenshots/wiki").glob("*.png"))
     if (

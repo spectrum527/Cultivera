@@ -26,6 +26,14 @@ public final class CanningBridge {
     public static void requireApi() {
         try {
             ContainerFillingProvider.mappings();
+            if (!"mhera:ethanol"
+                    .equals(
+                            com.machinera.mhera.logistics.CellFamily.fluidForNamedCell(
+                                    "mhera:ethanol_cell"))) {
+                throw new IllegalStateException(
+                        "Cultivera requires a matching Machinera build with built-in ethanol. "
+                                + "请同时更新机电纪元和农厨纪元，机电纪元需要包含乙醇。");
+            }
         } catch (NoClassDefFoundError | NoSuchMethodError missing) {
             throw new IllegalStateException(
                     "Cultivera needs Machinera with the ContainerFillingProvider API. "

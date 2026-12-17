@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mhera:items/cell/fluid_cell",
-    "layer1": "cvera:item/ethanol_cell"
-  }
-}

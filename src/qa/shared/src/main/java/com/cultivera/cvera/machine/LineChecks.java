@@ -135,7 +135,7 @@ public final class LineChecks {
             charge(rectifier, 1280);
             run(level, rectifier, (int) clock, 80);
             test(
-                    rectifier.fluid(1).equals("cvera:ethanol")
+                    rectifier.fluid(1).equals("mhera:ethanol")
                             && rectifier.amount(1) == wine.ethanolMbPer250(),
                     "Ethanol amount " + wine.fluid());
             rectifier.drain(1, wine.ethanolMbPer250(), false);
