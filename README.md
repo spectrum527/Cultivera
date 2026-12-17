@@ -6,7 +6,7 @@
 
 > `main` 仅维护 4.x。3.9.9 保留在 `Legacy` 分支。请保留原世界，在 Minecraft 和加载器版本不变的副本上升级。机电纪元 4.0.0 首次打开 3.2.5 或 3.9.9 世界时会[自动备份并迁移](https://github.com/spectrum527/Machinera/blob/v4.0.0/tools/migration/README.md)。
 
-农厨纪元（`cvera`）把田间作物、自动厨房和酒窖接到机电纪元的电网与管道。当前工程版本为 **4.0.0**。基础玩法包含五种作物、九台机器和配套容器。安装农夫乐事后可使用全部十四台机器。
+农厨纪元（`cvera`）把田间作物、自动厨房和酒窖接到机电纪元的电网与管道。当前工程版本为 **4.1.0**。基础玩法包含五种作物、九台机器和配套容器。安装农夫乐事后可使用全部十四台机器。
 
 ## 游戏画廊
 
@@ -95,9 +95,9 @@
 
 使用仓库内的 Gradle 9.2.1 包装器、ModDevGradle 2.0.148、JDK 17、21 和 25、Python 3.9 以上。Gradle 本身推荐在 JDK 21 上运行。公共逻辑使用 Java 17，不依赖游戏或加载器。首次运行需下载构建依赖。美术和音频已随源码登记，常规构建无需重新生成。
 
-1. 先在相邻的机电纪元 4.0.0 仓库执行五端构建和 Forge 重混淆。依赖脚本读取本地成品并核对 SHA-256。
+1. 先在相邻的机电纪元 4.1.0 仓库执行五端构建和 Forge 重混淆。依赖脚本读取本地成品并核对 SHA-256。
 
-2. 在农厨目录中运行下面的命令。编译三个 1.x 版本的可选厨房接口仍需农夫乐事开发依赖，脚本会按文件号下载并校验。26.x 的编译和运行都不需要它。已有农夫乐事文件时可增加 `--farmer-dir /path/to/jars`。文件均放在 Git 忽略的 `.deps/`。构建时会对 Forge 发行包做开发映射，成品不内嵌任何模组。百科接口默认取相邻 WikiEra 仓库，也可指定 `-Pwikiera_common_jar=/path/to/common-4.0.0.jar` 或放入 `.deps/wikiera-common-4.0.0.jar`。
+2. 在农厨目录中运行下面的命令。编译三个 1.x 版本的可选厨房接口仍需农夫乐事开发依赖，脚本会按文件号下载并校验。26.x 的编译和运行都不需要它。已有农夫乐事文件时可增加 `--farmer-dir /path/to/jars`。文件均放在 Git 忽略的 `.deps/`。构建时会对 Forge 发行包做开发映射，成品不内嵌任何模组。百科接口默认取相邻 WikiEra 仓库，也可指定 `-Pwikiera_common_jar=/path/to/common-4.1.0.jar` 或放入 `.deps/wikiera-common-4.1.0.jar`。
 
 ```bash
 python3 tools/setup_dependencies.py --machinera ../Machinera

@@ -42,7 +42,7 @@ def main():
     for mc in (*FD, "26.1.2", "26.2"):
         version, code = FD.get(mc, (None, None))
         loader = "forge" if mc in ("1.19.2", "1.20.1") else "neoforge"
-        jar = f"mhera-{loader}-{mc}-4.0.0.jar"
+        jar = f"mhera-{loader}-{mc}-4.1.0.jar"
         fd = f"FarmersDelight-{mc}-{version}.jar"
         for name in ([jar, fd] if version else [jar]):
             dest = cache / name
@@ -53,7 +53,7 @@ def main():
             if name == jar:
                 source = args.machinera / "src" / loader / mc / "build/libs" / name
                 if not source.is_file():
-                    raise SystemExit(f"Missing {source}. Build Machinera 4.0.0 with Forge reobfJar first.")
+                    raise SystemExit(f"Missing {source}. Build Machinera 4.1.0 with Forge reobfJar first.")
                 shutil.copyfile(source, tmp)
             elif name != jar and args.farmer_dir:
                 shutil.copyfile(args.farmer_dir / name, tmp)

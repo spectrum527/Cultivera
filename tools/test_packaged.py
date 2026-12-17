@@ -24,7 +24,7 @@ TARGETS = {
 
 def inspect(mc):
     loader, version, fd = TARGETS[mc]
-    jar = ROOT / "src" / loader / mc / "build/libs" / f"cvera-{loader}-{mc}-4.0.0.jar"
+    jar = ROOT / "src" / loader / mc / "build/libs" / f"cvera-{loader}-{mc}-4.1.0.jar"
     metadata = "META-INF/" + ("neoforge." if loader == "neoforge" else "") + "mods.toml"
     with zipfile.ZipFile(jar) as archive:
         names = archive.namelist()
@@ -212,7 +212,7 @@ def inspect(mc):
         text = archive.read(metadata).decode()
         # These metadata files use one simple key=value pair per line (Python 3.9+).
         header, *parts = text.split("[[dependencies.cvera]]")
-        assert 'modId="cvera"' in header and 'version="4.0.0"' in header
+        assert 'modId="cvera"' in header and 'version="4.1.0"' in header
         deps = {}
         for section in parts:
             fields = dict(line.split("=", 1) for line in section.splitlines() if "=" in line)
@@ -232,7 +232,8 @@ def inspect(mc):
             if name in deps
         )
         assert deps["minecraft"]["versionRange"] == f'"[{mc}]"'
-        for mod in ("mhera", "wikiera", "ecera"):
+        assert deps["mhera"]["versionRange"] == '"[4.1.0,5.0.0)"'
+        for mod in ("wikiera", "ecera"):
             assert deps[mod]["versionRange"] == '"[4.0.0,5.0.0)"'
         if fd:
             flag = "mandatory" if loader == "forge" else "type"
@@ -265,7 +266,7 @@ def inspect(mc):
     print(mc, jar.name, hashlib.sha256(jar.read_bytes()).hexdigest(), flush=True)
     return [
         jar,
-        ROOT / ".deps" / f"mhera-{loader}-{mc}-4.0.0.jar",
+        ROOT / ".deps" / f"mhera-{loader}-{mc}-4.1.0.jar",
     ] + ([ROOT / ".deps" / f"FarmersDelight-{mc}-{fd}.jar"] if fd else [])
 
 
