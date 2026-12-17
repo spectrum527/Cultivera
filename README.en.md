@@ -6,7 +6,7 @@
 
 > `main` tracks 4.x. Use `Legacy` for 3.9.9. Keep the original world and upgrade a copy on the same Minecraft and loader versions. Machinera 4.0.0 [backs up and migrates the copy](https://github.com/spectrum527/Machinera/blob/v4.0.0/tools/migration/README.md) on first opening a 3.2.5 or 3.9.9 world.
 
-Cultivera (`cvera`) connects crops, automated kitchens and brewing to Machinera’s power grid and pipes. Version **4.0.0** includes five crops, nine machines and their containers in the base mod. Installing Farmer’s Delight enables all fourteen machines.
+Cultivera (`cvera`) connects crops, automated kitchens and brewing to Machinera’s power grid and pipes. Version **4.1.0** includes five crops, nine machines and their containers in the base mod. Installing Farmer’s Delight enables all fourteen machines.
 
 ## Gallery
 
@@ -82,7 +82,7 @@ All five targets support JEI, EMI, Curios, Jade, The One Probe, WTHIT, Wikiera a
 
 Use the bundled Gradle 9.2.1 wrapper, ModDevGradle 2.0.148, JDK 17, 21 and 25, and Python 3.9 or newer. JDK 21 is recommended for running Gradle. Common logic targets Java 17 and does not depend on the game or a loader. The first build downloads dependencies; registered art and audio are included in the source.
 
-Build all five Machinera 4.0.0 targets, including Forge reobfuscation, in the adjacent checkout. The setup script verifies each local JAR against its SHA-256 lock. The three 1.x targets require the Farmer’s Delight development dependency to compile the optional kitchen integration; use `--farmer-dir /path/to/jars` to supply existing files. The 26.x targets do not require it. Dependencies are stored in the Git-ignored `.deps/` directory. The build remaps Forge dependencies for development and does not embed other mods. The Wikiera interface defaults to the neighboring WikiEra repository; it can instead be supplied via `-Pwikiera_common_jar=/path/to/common-4.0.0.jar` or `.deps/wikiera-common-4.0.0.jar`.
+Build all five Machinera 4.1.0 targets, including Forge reobfuscation, in the adjacent checkout. The setup script verifies each local JAR against its SHA-256 lock. The three 1.x targets require the Farmer’s Delight development dependency to compile the optional kitchen integration; use `--farmer-dir /path/to/jars` to supply existing files. The 26.x targets do not require it. Dependencies are stored in the Git-ignored `.deps/` directory. The build remaps Forge dependencies for development and does not embed other mods. The Wikiera interface defaults to the neighboring WikiEra repository; it can instead be supplied via `-Pwikiera_common_jar=/path/to/common-4.1.0.jar` or `.deps/wikiera-common-4.1.0.jar`.
 
 ```bash
 python3 tools/setup_dependencies.py --machinera ../Machinera
