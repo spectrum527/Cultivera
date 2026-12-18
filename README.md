@@ -4,13 +4,13 @@
 
 ![农厨纪元 (Cultivera) 项目封面](assets/brand/cover.png)
 
-> `main` 仅维护 4.x。3.9.9 保留在 `Legacy` 分支。请保留原世界，在 Minecraft 和加载器版本不变的副本上升级。机电纪元 4.0.0 首次打开 3.2.5 或 3.9.9 世界时会[自动备份并迁移](https://github.com/spectrum527/Machinera/blob/v4.0.0/tools/migration/README.md)。
+> `main` 分支仅维护 4.x，3.9.9 保留在 `Legacy` 分支。升级旧存档前请先保留原档，仅在相同 Minecraft 与加载器版本的副本上升级。机电纪元 4.0.0 首次打开 3.2.5 或 3.9.9 世界时会[自动备份并迁移](https://github.com/spectrum527/Machinera/blob/v4.0.0/tools/migration/README.md)。
 
-农厨纪元（`cvera`）把田间作物、自动厨房和酒窖接到机电纪元的电网与管道。当前工程版本为 **4.1.0**。基础玩法包含五种作物、九台机器和配套容器。安装农夫乐事后可使用全部十四台机器。
+农厨纪元（Cultivera，Mod ID：`cvera`）是纪元（Era）科技模组生态的农业种植、食品加工与酿造扩展模组，将作物培育、厨房烹饪与酒窖酿造接入机电纪元（Machinera）的 FE 电网与管道系统。当前版本为 `4.1.0`，基础内容包含五种作物、九台机器及配套容器；安装农夫乐事（Farmer's Delight）后可使用全部十四台机器。
 
 ## 游戏画廊
 
-中文界面和百科截图启用了 Modern UI；设备墙包含安装农夫乐事后可用的全部机器。点击图片可查看原图。
+中文界面和百科截图启用了 Modern UI；设备墙展示了安装农夫乐事后可用的全部机器。点击图片可查看原图。
 
 <table>
   <tr>
@@ -62,69 +62,56 @@
 
 ## 安装与兼容
 
-本版精馏机产出机电纪元的乙醇（`mhera:ethanol`），每种酒的产量不变。请同时更新两款模组，确认机电纪元包含乙醇。旧版精馏机的储罐和未完成批次会在读取时转换。自定义配方中原有的乙醇、乙醇桶和乙醇单元也要改用 `mhera` 命名空间。
+客户端与专服均需安装匹配平台的农厨纪元与机电纪元 4.x。农夫乐事为可选联动模组，联机时客户端与服务端需保持相同的选装组合与版本。配套依赖的 SHA-256 校验值见 [依赖锁](gradle/dependencies.properties)。
 
-客户端与服务端都需要农厨纪元和机电纪元 4.x。**农夫乐事为可选模组**，联机时请让两端的安装选择和版本保持一致。每端只放一份对应的机电纪元。配套文件的 SHA-256 见[依赖锁](gradle/dependencies.properties)。
-
-| 目标端 | Java | 加载器 | 农夫乐事（可选） |
-| --- | --- | --- | --- |
+| 目标平台 | Java | 加载器版本 | 农夫乐事（可选） |
+| --- | ---: | --- | --- |
 | Forge 1.19.2 | 17 | 43.5.0 | [1.2.4](https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/5051241) |
 | Forge 1.20.1 | 17 | 47.4.28 | [1.3.4](https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/8765179) |
 | NeoForge 1.21.1 | 21 | 21.1.265 | [1.3.4](https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/8765184) |
 | NeoForge 26.1.2 | 25 | 26.1.2.128 | 暂未接入 |
 | NeoForge 26.2 | 25 | 26.2.0.95 | 暂未接入 |
 
-没有农夫乐事时，可用原版剪刀制作料理机，用炼药锅制作电粥锅。种植、培育、罐头、果汁、酱料、玉米粥、高粱粥和非米酒酿造均可使用。安装农夫乐事后，料理机和电粥锅改用原有材料，并开放育肥机、厨房机器供电底座、全自动电厨锅、全自动切割板、全自动电煎锅以及相关原料、餐食和米酒。粥的舒适效果也需要农夫乐事。
+未安装农夫乐事时，作物种植与有机培育、罐头与榨汁制酱，以及煮粥和果粮酒酿造均可独立运行；安装农夫乐事后，额外开放育肥机与厨房机器供电底座，解锁电厨锅、切割板与电煎锅，并加入米酒和联动菜肴。
 
-五个版本都支持 JEI、EMI、Curios、Jade、The One Probe、WTHIT、百科纪元和环保纪元。26.x 使用 [EMI Port Forward](https://modrinth.com/mod/TfSvU3a3)，暂未接入农夫乐事。安装 WTHIT 时请一并安装匹配版本的 Bad Packets。[联动版本与用法](docs/optional.md)列出了各端的依赖版本。
+五端均可选兼容 JEI、EMI（26.x 使用 [EMI Port Forward](https://modrinth.com/mod/TfSvU3a3)）、Curios、Jade、The One Probe、WTHIT（需搭配对应版本 Bad Packets）、百科纪元与环保纪元。变更可选饮食联动模组前请先备份存档并清点容器物品，详见 [可选联动与存档说明](docs/optional.md)。
 
-**更改联动模组前先备份并清点。** 卸载农夫乐事、森罗厨房或酒馆会使普通箱子里的对应独立物品面临永久丢失风险。只换箱子无法规避。详见[联动说明与存档清点步骤](docs/optional.md)。
+## 核心内容
 
-## 从种植到加工
+1. 作物与有机培育：新增葡萄、啤酒花、玉米、高粱与亚麻五种作物，可通过有机培育仓接入水、电力与肥浆持续培育产出。
+2. 饮品、酱料与食品罐装：提供榨汁机、料理机、电粥锅与罐头塑形机，支持可回收食品罐头、玻璃瓶灌装与大容量餐瓶，并与机电纪元装罐机及流体管道互通。
+3. 酿造与乙醇精馏：支持使用木桶与铁皮酒桶分轮次陈酿标准、佳品、典藏三档酒类，也可通过精馏机制取机电纪元乙醇（`mhera:ethanol`）。
+4. 自动化厨房设备（需安装农夫乐事）：在厨房机器供电底座上方组合电厨锅、切割板或电煎锅，支持菜谱预设、自由配料烹饪以及自动化供料与出餐。
 
-- 从野株或学徒农民处取种。葡萄和啤酒花长到第 3 期后需要相邻木栅栏，装有农夫乐事时也可用上方绳索，玉米和高粱要留上部空间。亚麻可手剥纤维，装有农夫乐事时带刀上砧板可多得一份。
-- 有机培育仓保留泥土与样本。以葡萄为例，每 300 刻消耗 250 mB 水，耗电 19,200 FE，净增一串。另加 100 mB 肥浆时净增三串，耗电 57,600 FE，仍然扣水。
-- 两串葡萄榨出 250 mB 果汁。用机电的流体装罐机或装罐机的灌装模式装进玻璃瓶，喝完返瓶。餐瓶能装 8,000 mB 同一种食品流体。饱食度已满或余量不够补满两项时，餐瓶不会扣液。
-- 罐头塑形机把一个锡质或铁质外壳压成一个可回收空罐。用一个农厨空罐封装一根金胡萝卜，吃完退空罐。用六个机电空锡罐仍能做六个满锡罐。
-- 装有农夫乐事时，在供电底座正上方放电厨锅、切割板或电煎锅。厨锅右侧可以预设菜谱。做番茄酱时，往任一缓存格放 4 个番茄，餐具格放 2 只碗，就能连续做 2 份。默认从上方送食材，左侧送餐具，底座下方取成品。缺餐具或输出格放不下整锅菜时，预设会等待。选“自由烹饪”可按格配料或用 JEI、EMI 填充，缺碗时成品留在锅里。
-- 四串葡萄与 1,000 mB 水可酿一桶红葡萄酒。木桶每轮 6,000 刻，铁皮桶每轮 4,500 刻，最多三轮。每轮结束后，酒的品质依次为标准、佳品、典藏。提高品质会延长增益时间，不增加酒量和发电收益。
+[附属开发与数据包](docs/catalog.md) · [可选联动与存档说明](docs/optional.md) · [测试方法](docs/testing.md)
 
-[附属开发与数据包](docs/catalog.md) · [可选联动和存档安全](docs/optional.md) · [测试方法](docs/testing.md)
+## 工程构建与测试
 
-## 工程构建
+工程使用仓库自带的 Gradle 9.2.1 包装器与 ModDevGradle 2.0.148，需准备 JDK 17、JDK 21 与 JDK 25 及 Python 3.9 以上环境（推荐以 JDK 21 启动 Gradle）。`src/common` 为不依赖游戏与加载器的纯 Java 17 模块，美术与音效资源已随源码提交。
 
-使用仓库内的 Gradle 9.2.1 包装器、ModDevGradle 2.0.148、JDK 17、21 和 25、Python 3.9 以上。Gradle 本身推荐在 JDK 21 上运行。公共逻辑使用 Java 17，不依赖游戏或加载器。首次运行需下载构建依赖。美术和音频已随源码登记，常规构建无需重新生成。
-
-1. 先在相邻的机电纪元 4.1.0 仓库执行五端构建和 Forge 重混淆。依赖脚本读取本地成品并核对 SHA-256。
-
-2. 在农厨目录中运行下面的命令。编译三个 1.x 版本的可选厨房接口仍需农夫乐事开发依赖，脚本会按文件号下载并校验。26.x 的编译和运行都不需要它。已有农夫乐事文件时可增加 `--farmer-dir /path/to/jars`。文件均放在 Git 忽略的 `.deps/`。构建时会对 Forge 发行包做开发映射，成品不内嵌任何模组。百科接口默认取相邻 WikiEra 仓库，也可指定 `-Pwikiera_common_jar=/path/to/common-4.1.0.jar` 或放入 `.deps/wikiera-common-4.1.0.jar`。
+1. 先在相邻的机电纪元 4.1.0 仓库完成五端构建与 Forge 重混淆打包，依赖准备脚本会读取本地成品并校验 SHA-256。
+2. 在本仓库根目录执行下列命令拉取开发依赖（1.x 编译可选厨房接口所需的农夫乐事 JAR 会自动下载至 `.deps/`，也可通过 `--farmer-dir <目录>` 指定本地缓存；百科接口默认读取相邻 `WikiEra` 仓库或 `-Pwikiera_common_jar`）并完成构建。
 
 ```bash
 python3 tools/setup_dependencies.py --machinera ../Machinera
-./gradlew spotlessApply
-./gradlew check
+./gradlew spotlessApply check
 ./gradlew build :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar
 python3 tools/test_packaged.py 1.20.1 --inspect
 ```
 
-各端输出在 `src/<加载器>/<游戏版本>/build/libs/`。Forge 请使用经 `reobfJar` 处理的包。数据生成可单跑 `./gradlew generateCatalog :forge:1.20.1:generateResources`。需要重建音效或美术时，分别运行 `python3 tools/generate_sounds.py`（需带 libvorbis 的 FFmpeg，路径可用 `FFMPEG` 指定）和 `python3 tools/generate_assets.py`（需 Pillow）。酒瓶原图直接保存在游戏资源目录，生成器会保留它们。
+构建产物位于 `src/<加载器>/<游戏版本>/build/libs/`（Forge 端请使用 `reobfJar` 输出包）。如需重新生成音效或程序化纹理，可分别运行 `python3 tools/generate_sounds.py`（需带 `libvorbis` 的 FFmpeg）与 `python3 tools/generate_assets.py`（需 Pillow）。
 
-## 启动和复验
+可在仓库根目录运行以下命令启动开发环境或执行自动化测试（更多选装组合与专服复验步骤见 [测试方法](docs/testing.md)）。
 
 ```bash
 ./gradlew :forge:1.20.1:runClient
 ./gradlew :forge:1.20.1:runServer
-./gradlew -Pcvera.qa=true :forge:1.20.1:runGameTestServer
-./gradlew -Pcvera.qa=true :forge:1.19.2:runGameTestServer
-./gradlew -Pcvera.qa=true :neoforge:1.21.1:runGameTestServer
 python3 tools/test_machines.py --standalone
-python3 tools/test_machines.py --standalone --client
 python3 tools/test_machines.py
-python3 tools/test_machines.py --client --mc 1.20.1 --language zh_cn
 ```
 
-开发任务的前缀可换为表中对应平台和版本，例如 `:neoforge:26.2:runClient`。三个 1.x 开发环境默认启用厨房联动，追加 `-Pcvera.omit=farmersdelight` 即可不加载农夫乐事。用 `tools/test_machines.py --standalone` 在全新临时目录复验五端基础玩法。带测试钩子的构建禁止打包。选装组合、成品专服与界面复验见[测试方法](docs/testing.md)。
+## 开源协议与声明
 
-## 许可
-
-[源代码](LICENSE)使用 LGPL-3.0-only。[原创美术和音效](LICENSE-ASSETS)使用 CC BY-SA 4.0。详见[署名表](assets/SOURCES.md)和[项目声明](NOTICE.md)。
+- 源代码采用 `LGPL-3.0-only` 许可（见 [LICENSE](LICENSE)）。
+- 原创美术与音效资源采用 `CC BY-SA 4.0` 许可（见 [LICENSE-ASSETS](LICENSE-ASSETS) 与 [assets/SOURCES.md](assets/SOURCES.md)）。
+- 权利与生态维护说明见 [NOTICE.md](NOTICE.md)。
